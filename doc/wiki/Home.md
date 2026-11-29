@@ -120,6 +120,8 @@
     * [toPascalCase Method](10-Methods#topascalcase-method)
     * [toHeaderCase Method](10-Methods#toheadercase-method)
     * [toTitleCase Method](10-Methods#totitlecase-method)
+    * [escapeXmlText Method](10-Methods#escapexmltext-method)
+    * [escapeXmlAttribute Method](10-Methods#escapexmlattribute-method)
     * [trim Method](10-Methods#trim-method)
     * [trimLeft Method](10-Methods#trimleft-method)
     * [trimRight Method](10-Methods#trimright-method)

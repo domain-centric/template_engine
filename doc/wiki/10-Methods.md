@@ -164,6 +164,22 @@ single argument: `'Hello'.right(2)` multiple arguments: `'Telephone'.replaceFirs
 <tr><td>test example:</td><td colspan="4"><a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/method/string/to_title_case_test.dart">to_title_case_test.dart</a></td></tr>
 </table>
 
+### escapeXmlText Method
+<table>
+<tr><td>description:</td><td colspan="4">Escapes a string for use as XML text content by replacing &, <, and ></td></tr>
+<tr><td>return type:</td><td colspan="4">String</td></tr>
+<tr><td>code block example:</td><td colspan="4">{{'Tom & <Jerry>'.escapeXmlText()}} should render: 'Tom &amp; &lt;Jerry&gt;'</td></tr>
+<tr><td>test example:</td><td colspan="4"><a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/method/string/escape_xml_text_test.dart">escape_xml_text_test.dart</a></td></tr>
+</table>
+
+### escapeXmlAttribute Method
+<table>
+<tr><td>description:</td><td colspan="4">Escapes a string for use as an XML attribute value by replacing &, <, >, quotes, and apostrophes</td></tr>
+<tr><td>return type:</td><td colspan="4">String</td></tr>
+<tr><td>code block example:</td><td colspan="4">{{"Tom & <Jerry>".escapeXmlAttribute()}} should render: 'Tom &amp; &lt;Jerry&gt;'</td></tr>
+<tr><td>test example:</td><td colspan="4"><a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/method/string/escape_xml_attribute_test.dart">escape_xml_attribute_test.dart</a></td></tr>
+</table>
+
 ### trim Method
 <table>
 <tr><td>description:</td><td colspan="4">Returns a string without any leading and trailing whitespace</td></tr>

@@ -126,6 +126,8 @@
 * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/method/string/to_pascal_case_test.dart">to_pascal_case_test.dart</a>
 * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/method/string/to_header_case_test.dart">to_header_case_test.dart</a>
 * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/method/string/to_title_case_test.dart">to_title_case_test.dart</a>
+* <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/method/string/escape_xml_text_test.dart">escape_xml_text_test.dart</a>
+* <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/method/string/escape_xml_attribute_test.dart">escape_xml_attribute_test.dart</a>
 * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/method/string/trim_test.dart">trim_test.dart</a>
 * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/method/string/trim_left_test.dart">trim_left_test.dart</a>
 * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/method/string/trim_right_test.dart">trim_right_test.dart</a>
