@@ -15,6 +15,8 @@ final standardStringMethods = <MethodDefinition<String, dynamic>>[
   toPascalCaseMethod,
   toHeaderCaseMethod,
   toTitleCaseMethod,
+  escapeXmlTextMethod,
+  escapeXmlAttributeMethod,
   trimMethod,
   trimLeftMethod,
   trimRightMethod,
@@ -263,6 +265,50 @@ final toTitleCaseMethod = MethodDefinition<String, String>(
     ),
   ],
 );
+
+final escapeXmlTextMethod = MethodDefinition<String, String>(
+  name: 'escapeXmlText',
+  parameters: [],
+  method: (context) => Future.value(_escapeXmlText(context.owner)),
+  description:
+      'Escapes a string for use as XML text content by replacing &, <, and >',
+  examples: [
+    ExpressionBlockExample(
+      (delimiter) =>
+          "${delimiter.start}'Tom & <Jerry>'.escapeXmlText()${delimiter.end}",
+      shouldRender: 'Tom &amp; &lt;Jerry&gt;',
+    ),
+    TestFileExample.fromProjectFilePath(
+      'test/src/parser/expression/method/string/escape_xml_text_test.dart',
+    ),
+  ],
+);
+
+final escapeXmlAttributeMethod = MethodDefinition<String, String>(
+  name: 'escapeXmlAttribute',
+  parameters: [],
+  method: (context) => Future.value(
+    _escapeXmlText(context.owner)
+        .replaceAll('"', '&quot;')
+        .replaceAll("'", '&apos;'),
+  ),
+  description: 'Escapes a string for use as an XML attribute value by replacing &, <, >, quotes, and apostrophes',
+  examples: [
+    ExpressionBlockExample(
+      (delimiter) =>
+          '''${delimiter.start}"Tom & <Jerry>".escapeXmlAttribute()${delimiter.end}''',
+      shouldRender: 'Tom &amp; &lt;Jerry&gt;',
+    ),
+    TestFileExample.fromProjectFilePath(
+      'test/src/parser/expression/method/string/escape_xml_attribute_test.dart',
+    ),
+  ],
+);
+
+String _escapeXmlText(String value) => value
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;');
 
 final trimMethod = MethodDefinition<String, String>(
   name: 'trim',
