@@ -1,4 +1,6 @@
 [//]: # (This file was generated from: doc/template/CHANGELOG.md.template using the documentation_builder package)
+## [2.0.8 Milestone](https://github.com/domain-centric/template_engine/milestone/20?closed=1)
+
 ## [2.0.7 Milestone](https://github.com/domain-centric/template_engine/milestone/19?closed=1)
 
 ## [2.0.6 Milestone](https://github.com/domain-centric/template_engine/milestone/18?closed=1)
