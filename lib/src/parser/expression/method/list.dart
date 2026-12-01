@@ -12,8 +12,10 @@ final standardListMethods = <MethodDefinition<List, dynamic>>[
   _indexOfMethod,
   _getMethod,
   _removeMethod,
+  _removeAllMethod,
   _removeAtMethod,
   _addMethod,
+  _addAllMethod,
   _insertMethod,
   _containsMethod,
   _clearMethod,
@@ -337,6 +339,39 @@ final _removeMethod = MethodDefinition<List, void>(
   ],
 );
 
+final _removeAllMethod = MethodDefinition<List, void>(
+  name: 'removeAll',
+  parameters: [
+    Parameter<List>(
+      name: 'values',
+      description: 'The values to remove from the List',
+      presence: PresenceMandatory(),
+    ),
+  ],
+  method: (context) {
+    final list = context.owner;
+    final values = context.argumentValues['values'] as List;
+    list.removeWhere(values.contains);
+    return Future.value();
+  },
+  description: 'Removes all occurrences of the given values from the List',
+  examples: [
+    ExpressionBlockExample(
+      (delimiter) =>
+          '${delimiter.start}items.removeAll(values)${delimiter.end}'
+          '${delimiter.start}items${delimiter.end}',
+      variables: {
+        'items': ['apple', 'berry', 'cherry', 'berry'],
+        'values': ['berry', 'cherry'],
+      },
+      shouldRender: '[apple]',
+    ),
+    TestFileExample.fromProjectFilePath(
+      'test/src/parser/expression/method/list/remove_all_test.dart',
+    ),
+  ],
+);
+
 final _removeAtMethod = MethodDefinition<List, void>(
   name: 'removeAt',
   parameters: [
@@ -407,6 +442,39 @@ final _addMethod = MethodDefinition<List, void>(
     ),
     TestFileExample.fromProjectFilePath(
       'test/src/parser/expression/method/list/add_test.dart',
+    ),
+  ],
+);
+
+final _addAllMethod = MethodDefinition<List, void>(
+  name: 'addAll',
+  parameters: [
+    Parameter<List>(
+      name: 'values',
+      description: 'The values to add to the List',
+      presence: PresenceMandatory(),
+    ),
+  ],
+  method: (context) {
+    final list = context.owner;
+    final values = context.argumentValues['values'] as List;
+    list.addAll(values);
+    return Future.value();
+  },
+  description: 'Adds all given values to the List',
+  examples: [
+    ExpressionBlockExample(
+      (delimiter) =>
+          '${delimiter.start}items.addAll(values)${delimiter.end}'
+          '${delimiter.start}items${delimiter.end}',
+      variables: {
+        'items': [1, 2],
+        'values': [3, 4],
+      },
+      shouldRender: '[1, 2, 3, 4]',
+    ),
+    TestFileExample.fromProjectFilePath(
+      'test/src/parser/expression/method/list/add_all_test.dart',
     ),
   ],
 );

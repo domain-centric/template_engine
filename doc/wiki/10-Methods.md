@@ -499,6 +499,17 @@ should render: '[apple, cherry]'</td></tr>
 <tr><td>test example:</td><td colspan="4"><a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/method/list/remove_test.dart">remove_test.dart</a></td></tr>
 </table>
 
+### removeAll Method
+<table>
+<tr><td>description:</td><td colspan="4">Removes all occurrences of the given values from the List</td></tr>
+<tr><td>return type:</td><td colspan="4">void</td></tr>
+<tr><td>parameter:</td><td>values</td><td>List<dynamic></td><td>mandatory</td><td>The values to remove from the List</td></tr>
+<tr><td>code block example:</td><td colspan="4">{{items.removeAll(values)}}{{items}}
+variables: {items: [apple, berry, cherry, berry], values: [berry, cherry]}
+should render: '[apple]'</td></tr>
+<tr><td>test example:</td><td colspan="4"><a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/method/list/remove_all_test.dart">remove_all_test.dart</a></td></tr>
+</table>
+
 ### removeAt Method
 <table>
 <tr><td>description:</td><td colspan="4">Removes the item at the given index from the List (0 is the first item)</td></tr>
@@ -519,6 +530,17 @@ should render: '[apple, cherry]'</td></tr>
 variables: {items: [1, 2, 3]}
 should render: '[1, 2, 3, 7]'</td></tr>
 <tr><td>test example:</td><td colspan="4"><a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/method/list/add_test.dart">add_test.dart</a></td></tr>
+</table>
+
+### addAll Method
+<table>
+<tr><td>description:</td><td colspan="4">Adds all given values to the List</td></tr>
+<tr><td>return type:</td><td colspan="4">void</td></tr>
+<tr><td>parameter:</td><td>values</td><td>List<dynamic></td><td>mandatory</td><td>The values to add to the List</td></tr>
+<tr><td>code block example:</td><td colspan="4">{{items.addAll(values)}}{{items}}
+variables: {items: [1, 2], values: [3, 4]}
+should render: '[1, 2, 3, 4]'</td></tr>
+<tr><td>test example:</td><td colspan="4"><a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/method/list/add_all_test.dart">add_all_test.dart</a></td></tr>
 </table>
 
 ### insert Method
