@@ -9,7 +9,9 @@ final standardSetMethods = <MethodDefinition<Set, dynamic>>[
   _toListMethod,
   _containsMethod,
   _addMethod,
+  _addAllMethod,
   _removeMethod,
+  _removeAllMethod,
   _clearMethod,
   _joinMethod,
 ];
@@ -182,6 +184,39 @@ final _addMethod = MethodDefinition<Set, void>(
   ],
 );
 
+final _addAllMethod = MethodDefinition<Set, void>(
+  name: 'addAll',
+  parameters: [
+    Parameter<Iterable>(
+      name: 'values',
+      description: 'The values to add to the Set',
+      presence: PresenceMandatory(),
+    ),
+  ],
+  method: (context) {
+    final set = context.owner;
+    final values = context.argumentValues['values'] as Iterable;
+    set.addAll(values);
+    return Future.value();
+  },
+  description: 'Adds all given values to the Set',
+  examples: [
+    ExpressionBlockExample(
+      (delimiter) =>
+          '${delimiter.start}items.addAll(values)${delimiter.end}'
+          '${delimiter.start}items${delimiter.end}',
+      variables: {
+        'items': {1, 2},
+        'values': [2, 3, 4],
+      },
+      shouldRender: '{1, 2, 3, 4}',
+    ),
+    TestFileExample.fromProjectFilePath(
+      'test/src/parser/expression/method/set/add_all_test.dart',
+    ),
+  ],
+);
+
 final _removeMethod = MethodDefinition<Set, void>(
   name: 'remove',
   parameters: [
@@ -219,6 +254,39 @@ final _removeMethod = MethodDefinition<Set, void>(
     ),
     TestFileExample.fromProjectFilePath(
       'test/src/parser/expression/method/set/remove_test.dart',
+    ),
+  ],
+);
+
+final _removeAllMethod = MethodDefinition<Set, void>(
+  name: 'removeAll',
+  parameters: [
+    Parameter<Iterable>(
+      name: 'values',
+      description: 'The values to remove from the Set',
+      presence: PresenceMandatory(),
+    ),
+  ],
+  method: (context) {
+    final set = context.owner;
+    final values = context.argumentValues['values'] as Iterable;
+    set.removeAll(values);
+    return Future.value();
+  },
+  description: 'Removes all given values from the Set',
+  examples: [
+    ExpressionBlockExample(
+      (delimiter) =>
+          '${delimiter.start}items.removeAll(values)${delimiter.end}'
+          '${delimiter.start}items${delimiter.end}',
+      variables: {
+        'items': {1, 2, 3, 4},
+        'values': [2, 3],
+      },
+      shouldRender: '{1, 4}',
+    ),
+    TestFileExample.fromProjectFilePath(
+      'test/src/parser/expression/method/set/remove_all_test.dart',
     ),
   ],
 );

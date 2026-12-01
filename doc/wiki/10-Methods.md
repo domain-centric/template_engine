@@ -488,39 +488,6 @@ should render: 'berry'</td></tr>
 <tr><td>test example:</td><td colspan="4"><a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/method/list/get_test.dart">get_test.dart</a></td></tr>
 </table>
 
-### remove Method
-<table>
-<tr><td>description:</td><td colspan="4">Removes the given value from the List (0 is the first item)</td></tr>
-<tr><td>return type:</td><td colspan="4">void</td></tr>
-<tr><td>parameter:</td><td>value</td><td>dynamic</td><td>mandatory</td><td>The value that we want to remove from the List</td></tr>
-<tr><td>code block example:</td><td colspan="4">{{items.remove("berry")}}{{items}}
-variables: {items: [apple, berry, cherry]}
-should render: '[apple, cherry]'</td></tr>
-<tr><td>test example:</td><td colspan="4"><a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/method/list/remove_test.dart">remove_test.dart</a></td></tr>
-</table>
-
-### removeAll Method
-<table>
-<tr><td>description:</td><td colspan="4">Removes all occurrences of the given values from the List</td></tr>
-<tr><td>return type:</td><td colspan="4">void</td></tr>
-<tr><td>parameter:</td><td>values</td><td>List<dynamic></td><td>mandatory</td><td>The values to remove from the List</td></tr>
-<tr><td>code block example:</td><td colspan="4">{{items.removeAll(values)}}{{items}}
-variables: {items: [apple, berry, cherry, berry], values: [berry, cherry]}
-should render: '[apple]'</td></tr>
-<tr><td>test example:</td><td colspan="4"><a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/method/list/remove_all_test.dart">remove_all_test.dart</a></td></tr>
-</table>
-
-### removeAt Method
-<table>
-<tr><td>description:</td><td colspan="4">Removes the item at the given index from the List (0 is the first item)</td></tr>
-<tr><td>return type:</td><td colspan="4">void</td></tr>
-<tr><td>parameter:</td><td>index</td><td>int</td><td>mandatory</td><td>The index of the item in the List that we want to remove</td></tr>
-<tr><td>code block example:</td><td colspan="4">{{items.removeAt(1)}}{{items}}
-variables: {items: [apple, berry, cherry]}
-should render: '[apple, cherry]'</td></tr>
-<tr><td>test example:</td><td colspan="4"><a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/method/list/remove_at_test.dart">remove_at_test.dart</a></td></tr>
-</table>
-
 ### add Method
 <table>
 <tr><td>description:</td><td colspan="4">Returns the List with the added value</td></tr>
@@ -553,6 +520,39 @@ should render: '[1, 2, 3, 4]'</td></tr>
 variables: {items: [1, 2, 4]}
 should render: '[1, 2, 3, 4]'</td></tr>
 <tr><td>test example:</td><td colspan="4"><a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/method/list/insert_test.dart">insert_test.dart</a></td></tr>
+</table>
+
+### remove Method
+<table>
+<tr><td>description:</td><td colspan="4">Removes the given value from the List (0 is the first item)</td></tr>
+<tr><td>return type:</td><td colspan="4">void</td></tr>
+<tr><td>parameter:</td><td>value</td><td>dynamic</td><td>mandatory</td><td>The value that we want to remove from the List</td></tr>
+<tr><td>code block example:</td><td colspan="4">{{items.remove("berry")}}{{items}}
+variables: {items: [apple, berry, cherry]}
+should render: '[apple, cherry]'</td></tr>
+<tr><td>test example:</td><td colspan="4"><a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/method/list/remove_test.dart">remove_test.dart</a></td></tr>
+</table>
+
+### removeAll Method
+<table>
+<tr><td>description:</td><td colspan="4">Removes all occurrences of the given values from the List</td></tr>
+<tr><td>return type:</td><td colspan="4">void</td></tr>
+<tr><td>parameter:</td><td>values</td><td>List<dynamic></td><td>mandatory</td><td>The values to remove from the List</td></tr>
+<tr><td>code block example:</td><td colspan="4">{{items.removeAll(values)}}{{items}}
+variables: {items: [apple, berry, cherry, berry], values: [berry, cherry]}
+should render: '[apple]'</td></tr>
+<tr><td>test example:</td><td colspan="4"><a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/method/list/remove_all_test.dart">remove_all_test.dart</a></td></tr>
+</table>
+
+### removeAt Method
+<table>
+<tr><td>description:</td><td colspan="4">Removes the item at the given index from the List (0 is the first item)</td></tr>
+<tr><td>return type:</td><td colspan="4">void</td></tr>
+<tr><td>parameter:</td><td>index</td><td>int</td><td>mandatory</td><td>The index of the item in the List that we want to remove</td></tr>
+<tr><td>code block example:</td><td colspan="4">{{items.removeAt(1)}}{{items}}
+variables: {items: [apple, berry, cherry]}
+should render: '[apple, cherry]'</td></tr>
+<tr><td>test example:</td><td colspan="4"><a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/method/list/remove_at_test.dart">remove_at_test.dart</a></td></tr>
 </table>
 
 ### contains Method
@@ -673,6 +673,17 @@ should render: '{1, 2, 3, 7}'</td></tr>
 <tr><td>test example:</td><td colspan="4"><a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/method/set/add_test.dart">add_test.dart</a></td></tr>
 </table>
 
+### addAll Method
+<table>
+<tr><td>description:</td><td colspan="4">Adds all given values to the Set</td></tr>
+<tr><td>return type:</td><td colspan="4">void</td></tr>
+<tr><td>parameter:</td><td>values</td><td>Iterable<dynamic></td><td>mandatory</td><td>The values to add to the Set</td></tr>
+<tr><td>code block example:</td><td colspan="4">{{items.addAll(values)}}{{items}}
+variables: {items: {1, 2}, values: [2, 3, 4]}
+should render: '{1, 2, 3, 4}'</td></tr>
+<tr><td>test example:</td><td colspan="4"><a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/method/set/add_all_test.dart">add_all_test.dart</a></td></tr>
+</table>
+
 ### remove Method
 <table>
 <tr><td>description:</td><td colspan="4">Returns the set, where the value was removed</td></tr>
@@ -682,6 +693,17 @@ should render: '{1, 2, 3, 7}'</td></tr>
 variables: {items: {1, 2, 3}}
 should render: '{1, 3}'</td></tr>
 <tr><td>test example:</td><td colspan="4"><a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/method/set/remove_test.dart">remove_test.dart</a></td></tr>
+</table>
+
+### removeAll Method
+<table>
+<tr><td>description:</td><td colspan="4">Removes all given values from the Set</td></tr>
+<tr><td>return type:</td><td colspan="4">void</td></tr>
+<tr><td>parameter:</td><td>values</td><td>Iterable<dynamic></td><td>mandatory</td><td>The values to remove from the Set</td></tr>
+<tr><td>code block example:</td><td colspan="4">{{items.removeAll(values)}}{{items}}
+variables: {items: {1, 2, 3, 4}, values: [2, 3]}
+should render: '{1, 4}'</td></tr>
+<tr><td>test example:</td><td colspan="4"><a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/method/set/remove_all_test.dart">remove_all_test.dart</a></td></tr>
 </table>
 
 ### clear Method

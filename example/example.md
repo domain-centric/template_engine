@@ -164,12 +164,12 @@
 * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/method/list/to_set_test.dart">to_set_test.dart</a>
 * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/method/list/index_of_test.dart">index_of_test.dart</a>
 * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/method/list/get_test.dart">get_test.dart</a>
-* <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/method/list/remove_test.dart">remove_test.dart</a>
-* <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/method/list/remove_all_test.dart">remove_all_test.dart</a>
-* <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/method/list/remove_at_test.dart">remove_at_test.dart</a>
 * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/method/list/add_test.dart">add_test.dart</a>
 * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/method/list/add_all_test.dart">add_all_test.dart</a>
 * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/method/list/insert_test.dart">insert_test.dart</a>
+* <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/method/list/remove_test.dart">remove_test.dart</a>
+* <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/method/list/remove_all_test.dart">remove_all_test.dart</a>
+* <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/method/list/remove_at_test.dart">remove_at_test.dart</a>
 * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/method/list/contains_test.dart">contains_test.dart</a>
 * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/method/list/clear_test.dart">clear_test.dart</a>
 * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/method/list/join_test.dart">join_test.dart</a>
@@ -182,7 +182,9 @@
 * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/method/set/to_list_test.dart">to_list_test.dart</a>
 * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/method/set/contains_test.dart">contains_test.dart</a>
 * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/method/set/add_test.dart">add_test.dart</a>
+* <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/method/set/add_all_test.dart">add_all_test.dart</a>
 * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/method/set/remove_test.dart">remove_test.dart</a>
+* <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/method/set/remove_all_test.dart">remove_all_test.dart</a>
 * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/method/set/clear_test.dart">clear_test.dart</a>
 * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/method/set/join_test.dart">join_test.dart</a>
 ### Map<dynamic, dynamic>
