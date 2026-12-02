@@ -2,7 +2,8 @@ import 'package:template_engine/template_engine.dart';
 
 final standardDataTypes = <DataTypeDefinition<dynamic>>[
   standardBooleanDataType,
-  standardNumberDataType,
+  standardIntDataType,
+  standardDoubleDataType,
   standardStringDataType,
   standardListDataType,
   standardSetDataType,

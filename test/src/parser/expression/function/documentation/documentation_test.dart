@@ -37,7 +37,10 @@ void main() {
         ),
         () => renderResult.text.should.contain('## Boolean\n'),
         () => renderResult.text.should.contain('## String\n'),
-        () => renderResult.text.should.contain('## Number\n'),
+        () => renderResult.text.should.contain('## Integer\n'),
+        () => renderResult.text.should.contain('## Double\n'),
+        () => renderResult.text.should.contain('## List\n'),
+        () => renderResult.text.should.contain('## Set\n'),
       ]);
     });
 
