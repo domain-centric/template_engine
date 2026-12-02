@@ -18,7 +18,7 @@ class CodeBlockDelimiter {
 class Grammar {
   final CodeBlockDelimiter codeBlockDelimiter;
   final List<StatementDefinition> statements;
-  final List<DataTypeDefinition> dataTypes;
+  final List<DataTypeDefinition<dynamic>> dataTypes;
   final List<ConstantDefinition> constants;
   final Map<String, ConstantDefinition> _constantLookUp;
   final List<UnaryOperatorDefinition> unaryOperators;
@@ -72,7 +72,7 @@ class Grammar {
   Grammar copyWith({
     CodeBlockDelimiter? codeBlockDelimiter,
     List<StatementDefinition>? statements,
-    List<DataTypeDefinition>? dataTypes,
+    List<DataTypeDefinition<dynamic>>? dataTypes,
     List<ConstantDefinition>? constants,
     List<UnaryOperatorDefinition>? unaryOperators,
     List<BinaryOperatorDefinition>? binaryOperators,
@@ -94,8 +94,9 @@ class Grammar {
   Grammar withAdditionalStatements(List<StatementDefinition> additional) =>
       copyWith(statements: [...statements, ...additional]);
 
-  Grammar withAdditionalDataTypes(List<DataTypeDefinition> additional) =>
-      copyWith(dataTypes: [...dataTypes, ...additional]);
+  Grammar withAdditionalDataTypes(
+    List<DataTypeDefinition<dynamic>> additional,
+  ) => copyWith(dataTypes: [...dataTypes, ...additional]);
 
   Grammar withAdditionalConstants(List<ConstantDefinition> additional) =>
       copyWith(constants: [...constants, ...additional]);
@@ -199,7 +200,7 @@ class Grammar {
   ConstantDefinition? findConstant(String lowerCaseConstantName) =>
       _constantLookUp[lowerCaseConstantName];
 
-  DataTypeDefinition? findDataTypeDefinition(List<CodeToken> tokens) =>
+  DataTypeDefinition<dynamic>? findDataTypeDefinition(List<CodeToken> tokens) =>
       dataTypes.firstWhereOrNull((d) => d.matches(tokens));
 
   BinaryOperatorDefinition? findBinaryOperator(

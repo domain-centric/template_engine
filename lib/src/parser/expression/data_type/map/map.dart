@@ -1,6 +1,6 @@
 import 'package:template_engine/template_engine.dart';
 
-final standardMapDataType = DataTypeDefinition(
+final standardMapDataType = DataTypeDefinition<Map<dynamic, dynamic>>(
   documentation: DefinitionDocumentation(
     title: 'Map',
     description: 'A collection of key-value pairs.',

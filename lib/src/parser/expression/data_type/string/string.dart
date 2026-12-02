@@ -1,6 +1,6 @@
 import 'package:template_engine/template_engine.dart';
 
-final standardStringDataType = DataTypeDefinition(
+final standardStringDataType = DataTypeDefinition<String>(
   documentation: DefinitionDocumentation(
     title: 'String',
     description: 'A form of data containing a sequence of characters',

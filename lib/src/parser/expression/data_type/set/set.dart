@@ -1,6 +1,6 @@
 import 'package:template_engine/template_engine.dart';
 
-final standardSetDataType = DataTypeDefinition(
+final standardSetDataType = DataTypeDefinition<Set<dynamic>>(
   documentation: DefinitionDocumentation(
     title: 'Set',
     description: 'An unordered collection of unique objects.',

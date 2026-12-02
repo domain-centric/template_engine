@@ -17,7 +17,7 @@ void main() {
   );
 }
 
-final binary = DataTypeDefinition(
+final binary = DataTypeDefinition<int>(
   documentation: DefinitionDocumentation(
     title: 'Binary',
     description:

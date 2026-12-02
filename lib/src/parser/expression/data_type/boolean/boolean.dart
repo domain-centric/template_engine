@@ -2,7 +2,7 @@ import 'package:template_engine/template_engine.dart';
 
 const _booleanKeywords = {'true', 'false'};
 
-final standardBooleanDataType = DataTypeDefinition(
+final standardBooleanDataType = DataTypeDefinition<bool>(
   documentation: DefinitionDocumentation(
     title: 'Boolean',
     description: 'A form of data with only two possible values: true or false',

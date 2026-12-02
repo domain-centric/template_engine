@@ -1,6 +1,6 @@
 import 'package:template_engine/template_engine.dart';
 
-final standardDataTypes = <DataTypeDefinition>[
+final standardDataTypes = <DataTypeDefinition<dynamic>>[
   standardBooleanDataType,
   standardNumberDataType,
   standardStringDataType,
@@ -14,7 +14,7 @@ final standardDataTypes = <DataTypeDefinition>[
 /// or a function call, might use.
 ///
 /// The [TemplateEngine] supports several default [DataTypeDefinition]s.
-class DataTypeDefinition {
+class DataTypeDefinition<T> {
   /// Documentation that describes the data type.
   final DefinitionDocumentation documentation;
 

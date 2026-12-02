@@ -1,6 +1,6 @@
 import 'package:template_engine/template_engine.dart';
 
-final standardNumberDataType = DataTypeDefinition(
+final standardNumberDataType = DataTypeDefinition<num>(
   documentation: DefinitionDocumentation(
     title: 'Number',
     description: 'A form of data to express the size of something.',
