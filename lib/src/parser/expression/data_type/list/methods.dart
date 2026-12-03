@@ -20,7 +20,7 @@ final standardListMethods = <MethodDefinition<List, dynamic>>[
 final _sortMethod = MethodDefinition<List, void>(
   name: 'sort',
   parameters: [],
-  method: (context) {
+  methodCall: (context) {
     try {
       context.owner.sort();
     } catch (e) {
@@ -29,7 +29,7 @@ final _sortMethod = MethodDefinition<List, void>(
         context.methodLocation,
       );
     }
-    return Future.value();
+    return;
   },
   description:
       'Sorts the List in according to the natural ordering of its elements.',
@@ -52,12 +52,12 @@ final _sortMethod = MethodDefinition<List, void>(
 final _reverseMethod = MethodDefinition<List, void>(
   name: 'reverse',
   parameters: [],
-  method: (context) {
+  methodCall: (context) {
     var list = context.owner;
     var reversedList = list.reversed.toList();
     list.clear();
     list.addAll(reversedList);
-    return Future.value();
+    return;
   },
   description: 'Reverses the order in a list.',
   examples: [
@@ -79,7 +79,7 @@ final _reverseMethod = MethodDefinition<List, void>(
 final _toSetMethod = MethodDefinition<List, Set<dynamic>>(
   name: 'toSet',
   parameters: [],
-  method: (context) => Future.value(context.owner.toSet()),
+  methodCall: (context) => context.owner.toSet(),
 
   description: 'Returns the elements of the List as a Set (a set is a collection of unique items)',
   examples: [
@@ -110,11 +110,11 @@ final _indexOfMethod = MethodDefinition<List, int>(
       presence: PresenceOptionalWithDefaultValue(0),
     ),
   ],
-  method: (context) {
+  methodCall: (context) {
     var valueToFind = context.argumentValues['value'];
     var startIndex = context.argumentValues['start'] as int;
     var list = context.owner;
-    return Future.value(list.indexOf(valueToFind, startIndex));
+    return list.indexOf(valueToFind, startIndex);
   },
   description:
       'Searches the List from index [start] to the end of the list '
@@ -150,7 +150,7 @@ final _getMethod = MethodDefinition<List, dynamic>(
       presence: PresenceOptionalWithDefaultValue(0),
     ),
   ],
-  method: (context) {
+  methodCall: (context) {
     var list = context.owner;
     var index = context.argumentValues['index'];
     if (index < 0 || index >= list.length) {
@@ -159,7 +159,7 @@ final _getMethod = MethodDefinition<List, dynamic>(
         context.argumentLocations['index']!,
       );
     }
-    return Future.value(list[index]);
+    return list[index];
   },
   description:
       'Gets the value of an item in the List using an given index'
@@ -188,7 +188,7 @@ final _removeMethod = MethodDefinition<List, void>(
       presence: PresenceMandatory(),
     ),
   ],
-  method: (context) {
+  methodCall: (context) {
     var list = context.owner;
     var valueToRemove = context.argumentValues['value'];
     if (!list.contains(valueToRemove)) {
@@ -199,7 +199,7 @@ final _removeMethod = MethodDefinition<List, void>(
       );
     }
     list.remove(valueToRemove);
-    return Future.value();
+    return;
   },
   description:
       'Removes the given value from the List '
@@ -229,11 +229,11 @@ final _removeAllMethod = MethodDefinition<List, void>(
       presence: PresenceMandatory(),
     ),
   ],
-  method: (context) {
+  methodCall: (context) {
     final list = context.owner;
     final values = context.argumentValues['values'] as List;
     list.removeWhere(values.contains);
-    return Future.value();
+    return;
   },
   description: 'Removes all occurrences of the given values from the List',
   examples: [
@@ -262,7 +262,7 @@ final _removeAtMethod = MethodDefinition<List, void>(
       presence: PresenceMandatory(),
     ),
   ],
-  method: (context) {
+  methodCall: (context) {
     var list = context.owner;
     var index = context.argumentValues['index'];
     if (index < 0 || index >= list.length) {
@@ -270,10 +270,10 @@ final _removeAtMethod = MethodDefinition<List, void>(
         'Index out of bounds: $index (min:0 max:${list.length - 1})',
         context.argumentLocations['index']!,
       );
-      return Future.value();
+      return;
     }
     list.removeAt(index);
-    return Future.value();
+    return;
   },
   description:
       'Removes the item at the given index from the List '
@@ -304,11 +304,11 @@ final _addMethod = MethodDefinition<List, void>(
     ),
   ],
 
-  method: (context) {
+  methodCall: (context) {
     var list = context.owner;
     var value = context.argumentValues['value'];
     list.add(value);
-    return Future.value();
+    return;
   },
   description: 'Returns the List with the added value',
   examples: [
@@ -336,11 +336,11 @@ final _addAllMethod = MethodDefinition<List, void>(
       presence: PresenceMandatory(),
     ),
   ],
-  method: (context) {
+  methodCall: (context) {
     final list = context.owner;
     final values = context.argumentValues['values'] as List;
     list.addAll(values);
-    return Future.value();
+    return;
   },
   description: 'Adds all given values to the List',
   examples: [
@@ -375,7 +375,7 @@ final _insertMethod = MethodDefinition<List, void>(
     ),
   ],
 
-  method: (context) {
+  methodCall: (context) {
     var list = context.owner;
     var index = context.argumentValues['index'] as int;
     if (index < 0 || index > list.length) {
@@ -383,11 +383,11 @@ final _insertMethod = MethodDefinition<List, void>(
         'Index out of bounds: $index (min:0 max:${list.length})',
         context.argumentLocations['index']!,
       );
-      return Future.value();
+      return;
     }
     var value = context.argumentValues['value'];
     list.insert(index, value);
-    return Future.value();
+    return;
   },
   description: 'Adds a value to the List',
   examples: [
@@ -415,10 +415,10 @@ final _containsMethod = MethodDefinition<List, bool>(
       presence: PresenceMandatory(),
     ),
   ],
-  method: (context) {
+  methodCall: (context) {
     var list = context.owner;
     var value = context.argumentValues['value'];
-    return Future.value(list.contains(value));
+    return list.contains(value);
   },
   description:
       'Returns true if a given value is part of the List, '
@@ -441,10 +441,10 @@ final _containsMethod = MethodDefinition<List, bool>(
 final _clearMethod = MethodDefinition<List, void>(
   name: 'clear',
   parameters: [],
-  method: (context) {
+  methodCall: (context) {
     var list = context.owner;
     list.clear();
-    return Future.value();
+    return;
   },
   description: 'Returns the List, where all items are removed',
   examples: [
@@ -472,9 +472,9 @@ final _joinMethod = MethodDefinition<List, String>(
       presence: PresenceOptionalWithDefaultValue(''),
     ),
   ],
-  method: (context) {
+  methodCall: (context) {
     final separator = context.argumentValues['separator'] as String;
-    return Future.value(context.owner.join(separator));
+    return context.owner.join(separator);
   },
   description: 'Returns the List items as a String, separated by the separator',
   examples: [

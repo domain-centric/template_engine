@@ -16,7 +16,7 @@ final _getMethod = MethodDefinition<Map, dynamic>(
       presence: PresenceMandatory(),
     ),
   ],
-  method: (context) {
+  methodCall: (context) {
     var map = context.owner;
     var key = context.argumentValues['key'];
 
@@ -25,9 +25,9 @@ final _getMethod = MethodDefinition<Map, dynamic>(
         'Key not found: `$key`',
         context.argumentLocations['key']!,
       );
-      return Future.value(null);
+      return null;
     }
-    return Future.value(map[key]);
+    return map[key];
   },
   description:
       'Gets the value of an item in the Map using a given key. '
@@ -49,9 +49,9 @@ final _getMethod = MethodDefinition<Map, dynamic>(
 final _clearMethod = MethodDefinition<Map, void>(
   name: 'clear',
   parameters: [],
-  method: (context) {
+  methodCall: (context) {
     context.owner.clear();
-    return Future.value();
+    return;
   },
   description: 'Returns the Map, where all keys and values are removed',
   examples: [
@@ -84,12 +84,12 @@ final _putMethod = MethodDefinition<Map, void>(
       presence: PresenceMandatory(),
     ),
   ],
-  method: (context) {
+  methodCall: (context) {
     var map = context.owner;
     var key = context.argumentValues['key'];
     var value = context.argumentValues['value'];
     map[key] = value;
-    return Future.value();
+    return;
   },
   description: 'Returns the map with the added key and value pair',
   examples: [
@@ -117,11 +117,11 @@ final _removeMethod = MethodDefinition<Map, void>(
       presence: PresenceMandatory(),
     ),
   ],
-  method: (context) {
+  methodCall: (context) {
     var map = context.owner;
     var key = context.argumentValues['key'];
     map.remove(key);
-    return Future.value();
+    return;
   },
   description: 'Returns the map with the removed key and value pair',
   examples: [

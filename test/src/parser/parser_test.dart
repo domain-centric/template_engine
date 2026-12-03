@@ -76,7 +76,7 @@ void main() {
         MethodDefinition<List, void>(
           name: 'clearItems',
           parameters: const [],
-          method: (context) {
+          methodCall: (context) {
             context.owner.clear();
             return Future<void>.value();
           },

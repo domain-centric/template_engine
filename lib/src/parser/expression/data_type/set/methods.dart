@@ -14,7 +14,7 @@ final standardSetMethods = <MethodDefinition<Set, dynamic>>[
 final _toListMethod = MethodDefinition<Set, List<dynamic>>(
   name: 'toList',
   parameters: [],
-  method: (context) => Future.value(context.owner.toList()),
+  methodCall: (context) => context.owner.toList(),
 
   description: 'Returns the elements of the Set as a List',
   examples: [
@@ -40,11 +40,11 @@ final _addMethod = MethodDefinition<Set, void>(
       presence: PresenceMandatory(),
     ),
   ],
-  method: (context) {
+  methodCall: (context) {
     var value = context.argumentValues['value'];
     var set = context.owner;
     set.add(value);
-    return Future.value();
+    return;
   },
   description: 'Returns the set with the added value',
   examples: [
@@ -72,11 +72,11 @@ final _addAllMethod = MethodDefinition<Set, void>(
       presence: PresenceMandatory(),
     ),
   ],
-  method: (context) {
+  methodCall: (context) {
     final set = context.owner;
     final values = context.argumentValues['values'] as Iterable;
     set.addAll(values);
-    return Future.value();
+    return;
   },
   description: 'Adds all given values to the Set',
   examples: [
@@ -105,12 +105,12 @@ final _removeMethod = MethodDefinition<Set, void>(
       presence: PresenceMandatory(),
     ),
   ],
-  method: (context) {
+  methodCall: (context) {
     var set = context.owner;
     var valueToRemove = context.argumentValues['value'];
     if (set.contains(valueToRemove)) {
       set.remove(valueToRemove);
-      return Future.value();
+      return;
     } else {
       context.addWarning(
         'Item `$valueToRemove` is not part of the Set '
@@ -118,7 +118,7 @@ final _removeMethod = MethodDefinition<Set, void>(
         context.argumentLocations['value']!,
       );
     }
-    return Future.value();
+    return;
   },
   description: 'Returns the set, where the value was removed',
   examples: [
@@ -146,11 +146,11 @@ final _removeAllMethod = MethodDefinition<Set, void>(
       presence: PresenceMandatory(),
     ),
   ],
-  method: (context) {
+  methodCall: (context) {
     final set = context.owner;
     final values = context.argumentValues['values'] as Iterable;
     set.removeAll(values);
-    return Future.value();
+    return;
   },
   description: 'Removes all given values from the Set',
   examples: [
@@ -173,10 +173,10 @@ final _removeAllMethod = MethodDefinition<Set, void>(
 final _clearMethod = MethodDefinition<Set, void>(
   name: 'clear',
   parameters: [],
-  method: (context) {
+  methodCall: (context) {
     var set = context.owner;
     set.clear();
-    return Future.value();
+    return;
   },
   description: 'Returns the set, where all items are removed',
   examples: [
@@ -204,11 +204,11 @@ final _containsMethod = MethodDefinition<Set, bool>(
       presence: PresenceMandatory(),
     ),
   ],
-  method: (context) {
+  methodCall: (context) {
     var value = context.argumentValues['value'];
     var set = context.owner;
     var contains = set.contains(value);
-    return Future.value(contains);
+    return contains;
   },
   description: 'Returns if a Set contains a given value',
   examples: [
@@ -234,9 +234,9 @@ final _joinMethod = MethodDefinition<Set, String>(
       presence: PresenceOptionalWithDefaultValue(''),
     ),
   ],
-  method: (context) {
+  methodCall: (context) {
     final separator = context.argumentValues['separator'] as String;
-    return Future.value(context.owner.join(separator));
+    return context.owner.join(separator);
   },
   description: 'Returns the Set items as a String, separated by the separator',
   examples: [

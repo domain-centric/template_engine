@@ -34,7 +34,7 @@ final standardStringMethods = <MethodDefinition<String, dynamic>>[
 final toNumberMethod = MethodDefinition<String, num>(
   name: 'toNumber',
   parameters: [],
-  method: (context) {
+  methodCall: (context) {
     var string = context.owner;
     var parseResult = num.tryParse(string);
     if (parseResult == null) {
@@ -43,7 +43,7 @@ final toNumberMethod = MethodDefinition<String, num>(
         context.methodLocation,
       );
     } else {
-      return Future.value(parseResult);
+      return parseResult;
     }
   },
   description: 'Returns a string as a number (int or double). ',
@@ -65,7 +65,7 @@ final toNumberMethod = MethodDefinition<String, num>(
 final toUpperCaseMethod = MethodDefinition<String, String>(
   name: 'toUpperCase',
   parameters: [],
-  method: (context) => Future.value(context.owner.toUpperCase()),
+  methodCall: (context) => context.owner.toUpperCase(),
   description: 'Returns a string where all characters are in upper case',
   examples: [
     ExpressionBlockExample(
@@ -81,7 +81,7 @@ final toUpperCaseMethod = MethodDefinition<String, String>(
 final toLowerCaseMethod = MethodDefinition<String, String>(
   name: 'toLowerCase',
   parameters: [],
-  method: (context) => Future.value(context.owner.toLowerCase()),
+  methodCall: (context) => context.owner.toLowerCase(),
 
   description: 'Returns a string where all characters are in lower case',
   examples: [
@@ -98,7 +98,7 @@ final toLowerCaseMethod = MethodDefinition<String, String>(
 final toCamelCaseMethod = MethodDefinition<String, String>(
   name: 'toCamelCase',
   parameters: [],
-  method: (context) => Future.value(ReCase(context.owner).camelCase),
+  methodCall: (context) => ReCase(context.owner).camelCase,
   description: 'Returns a string converted to camelCase',
   examples: [
     ExpressionBlockExample(
@@ -115,7 +115,7 @@ final toCamelCaseMethod = MethodDefinition<String, String>(
 final toConstantCaseMethod = MethodDefinition<String, String>(
   name: 'toConstantCase',
   parameters: [],
-  method: (context) => Future.value(ReCase(context.owner).constantCase),
+  methodCall: (context) => ReCase(context.owner).constantCase,
   description: 'Returns a string converted to CONSTANT_CASE',
   examples: [
     ExpressionBlockExample(
@@ -132,7 +132,7 @@ final toConstantCaseMethod = MethodDefinition<String, String>(
 final toSentenceCaseMethod = MethodDefinition<String, String>(
   name: 'toSentenceCase',
   parameters: [],
-  method: (context) => Future.value(ReCase(context.owner).sentenceCase),
+  methodCall: (context) => ReCase(context.owner).sentenceCase,
   description: 'Returns a string converted to sentence case',
   examples: [
     ExpressionBlockExample(
@@ -149,7 +149,7 @@ final toSentenceCaseMethod = MethodDefinition<String, String>(
 final toSnakeCaseMethod = MethodDefinition<String, String>(
   name: 'toSnakeCase',
   parameters: [],
-  method: (context) => Future.value(ReCase(context.owner).snakeCase),
+  methodCall: (context) => ReCase(context.owner).snakeCase,
   description: 'Returns a string converted to snake_case',
   examples: [
     ExpressionBlockExample(
@@ -166,7 +166,7 @@ final toSnakeCaseMethod = MethodDefinition<String, String>(
 final toDotCaseMethod = MethodDefinition<String, String>(
   name: 'toDotCase',
   parameters: [],
-  method: (context) => Future.value(ReCase(context.owner).dotCase),
+  methodCall: (context) => ReCase(context.owner).dotCase,
   description: 'Returns a string converted to dot.case',
   examples: [
     ExpressionBlockExample(
@@ -183,7 +183,7 @@ final toDotCaseMethod = MethodDefinition<String, String>(
 final toParamCaseMethod = MethodDefinition<String, String>(
   name: 'toParamCase',
   parameters: [],
-  method: (context) => Future.value(ReCase(context.owner).paramCase),
+  methodCall: (context) => ReCase(context.owner).paramCase,
   description: 'Returns a string converted to param-case',
   examples: [
     ExpressionBlockExample(
@@ -200,7 +200,7 @@ final toParamCaseMethod = MethodDefinition<String, String>(
 final toPathCaseMethod = MethodDefinition<String, String>(
   name: 'toPathCase',
   parameters: [],
-  method: (context) => Future.value(ReCase(context.owner).pathCase),
+  methodCall: (context) => ReCase(context.owner).pathCase,
   description: 'Returns a string converted to path/case',
   examples: [
     ExpressionBlockExample(
@@ -217,7 +217,7 @@ final toPathCaseMethod = MethodDefinition<String, String>(
 final toPascalCaseMethod = MethodDefinition<String, String>(
   name: 'toPascalCase',
   parameters: [],
-  method: (context) => Future.value(ReCase(context.owner).pascalCase),
+  methodCall: (context) => ReCase(context.owner).pascalCase,
   description: 'Returns a string converted to PascalCase',
   examples: [
     ExpressionBlockExample(
@@ -234,7 +234,7 @@ final toPascalCaseMethod = MethodDefinition<String, String>(
 final toHeaderCaseMethod = MethodDefinition<String, String>(
   name: 'toHeaderCase',
   parameters: [],
-  method: (context) => Future.value(ReCase(context.owner).headerCase),
+  methodCall: (context) => ReCase(context.owner).headerCase,
   description: 'Returns a string converted to Header-Case',
   examples: [
     ExpressionBlockExample(
@@ -251,7 +251,7 @@ final toHeaderCaseMethod = MethodDefinition<String, String>(
 final toTitleCaseMethod = MethodDefinition<String, String>(
   name: 'toTitleCase',
   parameters: [],
-  method: (context) => Future.value(ReCase(context.owner).titleCase),
+  methodCall: (context) => ReCase(context.owner).titleCase,
   description: 'Returns a string converted to Title Case',
   examples: [
     ExpressionBlockExample(
@@ -268,7 +268,7 @@ final toTitleCaseMethod = MethodDefinition<String, String>(
 final escapeXmlTextMethod = MethodDefinition<String, String>(
   name: 'escapeXmlText',
   parameters: [],
-  method: (context) => Future.value(_escapeXmlText(context.owner)),
+  methodCall: (context) => _escapeXmlText(context.owner),
   description:
       'Escapes a string for use as XML text content by replacing &, <, and >',
   examples: [
@@ -286,11 +286,10 @@ final escapeXmlTextMethod = MethodDefinition<String, String>(
 final escapeXmlAttributeMethod = MethodDefinition<String, String>(
   name: 'escapeXmlAttribute',
   parameters: [],
-  method: (context) => Future.value(
-    _escapeXmlText(context.owner)
-        .replaceAll('"', '&quot;')
-        .replaceAll("'", '&apos;'),
-  ),
+  methodCall: (context) =>
+      _escapeXmlText(context.owner)
+          .replaceAll('"', '&quot;')
+          .replaceAll("'", '&apos;'),
   description: 'Escapes a string for use as an XML attribute value by replacing &, <, >, quotes, and apostrophes',
   examples: [
     ExpressionBlockExample(
@@ -312,7 +311,7 @@ String _escapeXmlText(String value) => value
 final trimMethod = MethodDefinition<String, String>(
   name: 'trim',
   parameters: [],
-  method: (context) => Future.value(context.owner.trim()),
+  methodCall: (context) => context.owner.trim(),
   description: 'Returns a string without any leading and trailing whitespace',
   examples: [
     ExpressionBlockExample(
@@ -328,7 +327,7 @@ final trimMethod = MethodDefinition<String, String>(
 final trimLeftMethod = MethodDefinition<String, String>(
   name: 'trimLeft',
   parameters: [],
-  method: (context) => Future.value(context.owner.trimLeft()),
+  methodCall: (context) => context.owner.trimLeft(),
   description: 'Returns a string without any leading whitespace',
   examples: [
     ExpressionBlockExample(
@@ -344,7 +343,7 @@ final trimLeftMethod = MethodDefinition<String, String>(
 final trimRightMethod = MethodDefinition<String, String>(
   name: 'trimRight',
   parameters: [],
-  method: (context) => Future.value(context.owner.trimRight()),
+  methodCall: (context) => context.owner.trimRight(),
   description: 'Returns a string without any trailing whitespace',
   examples: [
     ExpressionBlockExample(
@@ -372,11 +371,11 @@ final padLeftMethod = MethodDefinition<String, String>(
       presence: PresenceOptionalWithDefaultValue(' '),
     ),
   ],
-  method: (context) {
+  methodCall: (context) {
     final width = context.argumentValues['width'] as int;
     final padding = context.argumentValues['padding'] as String;
     var string = context.owner;
-    return Future.value(string.padLeft(width, padding));
+    return string.padLeft(width, padding);
   },
   description: 'Returns a string with padding added to the left',
   examples: [
@@ -404,11 +403,11 @@ final padRightMethod = MethodDefinition<String, String>(
       presence: PresenceOptionalWithDefaultValue(' '),
     ),
   ],
-  method: (context) {
+  methodCall: (context) {
     final width = context.argumentValues['width'] as int;
     final padding = context.argumentValues['padding'] as String;
     var string = context.owner;
-    return Future.value(string.padRight(width, padding));
+    return string.padRight(width, padding);
   },
   description: 'Returns a string with padding added to the right',
   examples: [
@@ -436,11 +435,11 @@ final subStringMethod = MethodDefinition<String, String>(
       presence: PresenceOptional(),
     ),
   ],
-  method: (context) {
+  methodCall: (context) {
     final start = context.argumentValues['start'] as int;
     final end = context.argumentValues['end'] as int?;
     var string = context.owner;
-    return Future.value(string.substring(start, end));
+    return string.substring(start, end);
   },
   description: 'Returns a substring of the string',
   examples: [
@@ -473,10 +472,10 @@ final splitMethod = MethodDefinition<String, List<String>>(
       presence: PresenceMandatory(),
     ),
   ],
-  method: (context) {
+  methodCall: (context) {
     final pattern = context.argumentValues['pattern'] as String;
     var string = context.owner;
-    return Future.value(string.split(pattern));
+    return string.split(pattern);
   },
   description: 'Returns a list of strings obtained by splitting the string at each occurrence of the pattern',
   examples: [
@@ -510,11 +509,11 @@ final replaceFirstMethod = MethodDefinition<String, String>(
       presence: PresenceMandatory(),
     ),
   ],
-  method: (context) {
+  methodCall: (context) {
     final from = context.argumentValues['from'] as String;
     final to = context.argumentValues['to'] as String;
     var string = context.owner;
-    return Future.value(string.replaceFirst(from, to));
+    return string.replaceFirst(from, to);
   },
   description:
       'Returns a string with the first occurrence of a substring replaced',
@@ -544,11 +543,11 @@ final replaceAllMethod = MethodDefinition<String, String>(
       presence: PresenceMandatory(),
     ),
   ],
-  method: (context) {
+  methodCall: (context) {
     final from = context.argumentValues['from'] as String;
     final to = context.argumentValues['to'] as String;
     var string = context.owner;
-    return Future.value(string.replaceAll(from, to));
+    return string.replaceAll(from, to);
   },
   description: 'Returns a string with all occurrences of a substring replaced',
   examples: [
@@ -577,11 +576,11 @@ final startsWithMethod = MethodDefinition<String, bool>(
       presence: PresenceOptionalWithDefaultValue(0),
     ),
   ],
-  method: (context) {
+  methodCall: (context) {
     final pattern = context.argumentValues['pattern'] as String;
     final index = context.argumentValues['index'] as int;
     var string = context.owner;
-    return Future.value(string.startsWith(pattern, index));
+    return string.startsWith(pattern, index);
   },
   description: 'Returns a boolean indicating if the string starts with the specified pattern',
   examples: [
@@ -605,10 +604,10 @@ final endsWithMethod = MethodDefinition<String, bool>(
       presence: PresenceMandatory(),
     ),
   ],
-  method: (context) {
+  methodCall: (context) {
     final pattern = context.argumentValues['pattern'] as String;
     var string = context.owner;
-    return Future.value(string.endsWith(pattern));
+    return string.endsWith(pattern);
   },
   description: 'Returns a boolean indicating if the string ends with the specified pattern',
   examples: [
@@ -637,11 +636,11 @@ final indexOfMethod = MethodDefinition<String, int>(
       presence: PresenceOptionalWithDefaultValue(0),
     ),
   ],
-  method: (context) {
+  methodCall: (context) {
     final pattern = context.argumentValues['pattern'] as String;
     final start = context.argumentValues['start'] as int;
     var string = context.owner;
-    return Future.value(string.indexOf(pattern, start));
+    return string.indexOf(pattern, start);
   },
   description:
       'Returns the index of the first occurrence of the specified pattern '

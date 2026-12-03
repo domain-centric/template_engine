@@ -98,27 +98,26 @@ class MethodDefinition<OWNER_TYPE, RETURN_TYPE>
 
   /// A function that executes the method
   ///
-  /// returns a [Future] of the return type of the method
-  /// If the method returns a void the method should return a Future.value()
+  /// returns the return type of the method, synchronously or asynchronously
   ///
   /// Throws a [Error] (preferably a RenderError) if the method fails to execute
   ///
   /// Adds an error to the [RenderContext.errors] if there was a problem
   /// but the method was able to return a value
-  final Future<RETURN_TYPE> Function(MethodCallContext<OWNER_TYPE> context)
-  method;
+  final FutureOr<RETURN_TYPE> Function(MethodCallContext<OWNER_TYPE> context)
+  methodCall;
 
   MethodDefinition({
     required this.name,
     required this.parameters,
-    required this.method,
+    required this.methodCall,
     required this.description,
     required this.examples,
   }) {
     validateIdentifier(nameType: 'method name', nameToValidate: name);
   }
 
-  /// Wraps a call to the [method] function
+  /// Wraps a call to the [methodCall] function
   /// and provides a [MethodCallContext] to it
   Future<RETURN_TYPE> callMethod(
     RenderContext renderContext,
@@ -135,7 +134,7 @@ class MethodDefinition<OWNER_TYPE, RETURN_TYPE>
       argumentValues,
     );
 
-    return await method(context);
+    return await methodCall(context);
   }
 
   bool isOwnerType(dynamic methodOwner) => methodOwner is OWNER_TYPE;

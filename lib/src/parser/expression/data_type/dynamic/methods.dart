@@ -7,7 +7,7 @@ final standardDynamicMethods = <MethodDefinition<dynamic, dynamic>>[
 final toStringMethod = MethodDefinition<dynamic, String>(
   name: 'toString',
   parameters: [],
-  method: (context) => Future.value(context.owner.toString()),
+  methodCall: (context) => context.owner.toString(),
   description: 'Returns the string representation of the object',
   examples: [
     ExpressionBlockExample(

@@ -17,7 +17,7 @@ final _toRadixStringMethod = MethodDefinition<int, String>(
       presence: PresenceMandatory(),
     ),
   ],
-  method: (context) {
+  methodCall: (context) {
     var radix = context.argumentValues['radix'];
     if (radix < 2) {
       radix = 2;
@@ -33,7 +33,7 @@ final _toRadixStringMethod = MethodDefinition<int, String>(
         context.argumentLocations['radix']!,
       );
     }
-    return Future.value(context.owner.toRadixString(radix));
+    return context.owner.toRadixString(radix);
   },
 
   description:

@@ -10,7 +10,7 @@ final standardNumberMethods = <MethodDefinition<num, dynamic>>[
 final _toIntMethod = MethodDefinition<num, int>(
   name: 'toInt',
   parameters: [],
-  method: (context) => Future.value(context.owner.toInt()),
+  methodCall: (context) => context.owner.toInt(),
 
   description: 'Returns this number truncated to an integer.',
   examples: [
@@ -27,12 +27,12 @@ final _toIntMethod = MethodDefinition<num, int>(
 final _toDoubleMethod = MethodDefinition<num, double>(
   name: 'toDouble',
   parameters: [],
-  method: (context) {
+  methodCall: (context) {
     var number = context.owner;
     if (number is double) {
-      return Future.value(number);
+      return number;
     } else {
-      return Future.value(number.toDouble());
+      return number.toDouble();
     }
   },
 
@@ -57,7 +57,7 @@ final _toStringAsFixedMethod = MethodDefinition<num, String>(
       presence: PresenceMandatory(),
     ),
   ],
-  method: (context) {
+  methodCall: (context) {
     var fractionDigits = context.argumentValues['fractionDigits'];
     if (fractionDigits < 0) {
       fractionDigits = 0;
@@ -67,7 +67,7 @@ final _toStringAsFixedMethod = MethodDefinition<num, String>(
       );
     }
     var number = context.owner;
-    return Future.value(number.toStringAsFixed(fractionDigits));
+    return number.toStringAsFixed(fractionDigits);
   },
 
   description: 'Returns this number to a String with a given number of digits.',
@@ -92,10 +92,10 @@ final _toStringAsExponentialMethod = MethodDefinition<num, String>(
       presence: PresenceOptional(),
     ),
   ],
-  method: (context) {
+  methodCall: (context) {
     final fractionDigits = context.argumentValues['fractionDigits'] as int?;
     var number = context.owner;
-    return Future.value(number.toStringAsExponential(fractionDigits));
+    return number.toStringAsExponential(fractionDigits);
   },
 
   description:

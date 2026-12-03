@@ -10,7 +10,7 @@ final standardDoubleMethods = <MethodDefinition<double, dynamic>>[
 final _roundMethod = MethodDefinition<double, int>(
   name: 'round',
   parameters: [],
-  method: (context) => Future.value(context.owner.round()),
+  methodCall: (context) => context.owner.round(),
 
   description: "Returns the integer closest to this number.",
   examples: [
@@ -27,7 +27,7 @@ final _roundMethod = MethodDefinition<double, int>(
 final _truncateMethod = MethodDefinition<double, int>(
   name: 'truncate',
   parameters: [],
-  method: (context) => Future.value(context.owner.truncate()),
+  methodCall: (context) => context.owner.truncate(),
 
   description:
       "Returns the integer obtained by discarding "
@@ -46,7 +46,7 @@ final _truncateMethod = MethodDefinition<double, int>(
 final _floorMethod = MethodDefinition<double, int>(
   name: 'floor',
   parameters: [],
-  method: (context) => Future.value(context.owner.floor()),
+  methodCall: (context) => context.owner.floor(),
 
   description: "Returns the greatest integer no greater than this number.",
   examples: [
@@ -63,7 +63,7 @@ final _floorMethod = MethodDefinition<double, int>(
 final _ceilMethod = MethodDefinition<double, int>(
   name: 'ceil',
   parameters: [],
-  method: (context) => Future.value(context.owner.ceil()),
+  methodCall: (context) => context.owner.ceil(),
 
   description:
       "Returns the least integer that is not smaller than this number.",

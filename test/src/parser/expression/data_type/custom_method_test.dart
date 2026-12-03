@@ -9,7 +9,7 @@ void main() {
       description: 'Checks if a number is even',
       parameters: [],
       examples: [],
-      method: (context) {
+      methodCall: (context) {
         var intValue = context.owner;
         return Future.value(intValue % 2 == 0);
       },
@@ -21,7 +21,7 @@ void main() {
         Parameter<int>(name: 'other', presence: PresenceMandatory()),
       ],
       examples: [],
-      method: (context) =>
+      methodCall: (context) =>
           Future.value(context.owner == context.argumentValues['other']),
     ),
   ]);
