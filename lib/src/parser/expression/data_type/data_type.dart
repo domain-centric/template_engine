@@ -35,6 +35,9 @@ class DataTypeDefinition<T> {
   /// Optional: a list of methods that can be called on this data type.
   final List<MethodDefinition> methods;
 
+  /// Optional: a list of properties that can be accessed on this data type.
+  final List<PropertyDefinition> properties;
+
   /// Unary operators supported by this data type.
   final List<UnaryOperatorDefinition> unaryOperators;
 
@@ -47,12 +50,14 @@ class DataTypeDefinition<T> {
     required this.matches,
     required this.parse,
     this.methods = const [],
+    this.properties = const [],
     this.unaryOperators = const [],
     this.binaryOperators = const [],
   });
 
   DataTypeDefinition<T> copyWith({
     List<MethodDefinition>? methods,
+    List<PropertyDefinition>? properties,
     List<UnaryOperatorDefinition>? unaryOperators,
     List<BinaryOperatorDefinition>? binaryOperators,
   }) => DataTypeDefinition<T>(
@@ -61,6 +66,7 @@ class DataTypeDefinition<T> {
     matches: matches,
     parse: parse,
     methods: methods ?? this.methods,
+    properties: properties ?? this.properties,
     unaryOperators: unaryOperators ?? this.unaryOperators,
     binaryOperators: binaryOperators ?? this.binaryOperators,
   );
@@ -79,6 +85,7 @@ String aggregatedDataTypeDocumentation(Grammar grammar, int titleLevel) {
     'supports several default DataTypes.',
   );
   markDown.writeln(methodDocumentation(grammar, titleLevel + 1));
+  markDown.writeln(propertyDocumentation(grammar, titleLevel + 1));
 
   markDown.writeln(operatorDocumentation(grammar, titleLevel + 1));
 

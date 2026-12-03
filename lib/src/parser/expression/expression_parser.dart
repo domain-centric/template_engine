@@ -354,8 +354,20 @@ class ExpressionParser {
     // assuming the property name is an identifier (see _isPropertyAccess())
     // so no further error checking is needed here
 
+    final location = tokens.currentLocation;
+    final propertyDefinitions = grammar.findProperty(
+      propertyNameToken.value.toLowerCase(),
+    );
+    if (propertyDefinitions != null) {
+      return PropertyAccessExpression(
+        location: location,
+        owner: left,
+        propertyName: propertyNameToken.value,
+        propertyDefinitions: propertyDefinitions,
+      );
+    }
     return MapPropertyExpression(
-      location: tokens.currentLocation,
+      location: location,
       owner: left,
       propertyName: propertyNameToken.value,
     );

@@ -29,6 +29,8 @@ class Grammar {
       _createBinaryOperators();
   late final Map<String, List<BinaryOperatorDefinition>> _binaryOperatorLookUp =
       _createBinaryOperatorLookUp();
+  late final Map<String, List<PropertyDefinition>> _propertyLookUp =
+      _createPropertyLookUp();
   final List<FunctionGroup> functionGroups;
   final Map<String, FunctionDefinition> _functionLookUp;
 
@@ -250,6 +252,35 @@ class Grammar {
     return copyWith(dataTypes: updatedDataTypes);
   }
 
+  Grammar withAdditionalProperties(List<PropertyDefinition> additional) {
+    final updatedDataTypes = dataTypes.map((dataType) {
+      final matchingProperties = additional.where((property) {
+        if (property.ownerType == dataType.ownerType) {
+          return true;
+        }
+        if (property.ownerType == num &&
+            (dataType.ownerType == int || dataType.ownerType == double)) {
+          return true;
+        }
+        return property.ownerType == dynamic;
+      });
+
+      final properties = <PropertyDefinition>[...dataType.properties];
+      for (final property in matchingProperties) {
+        if (!properties.any(
+          (existing) =>
+              existing.ownerType == property.ownerType &&
+              existing.name.toLowerCase() == property.name.toLowerCase(),
+        )) {
+          properties.add(property);
+        }
+      }
+      return dataType.copyWith(properties: properties);
+    }).toList();
+
+    return copyWith(dataTypes: updatedDataTypes);
+  }
+
   /// * collects reservedKeywords
   /// * makes them all lower case (case unsensitive)
   /// * orders them from long to short (if keywords start with the same letter, try the longer words first)
@@ -312,6 +343,16 @@ class Grammar {
   late final Map<String, List<MethodDefinition>> _methodLookUp =
       _createMethodsPerMethodName();
 
+  Map<String, List<PropertyDefinition>> _createPropertyLookUp() {
+    final lookUp = <String, List<PropertyDefinition>>{};
+    for (final property in dataTypes.expand(
+      (dataType) => dataType.properties,
+    )) {
+      lookUp.putIfAbsent(property.name.toLowerCase(), () => []).add(property);
+    }
+    return lookUp;
+  }
+
   StatementDefinition? findStatementDefinition(CodeTokenStream tokenStream) {
     for (final statementDef in statements) {
       if (statementDef.matches(tokenStream.clone())) {
@@ -326,6 +367,9 @@ class Grammar {
 
   List<MethodDefinition>? findMethod(String lowerCaseMethodName) =>
       _methodLookUp[lowerCaseMethodName];
+
+  List<PropertyDefinition>? findProperty(String lowerCasePropertyName) =>
+      _propertyLookUp[lowerCasePropertyName];
 
   ConstantDefinition? findConstant(String lowerCaseConstantName) =>
       _constantLookUp[lowerCaseConstantName];
