@@ -5,7 +5,7 @@ import 'package:test/test.dart';
 void main() {
   test('{{3.141}} should be rendered as a double', () async {
     final engine = TemplateEngine();
-    final parseResult = await engine.parseText('{{3.141.type()}}');
+    final parseResult = await engine.parseText('{{3.141.type}}');
     final renderResult = await engine.render(parseResult);
     renderResult.text.should.be('double');
   });

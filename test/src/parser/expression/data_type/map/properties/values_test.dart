@@ -3,9 +3,9 @@ import 'package:template_engine/template_engine.dart';
 import 'package:test/test.dart';
 
 void main() {
-  test("{{items.values()}} should render: {4, 5, 7}", () async {
+  test("{{items.values}} should render: {4, 5, 7}", () async {
     var engine = TemplateEngine();
-    var parseResult = await engine.parseText("{{items.values()}}");
+    var parseResult = await engine.parseText("{{items.values}}");
     var renderResult = await engine.render(
       parseResult,
       variables: {
@@ -19,9 +19,9 @@ void main() {
     renderResult.text.should.be("[{4, 5, 7}, {apple, banana}]");
   });
 
-  test("{{items.values()}} should render: {}", () async {
+  test("{{items.values}} should render: {}", () async {
     var engine = TemplateEngine();
-    var parseResult = await engine.parseText("{{items.values()}}");
+    var parseResult = await engine.parseText("{{items.values}}");
     var renderResult = await engine.render(
       parseResult,
       variables: {'items': {}},

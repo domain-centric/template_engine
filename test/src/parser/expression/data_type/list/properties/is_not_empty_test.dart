@@ -3,9 +3,9 @@ import 'package:template_engine/template_engine.dart';
 import 'package:test/test.dart';
 
 void main() {
-  test("{{items.isNotEmpty()}} should render: true", () async {
+  test("{{items.isNotEmpty}} should render: true", () async {
     var engine = TemplateEngine();
-    var parseResult = await engine.parseText("{{items.isNotEmpty()}}");
+    var parseResult = await engine.parseText("{{items.isNotEmpty}}");
     var renderResult = await engine.render(
       parseResult,
       variables: {
@@ -15,9 +15,9 @@ void main() {
     renderResult.errors.should.beEmpty();
     renderResult.text.should.be('true');
   });
-  test("{{items.isNotEmpty()}} should render: false", () async {
+  test("{{items.isNotEmpty}} should render: false", () async {
     var engine = TemplateEngine();
-    var parseResult = await engine.parseText("{{items.isNotEmpty()}}");
+    var parseResult = await engine.parseText("{{items.isNotEmpty}}");
     var renderResult = await engine.render(
       parseResult,
       variables: {'items': []},

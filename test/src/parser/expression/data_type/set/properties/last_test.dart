@@ -3,9 +3,9 @@ import 'package:template_engine/template_engine.dart';
 import 'package:test/test.dart';
 
 void main() {
-  test("{{items.first()}} should render: 3", () async {
+  test("{{items.last}} should render: 3", () async {
     var engine = TemplateEngine();
-    var parseResult = await engine.parseText("{{items.first()}}");
+    var parseResult = await engine.parseText("{{items.last}}");
     var renderResult = await engine.render(
       parseResult,
       variables: {
@@ -13,36 +13,36 @@ void main() {
       },
     );
     renderResult.errors.should.beEmpty();
-    renderResult.text.should.be('3');
+    renderResult.text.should.be('banana');
   });
 
-  test("{{numbers.first()}} should render: 1", () async {
+  test("{{numbers.last}} should render: 3", () async {
     var engine = TemplateEngine();
-    var parseResult = await engine.parseText("{{numbers.first()}}");
+    var parseResult = await engine.parseText("{{numbers.last}}");
     var renderResult = await engine.render(
       parseResult,
       variables: {
         'numbers': <int>{1, 2, 3},
       },
     );
-    renderResult.text.should.be('1');
+    renderResult.text.should.be('3');
   });
 
-  test("{{words.first()}} should render: apple", () async {
+  test("{{words.last}} should render: banana", () async {
     var engine = TemplateEngine();
-    var parseResult = await engine.parseText("{{words.first()}}");
+    var parseResult = await engine.parseText("{{words.last}}");
     var renderResult = await engine.render(
       parseResult,
       variables: {
         'words': <String>{'apple', 'banana'},
       },
     );
-    renderResult.text.should.be('apple');
+    renderResult.text.should.be('banana');
   });
 
-  test("{{words.first()}} should render: {{ERROR}}", () async {
+  test("{{words.last}} should render: {{ERROR}}", () async {
     var engine = TemplateEngine();
-    var parseResult = await engine.parseText("{{words.first()}}");
+    var parseResult = await engine.parseText("{{words.last}}");
     var renderResult = await engine.render(
       parseResult,
       variables: {'words': <String>{}},
@@ -50,10 +50,10 @@ void main() {
     Should.satisfyAllConditions([
       () => renderResult.text.should.be('{{ERROR}}'),
       () => renderResult.errors.first.message.should.be(
-        'Cannot call first() on an empty set',
+        'Cannot access last on an empty set',
       ),
       () =>
-          renderResult.errors.first.location.should.be(TemplateLocation(1, 9)),
+          renderResult.errors.first.location.should.be(TemplateLocation(1, 13)),
     ]);
   });
 }

@@ -94,5 +94,6 @@ final standardMapDataType = DataTypeDefinition<Map<dynamic, dynamic>>(
     );
   },
   methods: [...standardDynamicMethods, ...standardMapMethods],
+  properties: [...standardDynamicProperties, ...standardMapProperties],
   binaryOperators: standardDynamicBinaryOperators,
 );

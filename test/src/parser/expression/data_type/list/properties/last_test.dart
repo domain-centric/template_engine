@@ -3,9 +3,9 @@ import 'package:template_engine/template_engine.dart';
 import 'package:test/test.dart';
 
 void main() {
-  test("{{items.last()}} should render: 3", () async {
+  test("{{items.last}} should render: 3", () async {
     var engine = TemplateEngine();
-    var parseResult = await engine.parseText("{{items.last()}}");
+    var parseResult = await engine.parseText("{{items.last}}");
     var renderResult = await engine.render(
       parseResult,
       variables: {
@@ -16,9 +16,9 @@ void main() {
     renderResult.text.should.be('banana');
   });
 
-  test("{{numbers.last()}} should render: 3", () async {
+  test("{{numbers.last}} should render: 3", () async {
     var engine = TemplateEngine();
-    var parseResult = await engine.parseText("{{numbers.last()}}");
+    var parseResult = await engine.parseText("{{numbers.last}}");
     var renderResult = await engine.render(
       parseResult,
       variables: {
@@ -28,9 +28,9 @@ void main() {
     renderResult.text.should.be('3');
   });
 
-  test("{{words.last()}} should render: {{ERROR}}", () async {
+  test("{{words.last}} should render: {{ERROR}}", () async {
     var engine = TemplateEngine();
-    var parseResult = await engine.parseText("{{words.last()}}");
+    var parseResult = await engine.parseText("{{words.last}}");
     var renderResult = await engine.render(
       parseResult,
       variables: {'words': []},
@@ -38,10 +38,10 @@ void main() {
     Should.satisfyAllConditions([
       () => renderResult.text.should.be('{{ERROR}}'),
       () => renderResult.errors.first.message.should.be(
-        'Cannot call last() on an empty list',
+        'Cannot access last on an empty list',
       ),
       () =>
-          renderResult.errors.first.location.should.be(TemplateLocation(1, 9)),
+          renderResult.errors.first.location.should.be(TemplateLocation(1, 13)),
       () => renderResult.text.should.be('{{ERROR}}'),
     ]);
   });

@@ -1,11 +1,6 @@
 import 'package:template_engine/template_engine.dart';
 
 final standardSetMethods = <MethodDefinition<Set, dynamic>>[
-  _lengthMethod,
-  _firstMethod,
-  _lastMethod,
-  _isEmptyMethod,
-  _isNotEmptyMethod,
   _toListMethod,
   _containsMethod,
   _addMethod,
@@ -15,122 +10,6 @@ final standardSetMethods = <MethodDefinition<Set, dynamic>>[
   _clearMethod,
   _joinMethod,
 ];
-
-final _lengthMethod = MethodDefinition<Set, num>(
-  name: 'length',
-  parameters: [],
-  method: (context) => Future.value(context.owner.length),
-
-  description: 'Returns the number of items (length) of a Set',
-  examples: [
-    ExpressionBlockExample(
-      (delimiter) => '${delimiter.start}numbers.length()${delimiter.end}',
-      variables: {
-        'numbers': {4, 5, 7},
-      },
-      shouldRender: "3",
-    ),
-    TestFileExample.fromProjectFilePath(
-      'test/src/parser/expression/data_type/set/methods/length_test.dart',
-    ),
-  ],
-);
-
-final _firstMethod = MethodDefinition<Set, dynamic>(
-  name: 'first',
-  parameters: [],
-  method: (context) {
-    var set = context.owner;
-    if (set.isEmpty) {
-      throw RenderError(
-        'Cannot call first() on an empty set',
-        context.methodLocation,
-      );
-    }
-    return Future.value(set.first);
-  },
-
-  description: 'Returns the first item of a Set',
-  examples: [
-    ExpressionBlockExample(
-      (delimiter) => '${delimiter.start}numbers.first()${delimiter.end}',
-      variables: {
-        'numbers': {4, 5, 7},
-      },
-      shouldRender: "4",
-    ),
-    TestFileExample.fromProjectFilePath(
-      'test/src/parser/expression/data_type/set/methods/first_test.dart',
-    ),
-  ],
-);
-
-final _lastMethod = MethodDefinition<Set, dynamic>(
-  name: 'last',
-  parameters: [],
-  method: (context) {
-    var set = context.owner;
-    if (set.isEmpty) {
-      throw RenderError(
-        'Cannot call last() on an empty set',
-        context.methodLocation,
-      );
-    }
-    return Future.value(set.last);
-  },
-
-  description: 'Returns the last item of a Set',
-  examples: [
-    ExpressionBlockExample(
-      (delimiter) => '${delimiter.start}numbers.last()${delimiter.end}',
-      variables: {
-        'numbers': {4, 5, 7},
-      },
-      shouldRender: "7",
-    ),
-    TestFileExample.fromProjectFilePath(
-      'test/src/parser/expression/data_type/set/methods/last_test.dart',
-    ),
-  ],
-);
-
-final _isEmptyMethod = MethodDefinition<Set, bool>(
-  name: 'isEmpty',
-  parameters: [],
-  method: (context) => Future.value(context.owner.isEmpty),
-
-  description: 'Returns true if the Set is empty, false otherwise',
-  examples: [
-    ExpressionBlockExample(
-      (delimiter) => '${delimiter.start}items.isEmpty()${delimiter.end}',
-      variables: {'items': <Object>{}},
-      shouldRender: "true",
-    ),
-    TestFileExample.fromProjectFilePath(
-      'test/src/parser/expression/data_type/set/methods/is_empty_test.dart',
-    ),
-  ],
-);
-
-final _isNotEmptyMethod = MethodDefinition<Set, bool>(
-  name: 'isNotEmpty',
-  parameters: [],
-  method: (context) => Future.value(context.owner.isNotEmpty),
-
-  description: 'Returns true if the Set is not empty, false otherwise',
-  examples: [
-    ExpressionBlockExample(
-      (delimiter) => '${delimiter.start}items.isNotEmpty()${delimiter.end}',
-      variables: {
-        'items': {1, 2, 3},
-      },
-      shouldRender: "true",
-    ),
-    TestFileExample.fromProjectFilePath(
-      'test/src/parser/expression/data_type/set/methods/is_not_empty_test.dart',
-    ),
-  ],
-);
 
 final _toListMethod = MethodDefinition<Set, List<dynamic>>(
   name: 'toList',

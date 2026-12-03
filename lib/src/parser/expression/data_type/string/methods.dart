@@ -29,7 +29,6 @@ final standardStringMethods = <MethodDefinition<String, dynamic>>[
   startsWithMethod,
   endsWithMethod,
   indexOfMethod,
-  lengthMethod,
 ];
 
 final toNumberMethod = MethodDefinition<String, num>(
@@ -655,22 +654,6 @@ final indexOfMethod = MethodDefinition<String, int>(
     ),
     TestFileExample.fromProjectFilePath(
       'test/src/parser/expression/data_type/string/methods/index_of_test.dart',
-    ),
-  ],
-);
-
-final lengthMethod = MethodDefinition<String, num>(
-  name: 'length',
-  parameters: [],
-  method: (context) => Future.value(context.owner.length),
-  description: 'Returns the length of a string in number of characters',
-  examples: [
-    ExpressionBlockExample(
-      (delimiter) => '${delimiter.start}"Hello".length()${delimiter.end}',
-      shouldRender: "Hello".length.toString(),
-    ),
-    TestFileExample.fromProjectFilePath(
-      'test/src/parser/expression/data_type/string/methods/length_test.dart',
     ),
   ],
 );

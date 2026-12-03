@@ -81,8 +81,8 @@ class MethodCallExpression implements Expression {
 /// on a given object (the method owner).
 /// So a method can basically do anything that dart code can do.
 ///
-/// An example of a method call: 'Hello'.length()
-/// Should result in: 5
+/// An example of a method call: 'Hello'.toUpperCase()
+/// Should result in: 'HELLO'
 class MethodDefinition<OWNER_TYPE, RETURN_TYPE>
     implements DocumentationProvider, ExampleProvider {
   final ownerType = OWNER_TYPE;
@@ -208,9 +208,8 @@ String methodDocumentation(Grammar grammar, int titleLevel) => [
   parameterAndArgumentDocumentation(titleLevel, ParameterOwner.method),
   '',
   markdownTitle(titleLevel, 'Custom Methods'),
-  'You can use pre-packaged $templateEngineHyperLink methods or '
-      'add your own custom methods by manipulating '
-      'Grammar.dataTypes.methods.',
+  'Custom methods can be added to a grammar with '
+      '`withAdditionalMethods()`.',
   'See ${customMethodExample.toMarkdownLink()}',
 ].join('\n');
 

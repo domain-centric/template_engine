@@ -23,5 +23,6 @@ final standardStringDataType = DataTypeDefinition<String>(
     return LiteralExpression(token.value);
   },
   methods: [...standardDynamicMethods, ...standardStringMethods],
+  properties: [...standardDynamicProperties, ...standardStringProperties],
   binaryOperators: standardStringBinaryOperators,
 );

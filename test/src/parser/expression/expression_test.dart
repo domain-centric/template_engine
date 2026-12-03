@@ -180,10 +180,10 @@ void main() {
       renderResult.text.should.be('true');
     });
 
-    test('{{("Hello " + "world").length()}} should render: 11', () async {
+    test('{{("Hello " + "world").length}} should render: 11', () async {
       var engine = TemplateEngine();
       var parseResult = await engine.parseText(
-        "{{('Hello ' + 'world').length()}}",
+        "{{('Hello ' + 'world').length}}",
       );
       var renderResult = await engine.render(parseResult);
       renderResult.text.should.be('11');

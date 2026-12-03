@@ -5,7 +5,7 @@ import 'package:test/test.dart';
 void main() {
   test('{{0}} should be rendered as an integer', () async {
     final engine = TemplateEngine();
-    final parseResult = await engine.parseText('{{0.type()}}');
+    final parseResult = await engine.parseText('{{0.type}}');
     final renderResult = await engine.render(parseResult);
     renderResult.text.should.be('int');
   });

@@ -87,7 +87,7 @@ void main() {
     var engine = TemplateEngine();
     var parseResult = await engine.parseText(
       '{{objects=List(3, true, "Hello")}}'
-      '{{objects.length()}}',
+      '{{objects.length}}',
     );
     var renderResult = await engine.render(parseResult);
     var objects = renderResult.variables['objects']! as List;

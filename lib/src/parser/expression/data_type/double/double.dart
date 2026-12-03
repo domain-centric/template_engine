@@ -26,6 +26,7 @@ final standardDoubleDataType = DataTypeDefinition<double>(
     ...standardNumberMethods,
     ...standardDoubleMethods,
   ],
+  properties: standardDynamicProperties,
   unaryOperators: standardNumberUnaryOperators,
   binaryOperators: standardNumberBinaryOperators,
 );

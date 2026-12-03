@@ -139,7 +139,7 @@ class PropertyDocumentation implements MarkdownDocumentation {
 }
 
 String propertyDocumentation(Grammar grammar, int titleLevel) => [
-  'A property exposes a value belonging to an object. Unlike a method, '
+  'A property exposes a value belonging to a DataType. Unlike a method, '
       'a property is accessed without parentheses.',
   '',
   'For example: '

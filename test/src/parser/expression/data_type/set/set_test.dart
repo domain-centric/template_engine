@@ -116,7 +116,7 @@ void main() {
     var engine = TemplateEngine();
     var parseResult = await engine.parseText(
       '{{objects=Set(3, true, "Hello")}}'
-      '{{objects.length()}}',
+      '{{objects.length}}',
     );
 
     var renderResult = await engine.render(parseResult);

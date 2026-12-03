@@ -102,7 +102,7 @@ void main() {
 
     var parseResult = await engine.parseText(
       '{{objects=Map("count": 3, "enabled": true, "name": "Hello")}}'
-      '{{objects.length()}}',
+      '{{objects.length}}',
     );
 
     var renderResult = await engine.render(parseResult);
