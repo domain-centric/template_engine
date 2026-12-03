@@ -26,4 +26,6 @@ final standardDoubleDataType = DataTypeDefinition<double>(
     ...standardNumberMethods,
     ...standardDoubleMethods,
   ],
+  unaryOperators: standardNumberUnaryOperators,
+  binaryOperators: standardNumberBinaryOperators,
 );

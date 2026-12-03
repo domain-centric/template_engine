@@ -35,22 +35,35 @@ class DataTypeDefinition<T> {
   /// Optional: a list of methods that can be called on this data type.
   final List<MethodDefinition> methods;
 
+  /// Unary operators supported by this data type.
+  final List<UnaryOperatorDefinition> unaryOperators;
+
+  /// Binary operators supported by this data type.
+  final List<BinaryOperatorDefinition> binaryOperators;
+
   DataTypeDefinition({
     required this.documentation,
     this.reservedKeywords = const {},
     required this.matches,
     required this.parse,
     this.methods = const [],
+    this.unaryOperators = const [],
+    this.binaryOperators = const [],
   });
 
-  DataTypeDefinition<T> copyWith({List<MethodDefinition>? methods}) =>
-      DataTypeDefinition<T>(
-        documentation: documentation,
-        reservedKeywords: reservedKeywords,
-        matches: matches,
-        parse: parse,
-        methods: methods ?? this.methods,
-      );
+  DataTypeDefinition<T> copyWith({
+    List<MethodDefinition>? methods,
+    List<UnaryOperatorDefinition>? unaryOperators,
+    List<BinaryOperatorDefinition>? binaryOperators,
+  }) => DataTypeDefinition<T>(
+    documentation: documentation,
+    reservedKeywords: reservedKeywords,
+    matches: matches,
+    parse: parse,
+    methods: methods ?? this.methods,
+    unaryOperators: unaryOperators ?? this.unaryOperators,
+    binaryOperators: binaryOperators ?? this.binaryOperators,
+  );
 }
 
 String aggregatedDataTypeDocumentation(Grammar grammar, int titleLevel) {
@@ -59,13 +72,16 @@ String aggregatedDataTypeDocumentation(Grammar grammar, int titleLevel) {
   markDown.writeln(
     'A [data type](https://en.wikipedia.org/wiki/Data_type) defines what the '
     'possible values an expression, such as a variable, operator '
-    'or a function call, might use.');
-      markDown.writeln(
+    'or a function call, might use.',
+  );
+  markDown.writeln(
     'The [template_engine](https://pub.dev/packages/template_engine) '
-    'supports several default DataTypes.'
+    'supports several default DataTypes.',
   );
   markDown.writeln(methodDocumentation(grammar, titleLevel + 1));
-  
+
+  markDown.writeln(operatorDocumentation(grammar, titleLevel + 1));
+
   for (var dataType in grammar.dataTypes) {
     markDown.writeln(
       dataType.documentation.createMarkdownDocumentation(

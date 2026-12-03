@@ -31,4 +31,6 @@ final standardBooleanDataType = DataTypeDefinition<bool>(
     }
   },
   methods: standardDynamicMethods,
+  unaryOperators: standardBooleanUnaryOperators,
+  binaryOperators: standardBooleanBinaryOperators,
 );

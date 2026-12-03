@@ -70,8 +70,7 @@ class MethodCallExpression implements Expression {
 
   MethodDefinition? findMethodDefinition(dynamic methodOwner) =>
       methodDefinitions.firstWhereOrNull(
-        (methodDef) =>
-            methodDef.isOwnerType(methodOwner),
+        (methodDef) => methodDef.isOwnerType(methodOwner),
       );
 
   @override
@@ -93,9 +92,7 @@ class MethodDefinition<OWNER_TYPE, RETURN_TYPE>
   final List<Parameter> parameters;
   final String description;
   @override
-  late final MarkdownDocumentation documentation = MethodDocumentation(
-    this,
-  );
+  late final MarkdownDocumentation documentation = MethodDocumentation(this);
   @override
   final List<Example> examples;
 
@@ -193,14 +190,15 @@ class MethodDocumentation implements MarkdownDocumentation {
     return writer.toHtml();
   }
 }
+
 String methodDocumentation(Grammar grammar, int titleLevel) => [
   'A [method](https://en.wikipedia.org/wiki/Method_(computer_programming)) is just a '
       '[function](https://en.wikipedia.org/wiki/Function_(computer_programming)) '
       'that lives inside an object. ',
   'A DataType can have methods. A method is a function or procedure '
-  'tied to a DataType that defines what that DataType can do. '
-  'While an DataType\'s properties or attributes hold its data (state), '
-  'its methods define its behavior.'
+      'tied to a DataType that defines what that DataType can do. '
+      'While an DataType\'s properties or attributes hold its data (state), '
+      'its methods define its behavior.'
       '',
   'A method can be used after an expression value and a . (dot) operator, ',
   '',

@@ -87,4 +87,5 @@ final standardListDataType = DataTypeDefinition<List<dynamic>>(
     );
   },
   methods: [...standardDynamicMethods, ...standardListMethods],
+  binaryOperators: standardDynamicBinaryOperators,
 );

@@ -73,19 +73,17 @@ enum BinaryOperatorPrecedence {
 /// operand and an operator symbol (e.g. `+`, `==`, `&&`).
 ///
 /// The expression is evaluated by first evaluating both operands and then
-/// selecting the first matching [BinaryOperatorSignature] that validates
-/// the operand types. If no signature matches, a [RenderError] is thrown.
-///
-/// Multiple `signatures` allow operator overloading based on operand types.
+/// selecting the first matching definition that validates the operand types.
+/// If no definition matches, a [RenderError] is thrown.
 class BinaryOperatorExpression extends Expression {
   final TemplateLocation location;
-  final BinaryOperatorDefinition definition;
+  final List<BinaryOperatorDefinition> definitions;
   final Expression left;
   final Expression right;
 
   BinaryOperatorExpression({
     required this.location,
-    required this.definition,
+    required this.definitions,
     required this.left,
     required this.right,
   });
@@ -95,14 +93,10 @@ class BinaryOperatorExpression extends Expression {
     final leftValue = await left.evaluate(context);
     final rightValue = await right.evaluate(context);
     var errors = <String>[];
-    for (var signature in definition.signatures) {
-      var variantErrors = signature.validate(
-        definition.symbol,
-        leftValue,
-        rightValue,
-      );
+    for (var definition in definitions) {
+      var variantErrors = definition.validate(leftValue, rightValue);
       if (variantErrors.isEmpty) {
-        return signature.evaluate(leftValue, rightValue);
+        return definition.evaluate(leftValue, rightValue);
       } else {
         errors.addAll(variantErrors);
       }
@@ -115,52 +109,15 @@ class BinaryOperatorExpression extends Expression {
 ///
 /// This structure is typically used during parsing and evaluation to resolve
 /// operator behavior dynamically.
-class BinaryOperatorDefinition {
-  final String symbol;
-
-  /// determines the order in which the operator is applied
-  /// relative to other operators.
-  final BinaryOperatorPrecedence precedence;
-
-  ///determines how operators of the same precedence are grouped.
-  final BinaryOperatorAssociativity associativity;
-
-  /// the supported operand type combinations and their evaluation logic.
-  final List<BinaryOperatorSignature> signatures;
-
-  late final BinaryOperatorDocumentation documentation =
-      BinaryOperatorDocumentation(this);
-
-  BinaryOperatorDefinition({
-    required this.symbol,
-    required this.precedence,
-    required this.associativity,
-    required this.signatures,
-  });
-}
-
-/// Describes a single valid type combination ("signature") for a binary operator.
-///
-/// A signature defines:
-/// - The expected types of the left and right operands
-/// - The resulting type of the operation
-/// - A human-readable [description]
-/// - Example usages for documentation purposes
-/// - The evaluation [function] that performs the operation
-///
-/// Multiple signatures can be defined for a single operator to support
-/// overloading (e.g. number + number, string + string).
-///
-/// Generic type parameters:
-/// - [LEFT_OPERAND_TYPE]: expected type of the left operand
-/// - [RIGHT_OPERAND_TYPE]: expected type of the right operand
-/// - [RESULT_TYPE]: type of the result produced by the operator
-class BinaryOperatorSignature<
+class BinaryOperatorDefinition<
   LEFT_OPERAND_TYPE,
   RIGHT_OPERAND_TYPE,
   RESULT_TYPE
 >
     implements ExampleProvider {
+  final String symbol;
+  final BinaryOperatorPrecedence precedence;
+  final BinaryOperatorAssociativity associativity;
   final leftOperandType = LEFT_OPERAND_TYPE;
   final rightOperandType = RIGHT_OPERAND_TYPE;
   final resultType = RESULT_TYPE;
@@ -173,41 +130,47 @@ class BinaryOperatorSignature<
   )
   function;
 
-  BinaryOperatorSignature({
+  late final BinaryOperatorDocumentation documentation =
+      BinaryOperatorDocumentation(this);
+
+  BinaryOperatorDefinition({
+    required this.symbol,
+    required this.precedence,
+    required this.associativity,
     required this.description,
     required this.examples,
     required this.function,
   });
 
-  List<String> validate(
-    String operator,
-    dynamic leftValue,
-    dynamic rightValue,
-  ) {
-    bool leftTypeOk = leftValue is LEFT_OPERAND_TYPE;
-    bool rightTypeOk = rightValue is RIGHT_OPERAND_TYPE;
+  List<String> validate(dynamic leftValue, dynamic rightValue) {
+    bool leftTypeOk =
+        leftValue.runtimeType == leftOperandType ||
+        leftOperandType == num && leftValue is num ||
+        leftOperandType == Object;
+    bool rightTypeOk =
+        rightValue.runtimeType == rightOperandType ||
+        rightOperandType == num && rightValue is num ||
+        rightOperandType == Object;
     if (leftTypeOk && rightTypeOk) {
       return [];
     }
-    if (LEFT_OPERAND_TYPE.hashCode == RIGHT_OPERAND_TYPE.hashCode &&
-        !leftTypeOk &&
-        !rightTypeOk) {
+    if (leftOperandType == rightOperandType && !leftTypeOk && !rightTypeOk) {
       return [
-        'left and right of the $operator operator '
-            'must be a ${typeDescription(LEFT_OPERAND_TYPE)}',
+        'left and right of the $symbol operator '
+            'must be a ${typeDescription(leftOperandType)}',
       ];
     }
     var errors = <String>[];
     if (!leftTypeOk) {
       errors.add(
-        'left of the $operator operator '
-        'must be a ${typeDescription(LEFT_OPERAND_TYPE)}',
+        'left of the $symbol operator '
+        'must be a ${typeDescription(leftOperandType)}',
       );
     }
     if (!rightTypeOk) {
       errors.add(
-        'right of the $operator operator '
-        'must be a ${typeDescription(RIGHT_OPERAND_TYPE)}',
+        'right of the $symbol operator '
+        'must be a ${typeDescription(rightOperandType)}',
       );
     }
     return errors;
@@ -218,24 +181,14 @@ class BinaryOperatorSignature<
     rightOperand as RIGHT_OPERAND_TYPE,
   );
 
-  String syntaxMarkdown(String operatorSymbol) =>
-      'syntax: &lt;${typeDescription(LEFT_OPERAND_TYPE)}&gt; '
-      '$operatorSymbol '
-      '&lt;${typeDescription(RIGHT_OPERAND_TYPE)}&gt;<br>'
-      'returns: &lt;${typeDescription(RESULT_TYPE)}&gt;';
+  String syntaxMarkdown() =>
+      'syntax: &lt;${typeDescription(leftOperandType)}&gt; '
+      '$symbol '
+      '&lt;${typeDescription(rightOperandType)}&gt;<br>'
+      'returns: &lt;${typeDescription(resultType)}&gt;';
 }
 
 /// Provides Markdown documentation for a binary operator.
-///
-/// This class generates a formatted HTML/Markdown representation of an
-/// operator, including:
-/// - Syntax for each supported signature
-/// - Descriptions of each signature
-/// - Example usages
-///
-/// It aggregates documentation from all signatures in the associated
-/// [BinaryOperatorDefinition], making it suitable for generating reference
-/// documentation for template languages or DSLs.
 class BinaryOperatorDocumentation
     implements MarkdownDocumentation, ExampleProvider {
   final BinaryOperatorDefinition definition;
@@ -246,37 +199,22 @@ class BinaryOperatorDocumentation
   String createMarkdownDocumentation(Grammar grammar, int titleLevel) {
     var writer = HtmlTableWriter();
     writer.setTitle(titleLevel, '${definition.symbol} operator');
-    for (var signature in definition.signatures) {
-      writer.addRow(
-        ['<p align="center">${signature.syntaxMarkdown(definition.symbol)}</p>'],
-        [2],
-      );
-      writer.addRow(['description:', signature.description]);
-      for (final example in signature.examples) {
-        writer.addRow([
-          '${example.typeString}:',
-          example.toMarkdown(grammar.codeBlockDelimiter),
-        ]);
-      }
+    writer.addRow(
+      ['<p align="center">${definition.syntaxMarkdown()}</p>'],
+      [2],
+    );
+    writer.addRow(['description:', definition.description]);
+    for (final example in definition.examples) {
+      writer.addRow([
+        '${example.typeString}:',
+        example.toMarkdown(grammar.codeBlockDelimiter),
+      ]);
     }
     return writer.toHtml();
   }
 
   @override
-  late final List<Example> examples = definition.signatures
-      .expand((s) => s.examples)
-      .toList();
+  late final List<Example> examples = definition.examples;
 
   late final precedence = definition.precedence;
 }
-
-final standardBinaryOperators = <BinaryOperatorDefinition>[
-  ...standardOrOperators,
-  ...standardXorOperators,
-  ...standardAndOperators,
-  ...standardEqualityOperators,
-  ...standardRelationalOperators,
-  ...standardAdditiveOperators,
-  ...standardMultiplicativeOperators,
-  ...standardExponentiationOperators,
-];

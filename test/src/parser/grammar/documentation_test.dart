@@ -102,13 +102,13 @@ void main() {
   group('TemplateEngineConfiguration.expressionGrammar.unaryOperators', () {
     test("TestFileExample's should all exist", () async {
       var exampleProviders = Grammar.standard().unaryOperators.expand(
-        (operator) => operator.signatures,
+        (operator) => [operator],
       );
       await testIfAllTextFileExamplesExist(exampleProviders);
     });
     test("ExpressionBlockExample's should all be correct", () async {
       var exampleProviders = Grammar.standard().unaryOperators.expand(
-        (operator) => operator.signatures,
+        (operator) => [operator],
       );
       await testIfAllExpressionBlockExamplesAreCorrect(
         TemplateEngine(Grammar.standard()),
@@ -120,13 +120,13 @@ void main() {
   group('TemplateEngineConfiguration.expressionGrammar.binaryOperators', () {
     test("TestFileExample's should all exist", () async {
       var exampleProviders = Grammar.standard().binaryOperators.expand(
-        (def) => def.signatures,
+        (def) => [def],
       );
       await testIfAllTextFileExamplesExist(exampleProviders);
     });
     test("ExpressionBlockExample's should all be correct", () async {
       var exampleProviders = Grammar.standard().binaryOperators.expand(
-        (def) => def.signatures,
+        (def) => [def],
       );
       await testIfAllExpressionBlockExamplesAreCorrect(
         TemplateEngine(Grammar.standard()),

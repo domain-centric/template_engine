@@ -1,4 +1,3 @@
-import 'package:recase/recase.dart';
 import 'package:template_engine/template_engine.dart';
 
 /// Provides aggregated Markdown documentation for all operators
@@ -16,7 +15,7 @@ import 'package:template_engine/template_engine.dart';
 ///
 /// The generated documentation is intended for end users of the template
 /// engine, helping them understand operator behavior, syntax, and usage.
-String aggregatedOperatorDocumentation(Grammar grammar, int titleLevel) {
+String operatorDocumentation(Grammar grammar, int titleLevel) {
   var markDown = StringBuffer();
 
   markDown.writeln(
@@ -35,32 +34,6 @@ String aggregatedOperatorDocumentation(Grammar grammar, int titleLevel) {
     'with parentheses, e.g.: (3 + 2) * 5, which results in 3 + 2 = 5 * 5 =25',
   );
 
-  markDown.writeln(markdownTitle(titleLevel, 'Unary operators'));
-  var unaryOperators = grammar.unaryOperators;
-  for (var unaryOperator in unaryOperators) {
-    markDown.writeln(
-      unaryOperator.documentation.createMarkdownDocumentation(
-        grammar,
-        titleLevel + 1,
-      ),
-    );
-  }
-  var binaryOperators = grammar.binaryOperators;
-  var docs = binaryOperators.map(
-    (binaryOperator) => binaryOperator.documentation,
-  );
-  var precedences = docs.map((d) => d.precedence).toSet().toList();
-  precedences.sort((a, b) => b.level.compareTo(a.level));
-  for (var precedence in precedences) {
-    markDown.writeln(
-      markdownTitle(titleLevel, '${precedence.name.sentenceCase} operators'),
-    );
-    for (var doc in docs.where((d) => d.precedence == precedence)) {
-      markDown.writeln(
-        doc.createMarkdownDocumentation(grammar, titleLevel + 1),
-      );
-    }
-  }
   markDown.writeln(markdownTitle(titleLevel + 1, 'Custom operators'));
   markDown.writeln(
     'You can use the operators that are packaged with Template Engine, '
@@ -78,5 +51,5 @@ String aggregatedOperatorDocumentation(Grammar grammar, int titleLevel) {
 }
 
 final customOperatorExample = TestFileExample.fromProjectFilePath(
-  'test/src/parser/expression/operator/custom_operator_test.dart',
+  'test/src/parser/expression/data_type/custom_operator_test.dart',
 );

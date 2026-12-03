@@ -24,4 +24,9 @@ final standardIntDataType = DataTypeDefinition<int>(
     ...standardNumberMethods,
     ...standardIntMethods,
   ],
+  unaryOperators: standardNumberUnaryOperators,
+  binaryOperators: [
+    ...standardNumberBinaryOperators,
+    ...standardIntBinaryOperators,
+  ],
 );

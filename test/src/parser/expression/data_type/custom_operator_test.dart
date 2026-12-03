@@ -14,20 +14,16 @@ void main() {
   });
 }
 
-final additionalDivideOperator = BinaryOperatorDefinition(
+final additionalDivideOperator = BinaryOperatorDefinition<num, num, num>(
   symbol: ':',
   precedence: .multiplicative,
   associativity: .left,
-  signatures: [
-    BinaryOperatorSignature<num, num, num>(
-      description: 'Divides 2 numbers with : operator',
-      function: (left, right) => left / right,
-      examples: [
-        ExpressionBlockExample(
-          (delimiter) => '${delimiter.start}6:4${delimiter.end}',
-          shouldRender: '1.5',
-        ),
-      ],
+  description: 'Divides 2 numbers with : operator',
+  function: (left, right) => left / right,
+  examples: [
+    ExpressionBlockExample(
+      (delimiter) => '${delimiter.start}6:4${delimiter.end}',
+      shouldRender: '1.5',
     ),
   ],
 );

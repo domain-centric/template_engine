@@ -11,9 +11,7 @@ final standardDocumentationFunctions = FunctionGroup(
     dataTypeDocumentation,
     constantDocumentation,
     variableDocumentation,
-    operatorDocumentation,
     functionDocumentation,
-    // FIXME: remove? methodDocumentation,
     exampleDocumentation,
   ],
 );
@@ -121,21 +119,6 @@ final functionDocumentation = DocumentationFunction(
         titleLevel,
       ),
 );
-// FIXME: remove?
-// final methodDocumentation = DocumentationFunction(
-//   name: 'methodDocumentation',
-//   documentation: FunctionDefinitionDocumentation(
-//     description:
-//         'Generates markdown documentation of all the methods '
-//         'that can be used within a template',
-//     examples: [],
-//   ),
-//   documentationFunction: (renderContext, titleLevel) =>
-//       aggregatedMethodDocumentation(
-//         _applicableConfig(renderContext),
-//         titleLevel,
-//       ),
-// );
 
 final variableDocumentation = DocumentationFunction(
   name: 'variableDocumentation',
@@ -182,21 +165,6 @@ final variableDocumentation = DocumentationFunction(
     'Examples:',
     ...variableExamples.map((example) => '* ${example.toMarkdownLink()}'),
   ].join('\n'),
-);
-
-final operatorDocumentation = DocumentationFunction(
-  name: 'operatorDocumentation',
-  documentation: FunctionDefinitionDocumentation(
-    description:
-        'Generates markdown documentation of all the operators '
-        'that can be used within a template',
-    examples: [],
-  ),
-  documentationFunction: (renderContext, titleLevel) =>
-      aggregatedOperatorDocumentation(
-        _applicableConfig(renderContext),
-        titleLevel,
-      ),
 );
 
 final exampleDocumentation = DocumentationFunction(
@@ -249,7 +217,10 @@ String _createMarkdownExamples(Grammar grammar, int titleLevel) => [
 
   markdownTitle(titleLevel, 'Expressions'),
 
-  _createMarkDownExamplesForDataTypes(titleLevel: titleLevel + 1, grammar: grammar),
+  _createMarkDownExamplesForDataTypes(
+    titleLevel: titleLevel + 1,
+    grammar: grammar,
+  ),
 
   _createMarkDownExamplesFor(
     title: 'Constants',
@@ -302,20 +273,22 @@ String _createMarkdownExamples(Grammar grammar, int titleLevel) => [
     titleLevel: titleLevel + 2,
     testFileExamples: [customFunctionExample],
   ),
-
- 
-
 ].join('\n');
 
-List<String> _createMarkDownExamplesForDataTypes({required int titleLevel, required Grammar grammar}) {
-  var markdown=<String> [];
-markdown.add(  markdownTitle(titleLevel, 'Data types'));
-markdown.add(   _createMarkDownExamplesFor(
-    title: 'Custom methods',
-    titleLevel: titleLevel + 1,
-    testFileExamples: [customMethodExample],
-  ),);
-  for (var dataType in grammar.dataTypes){
+List<String> _createMarkDownExamplesForDataTypes({
+  required int titleLevel,
+  required Grammar grammar,
+}) {
+  var markdown = <String>[];
+  markdown.add(markdownTitle(titleLevel, 'Data types'));
+  markdown.add(
+    _createMarkDownExamplesFor(
+      title: 'Custom methods',
+      titleLevel: titleLevel + 1,
+      testFileExamples: [customMethodExample],
+    ),
+  );
+  for (var dataType in grammar.dataTypes) {
     markdown.add(
       _createMarkDownExamplesFor(
         title: typeDescription(dataType.ownerType),
@@ -328,14 +301,14 @@ markdown.add(   _createMarkDownExamplesFor(
       _createMarkDownExamplesFor(
         title: 'Methods',
         titleLevel: titleLevel + 2,
-        testFileExamples: dataType.methods.expand((m) => m.examples)
+        testFileExamples: dataType.methods
+            .expand((m) => m.examples)
             .whereType<TestFileExample>(),
       ),
     );
   }
   return markdown;
 }
-
 
 List<BinaryOperatorPrecedence> _orderedPrecedences(Grammar grammar) {
   var binaryOperators = grammar.binaryOperators;

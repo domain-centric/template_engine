@@ -41,7 +41,6 @@ final typeMethod = MethodDefinition<dynamic, String>(
       (delimiter) => '${delimiter.start}"Hello".type()${delimiter.end}',
       shouldRender: 'String',
     ),
-
     TestFileExample.fromProjectFilePath(
       'test/src/parser/expression/data_type/dynamic/methods/type_test.dart',
     ),

@@ -22,8 +22,8 @@ class ExpressionParser {
 
   Expression _parseBinaryExpression(Expression left, int minPrecedence) {
     while (true) {
-      final operatorDefinition = _findBinaryOperatorDefinition();
-      final precedence = operatorDefinition?.precedence.level ?? -1;
+      final operatorDefinitions = _findBinaryOperatorDefinitions();
+      final precedence = operatorDefinitions?.first.precedence.level ?? -1;
       if (precedence < minPrecedence) {
         return left;
       }
@@ -33,12 +33,12 @@ class ExpressionParser {
 
       final nextMinPrecedence = _nextMinPrecedence(
         precedence,
-        operatorDefinition!,
+        operatorDefinitions!.first,
       );
       var right = parseExpression(nextMinPrecedence);
       left = BinaryOperatorExpression(
         location: operandLocation,
-        definition: operatorDefinition,
+        definitions: operatorDefinitions,
         left: left,
         right: right,
       );
@@ -56,9 +56,9 @@ class ExpressionParser {
     return result;
   }
 
-  BinaryOperatorDefinition? _findBinaryOperatorDefinition() {
+  List<BinaryOperatorDefinition>? _findBinaryOperatorDefinitions() {
     final symbol = findBinaryOperatorSymbol(tokens).toLowerCase();
-    return grammar.findBinaryOperator(symbol);
+    return grammar.findBinaryOperators(symbol);
   }
 
   int _nextMinPrecedence(int precedence, BinaryOperatorDefinition definition) {
@@ -104,11 +104,11 @@ class ExpressionParser {
       return _parseParenthesizedExpression();
     }
 
-    var unaryOperatorDefinition = grammar.findUnaryOperator(
+    var unaryOperatorDefinitions = grammar.findUnaryOperators(
       token.value.toLowerCase(),
     );
-    if (unaryOperatorDefinition != null) {
-      return _parseUnaryExpression(unaryOperatorDefinition);
+    if (unaryOperatorDefinitions != null) {
+      return _parseUnaryExpression(unaryOperatorDefinitions);
     }
 
     return _parseUnexpectedToken(token);
@@ -158,12 +158,12 @@ class ExpressionParser {
     return expression;
   }
 
-  Expression _parseUnaryExpression(UnaryOperatorDefinition definition) {
+  Expression _parseUnaryExpression(List<UnaryOperatorDefinition> definitions) {
     var startLocation = tokens.currentLocation;
     consume();
     return UnaryOperatorExpression(
       location: startLocation,
-      definition: definition,
+      definitions: definitions,
       operand: parseExpression(infinitePrecedence),
     );
   }

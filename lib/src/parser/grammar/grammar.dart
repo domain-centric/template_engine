@@ -21,33 +21,91 @@ class Grammar {
   final List<DataTypeDefinition<dynamic>> dataTypes;
   final List<ConstantDefinition> constants;
   final Map<String, ConstantDefinition> _constantLookUp;
-  final List<UnaryOperatorDefinition> unaryOperators;
-  final Map<String, UnaryOperatorDefinition> _unaryOperatorLookUp;
-  final List<BinaryOperatorDefinition> binaryOperators;
-  final Map<String, BinaryOperatorDefinition> _binaryOperatorLookUp;
+  late final List<UnaryOperatorDefinition> unaryOperators =
+      _createUnaryOperators();
+  late final Map<String, List<UnaryOperatorDefinition>> _unaryOperatorLookUp =
+      _createUnaryOperatorLookUp();
+  late final List<BinaryOperatorDefinition> binaryOperators =
+      _createBinaryOperators();
+  late final Map<String, List<BinaryOperatorDefinition>> _binaryOperatorLookUp =
+      _createBinaryOperatorLookUp();
   final List<FunctionGroup> functionGroups;
   final Map<String, FunctionDefinition> _functionLookUp;
 
   late final List<String> reservedKeywords =
       _createNormalizedReservedKeywords();
 
+  static List<DataTypeDefinition<dynamic>> _addOperators(
+    List<DataTypeDefinition<dynamic>> dataTypes,
+    List<UnaryOperatorDefinition>? unaryOperators,
+    List<BinaryOperatorDefinition>? binaryOperators,
+  ) {
+    var updated = dataTypes;
+    if (unaryOperators != null) {
+      updated = updated.map((dataType) {
+        final matching = unaryOperators.where(
+          (operator) =>
+              operator.operandType == dataType.ownerType ||
+              operator.operandType == num &&
+                  (dataType.ownerType == int || dataType.ownerType == double) ||
+              operator.operandType == Object,
+        );
+        return dataType.copyWith(
+          unaryOperators: [
+            ...dataType.unaryOperators,
+            ...matching.where(
+              (operator) => !dataType.unaryOperators.any(
+                (existing) =>
+                    existing.symbol.toLowerCase() ==
+                    operator.symbol.toLowerCase(),
+              ),
+            ),
+          ],
+        );
+      }).toList();
+    }
+    if (binaryOperators != null) {
+      updated = updated.map((dataType) {
+        final matching = binaryOperators.where(
+          (operator) =>
+              (operator.leftOperandType == dataType.ownerType ||
+                  operator.leftOperandType == num &&
+                      (dataType.ownerType == int ||
+                          dataType.ownerType == double) ||
+                  operator.leftOperandType == Object) &&
+              (operator.rightOperandType == dataType.ownerType ||
+                  operator.rightOperandType == num &&
+                      (dataType.ownerType == int ||
+                          dataType.ownerType == double) ||
+                  operator.rightOperandType == Object),
+        );
+        return dataType.copyWith(
+          binaryOperators: [
+            ...dataType.binaryOperators,
+            ...matching.where(
+              (operator) => !dataType.binaryOperators.any(
+                (existing) =>
+                    existing.symbol.toLowerCase() ==
+                    operator.symbol.toLowerCase(),
+              ),
+            ),
+          ],
+        );
+      }).toList();
+    }
+    return updated;
+  }
+
   Grammar({
     required this.codeBlockDelimiter,
     required this.statements,
-    required this.dataTypes,
+    required List<DataTypeDefinition<dynamic>> dataTypes,
     required this.constants,
-    required this.unaryOperators,
-    required this.binaryOperators,
     required this.functionGroups,
-  }) : // creating look up maps using lower case keys because they are case unsensitive
-       _unaryOperatorLookUp = {
-         for (var unaryOperator in unaryOperators)
-           unaryOperator.symbol.toLowerCase(): unaryOperator,
-       },
-       _binaryOperatorLookUp = {
-         for (var binaryOperator in binaryOperators)
-           binaryOperator.symbol.toLowerCase(): binaryOperator,
-       },
+    List<UnaryOperatorDefinition>? unaryOperators,
+    List<BinaryOperatorDefinition>? binaryOperators,
+  }) : dataTypes = _addOperators(dataTypes, unaryOperators, binaryOperators),
+       // creating look up maps using lower case keys because they are case unsensitive
        _constantLookUp = {
          for (var constant in constants) constant.name.toLowerCase(): constant,
        },
@@ -55,14 +113,67 @@ class Grammar {
          for (var function in functionGroups.expand((fg) => fg))
            function.name.toLowerCase(): function,
        };
+  List<UnaryOperatorDefinition> _createUnaryOperators() {
+    final orderedDataTypes = [
+      ...dataTypes.where((dataType) => dataType.ownerType == int),
+      ...dataTypes.where((dataType) => dataType.ownerType == double),
+      ...dataTypes.where((dataType) => dataType.ownerType == bool),
+      ...dataTypes.where((dataType) => dataType.ownerType == String),
+      ...dataTypes.where(
+        (dataType) =>
+            dataType.ownerType != int &&
+            dataType.ownerType != double &&
+            dataType.ownerType != bool &&
+            dataType.ownerType != String,
+      ),
+    ];
+    return orderedDataTypes
+        .expand((dataType) => dataType.unaryOperators)
+        .toSet()
+        .toList();
+  }
+
+  List<BinaryOperatorDefinition> _createBinaryOperators() {
+    final orderedDataTypes = [
+      ...dataTypes.where((dataType) => dataType.ownerType == int),
+      ...dataTypes.where((dataType) => dataType.ownerType == bool),
+      ...dataTypes.where((dataType) => dataType.ownerType == String),
+      ...dataTypes.where((dataType) => dataType.ownerType == double),
+      ...dataTypes.where(
+        (dataType) =>
+            dataType.ownerType != int &&
+            dataType.ownerType != bool &&
+            dataType.ownerType != String &&
+            dataType.ownerType != double,
+      ),
+    ];
+    return orderedDataTypes
+        .expand((dataType) => dataType.binaryOperators)
+        .toSet()
+        .toList();
+  }
+
+  Map<String, List<UnaryOperatorDefinition>> _createUnaryOperatorLookUp() {
+    final lookUp = <String, List<UnaryOperatorDefinition>>{};
+    for (final operator in unaryOperators) {
+      lookUp.putIfAbsent(operator.symbol.toLowerCase(), () => []).add(operator);
+    }
+    return lookUp;
+  }
+
+  Map<String, List<BinaryOperatorDefinition>> _createBinaryOperatorLookUp() {
+    final lookUp = <String, List<BinaryOperatorDefinition>>{};
+    for (final operator in binaryOperators) {
+      lookUp.putIfAbsent(operator.symbol.toLowerCase(), () => []).add(operator);
+    }
+    return lookUp;
+  }
 
   factory Grammar.standard() => Grammar(
     codeBlockDelimiter: const CodeBlockDelimiter.standard(),
     statements: standardStatements,
     dataTypes: standardDataTypes,
     constants: standardConstants,
-    unaryOperators: standardUnaryOperators,
-    binaryOperators: standardBinaryOperators,
     functionGroups: standardFunctionGroups,
   );
 
@@ -176,11 +287,10 @@ class Grammar {
 
   late final List<String> operatorSymbols = _createNormalizedOperatorSymbols();
 
-  Map<Type, List<MethodDefinition>> _createMethodsPerOwnerType()=> <Type, List<MethodDefinition>>{
-      for (var dataType in dataTypes) dataType.ownerType: dataType.methods,
-    };
-   
-  
+  Map<Type, List<MethodDefinition>> _createMethodsPerOwnerType() =>
+      <Type, List<MethodDefinition>>{
+        for (var dataType in dataTypes) dataType.ownerType: dataType.methods,
+      };
 
   late final Map<Type, List<MethodDefinition>> methodsPerOwnerType =
       _createMethodsPerOwnerType();
@@ -223,10 +333,11 @@ class Grammar {
   DataTypeDefinition<dynamic>? findDataTypeDefinition(List<CodeToken> tokens) =>
       dataTypes.firstWhereOrNull((d) => d.matches(tokens));
 
-  BinaryOperatorDefinition? findBinaryOperator(
+  List<BinaryOperatorDefinition>? findBinaryOperators(
     String lowerCaseOperatorSymbol,
   ) => _binaryOperatorLookUp[lowerCaseOperatorSymbol];
 
-  UnaryOperatorDefinition? findUnaryOperator(String lowerCaseOperatorSymbol) =>
-      _unaryOperatorLookUp[lowerCaseOperatorSymbol];
+  List<UnaryOperatorDefinition>? findUnaryOperators(
+    String lowerCaseOperatorSymbol,
+  ) => _unaryOperatorLookUp[lowerCaseOperatorSymbol];
 }

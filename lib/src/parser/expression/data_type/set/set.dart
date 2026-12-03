@@ -82,4 +82,5 @@ final standardSetDataType = DataTypeDefinition<Set<dynamic>>(
     );
   },
   methods: [...standardDynamicMethods, ...standardSetMethods],
+  binaryOperators: standardDynamicBinaryOperators,
 );
