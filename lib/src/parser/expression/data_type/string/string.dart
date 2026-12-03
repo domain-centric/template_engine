@@ -22,4 +22,5 @@ final standardStringDataType = DataTypeDefinition<String>(
     var token = tokenStream.consume();
     return LiteralExpression(token.value);
   },
+  methods: [...standardDynamicMethods, ...standardStringMethods],
 );

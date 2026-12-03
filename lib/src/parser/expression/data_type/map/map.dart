@@ -93,4 +93,5 @@ final standardMapDataType = DataTypeDefinition<Map<dynamic, dynamic>>(
       tokenStream.peek().location,
     );
   },
+  methods: [...standardDynamicMethods, ...standardMapMethods],
 );

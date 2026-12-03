@@ -19,4 +19,9 @@ final standardIntDataType = DataTypeDefinition<int>(
   ),
   matches: matchesIntegerLiteral,
   parse: parseIntegerLiteral,
+  methods: [
+    ...standardDynamicMethods,
+    ...standardNumberMethods,
+    ...standardIntMethods,
+  ],
 );

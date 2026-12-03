@@ -30,4 +30,5 @@ final standardBooleanDataType = DataTypeDefinition<bool>(
       return LiteralExpression(false);
     }
   },
+  methods: standardDynamicMethods,
 );

@@ -1,19 +1,7 @@
 import 'dart:async';
 
 import 'package:collection/collection.dart';
-import 'package:recase/recase.dart';
 import 'package:template_engine/template_engine.dart';
-
-final standardMethods = <MethodDefinition>[
-  ...standardDynamicMethods,
-  ...standardStringMethods,
-  ...standardNumberMethods,
-  ...standardIntMethods,
-  ...standardDoubleMethods,
-  ...standardListMethods,
-  ...standardSetMethods,
-  ...standardMapMethods,
-];
 
 class MethodException implements Exception {
   final String message;
@@ -83,7 +71,6 @@ class MethodCallExpression implements Expression {
   MethodDefinition? findMethodDefinition(dynamic methodOwner) =>
       methodDefinitions.firstWhereOrNull(
         (methodDef) =>
-            //methodDef.ownerType == dynamic ||
             methodDef.isOwnerType(methodOwner),
       );
 
@@ -106,7 +93,7 @@ class MethodDefinition<OWNER_TYPE, RETURN_TYPE>
   final List<Parameter> parameters;
   final String description;
   @override
-  late final MarkdownDocumentation documentation = MethodSignatureDocumentation(
+  late final MarkdownDocumentation documentation = MethodDocumentation(
     this,
   );
   @override
@@ -177,9 +164,9 @@ class MethodCallContext<OWNER_TYPE> {
   }
 }
 
-class MethodSignatureDocumentation implements MarkdownDocumentation {
+class MethodDocumentation implements MarkdownDocumentation {
   final MethodDefinition methodDef;
-  MethodSignatureDocumentation(this.methodDef);
+  MethodDocumentation(this.methodDef);
 
   @override
   String createMarkdownDocumentation(Grammar grammar, int titleLevel) {
@@ -206,40 +193,29 @@ class MethodSignatureDocumentation implements MarkdownDocumentation {
     return writer.toHtml();
   }
 }
-
-String aggregatedMethodDocumentation(Grammar grammar, int titleLevel) => [
+String methodDocumentation(Grammar grammar, int titleLevel) => [
   'A [method](https://en.wikipedia.org/wiki/Method_(computer_programming)) is just a '
       '[function](https://en.wikipedia.org/wiki/Function_(computer_programming)) '
       'that lives inside an object. ',
-  'It does everything a function does, but it’s tied to the object it belongs to.'
+  'A DataType can have methods. A method is a function or procedure '
+  'tied to a DataType that defines what that DataType can do. '
+  'While an DataType\'s properties or attributes hold its data (state), '
+  'its methods define its behavior.'
       '',
   'A method can be used after an expression value and a . (dot) operator, ',
   '',
-  "In example: 'Hello'.length()",
-  'Should result in: 5',
+  "In example: ${grammar.codeBlockDelimiter.start}'hello'.toUpperCase()${grammar.codeBlockDelimiter.end}",
+  "Should render: 'HELLO'",
   '',
   parameterAndArgumentDocumentation(titleLevel, ParameterOwner.method),
   '',
-  ...grammar.methodsPerOwnerType.entries.map(
-    (entry) => [
-      markdownTitle(titleLevel, '${entry.key.toString().titleCase} Methods'),
-      entry.value
-          .map(
-            (methodSignature) => methodSignature.documentation
-                .createMarkdownDocumentation(grammar, titleLevel + 1),
-          )
-          .join('\n'),
-    ].join('\n'),
-  ),
-
-  '',
   markdownTitle(titleLevel, 'Custom Methods'),
   'You can use pre-packaged $templateEngineHyperLink methods or '
-      'add your own custom methods by manipulating the '
-      'Grammar.methods field.',
+      'add your own custom methods by manipulating '
+      'Grammar.dataTypes.methods.',
   'See ${customMethodExample.toMarkdownLink()}',
 ].join('\n');
 
 final customMethodExample = TestFileExample.fromProjectFilePath(
-  '/test/src/parser/expression/method/custom_method_test.dart',
+  '/test/src/parser/expression/data_type/custom_method_test.dart',
 );

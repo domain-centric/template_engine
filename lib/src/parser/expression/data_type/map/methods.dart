@@ -30,7 +30,7 @@ final _lengthMethod = MethodDefinition<Map, num>(
       shouldRender: "2",
     ),
     TestFileExample.fromProjectFilePath(
-      'test/src/parser/expression/method/map/length_test.dart',
+      'test/src/parser/expression/data_type/map/methods/length_test.dart',
     ),
   ],
 );
@@ -48,7 +48,7 @@ final _isEmptyMethod = MethodDefinition<Map, bool>(
       shouldRender: "true",
     ),
     TestFileExample.fromProjectFilePath(
-      'test/src/parser/expression/method/map/is_empty_test.dart',
+      'test/src/parser/expression/data_type/map/methods/is_empty_test.dart',
     ),
   ],
 );
@@ -68,7 +68,7 @@ final _isNotEmptyMethod = MethodDefinition<Map, bool>(
       shouldRender: "true",
     ),
     TestFileExample.fromProjectFilePath(
-      'test/src/parser/expression/method/map/is_not_empty_test.dart',
+      'test/src/parser/expression/data_type/map/methods/is_not_empty_test.dart',
     ),
   ],
 );
@@ -88,7 +88,7 @@ final _keysMethod = MethodDefinition<Map, Set>(
       shouldRender: "{1stKey, 2ndKey, 3rdKey}",
     ),
     TestFileExample.fromProjectFilePath(
-      'test/src/parser/expression/method/map/keys_test.dart',
+      'test/src/parser/expression/data_type/map/methods/keys_test.dart',
     ),
   ],
 );
@@ -108,7 +108,7 @@ final _valuesMethod = MethodDefinition<Map, List>(
       shouldRender: "[1, 2, 3]",
     ),
     TestFileExample.fromProjectFilePath(
-      'test/src/parser/expression/method/map/values_test.dart',
+      'test/src/parser/expression/data_type/map/methods/values_test.dart',
     ),
   ],
 );
@@ -147,7 +147,7 @@ final _getMethod = MethodDefinition<Map, dynamic>(
       shouldRender: "30",
     ),
     TestFileExample.fromProjectFilePath(
-      'test/src/parser/expression/method/map/get_test.dart',
+      'test/src/parser/expression/data_type/map/methods/get_test.dart',
     ),
   ],
 );
@@ -171,7 +171,7 @@ final _clearMethod = MethodDefinition<Map, void>(
       shouldRender: "{}",
     ),
     TestFileExample.fromProjectFilePath(
-      'test/src/parser/expression/method/map/clear_test.dart',
+      'test/src/parser/expression/data_type/map/methods/clear_test.dart',
     ),
   ],
 );
@@ -209,7 +209,7 @@ final _putMethod = MethodDefinition<Map, void>(
       shouldRender: "{1stKey: 1, 2ndKey: 2, 3rdKey: 3}",
     ),
     TestFileExample.fromProjectFilePath(
-      'test/src/parser/expression/method/map/put_test.dart',
+      'test/src/parser/expression/data_type/map/methods/put_test.dart',
     ),
   ],
 );
@@ -241,7 +241,7 @@ final _removeMethod = MethodDefinition<Map, void>(
       shouldRender: "{2ndKey: 2}",
     ),
     TestFileExample.fromProjectFilePath(
-      'test/src/parser/expression/method/map/remove_test.dart',
+      'test/src/parser/expression/data_type/map/methods/remove_test.dart',
     ),
   ],
 );

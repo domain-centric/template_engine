@@ -27,7 +27,6 @@ class Grammar {
   final Map<String, BinaryOperatorDefinition> _binaryOperatorLookUp;
   final List<FunctionGroup> functionGroups;
   final Map<String, FunctionDefinition> _functionLookUp;
-  final List<MethodDefinition> methods;
 
   late final List<String> reservedKeywords =
       _createNormalizedReservedKeywords();
@@ -40,7 +39,6 @@ class Grammar {
     required this.unaryOperators,
     required this.binaryOperators,
     required this.functionGroups,
-    required this.methods,
   }) : // creating look up maps using lower case keys because they are case unsensitive
        _unaryOperatorLookUp = {
          for (var unaryOperator in unaryOperators)
@@ -66,7 +64,6 @@ class Grammar {
     unaryOperators: standardUnaryOperators,
     binaryOperators: standardBinaryOperators,
     functionGroups: standardFunctionGroups,
-    methods: standardMethods,
   );
 
   Grammar copyWith({
@@ -77,7 +74,6 @@ class Grammar {
     List<UnaryOperatorDefinition>? unaryOperators,
     List<BinaryOperatorDefinition>? binaryOperators,
     List<FunctionGroup>? functionGroups,
-    List<MethodDefinition>? methods,
   }) {
     return Grammar(
       codeBlockDelimiter: codeBlockDelimiter ?? this.codeBlockDelimiter,
@@ -87,7 +83,6 @@ class Grammar {
       unaryOperators: unaryOperators ?? this.unaryOperators,
       binaryOperators: binaryOperators ?? this.binaryOperators,
       functionGroups: functionGroups ?? this.functionGroups,
-      methods: methods ?? this.methods,
     );
   }
 
@@ -112,8 +107,37 @@ class Grammar {
   Grammar withAdditionalFunctionGroups(List<FunctionGroup> additional) =>
       copyWith(functionGroups: [...functionGroups, ...additional]);
 
-  Grammar withAdditionalMethods(List<MethodDefinition> additional) =>
-      copyWith(methods: [...methods, ...additional]);
+  Grammar withAdditionalMethods(List<MethodDefinition> additional) {
+    final updatedDataTypes = dataTypes.map((dataType) {
+      final matchingMethods = additional.where((method) {
+        if (method.ownerType == dataType.ownerType) {
+          return true;
+        }
+        if (method.ownerType == num &&
+            (dataType.ownerType == int || dataType.ownerType == double)) {
+          return true;
+        }
+        if (method.ownerType == dynamic) {
+          return true;
+        }
+        return false;
+      });
+
+      final methods = <MethodDefinition>[...dataType.methods];
+      for (final method in matchingMethods) {
+        if (!methods.any(
+          (existing) =>
+              existing.ownerType == method.ownerType &&
+              existing.name.toLowerCase() == method.name.toLowerCase(),
+        )) {
+          methods.add(method);
+        }
+      }
+      return dataType.copyWith(methods: methods);
+    }).toList();
+
+    return copyWith(dataTypes: updatedDataTypes);
+  }
 
   /// * collects reservedKeywords
   /// * makes them all lower case (case unsensitive)
@@ -152,29 +176,25 @@ class Grammar {
 
   late final List<String> operatorSymbols = _createNormalizedOperatorSymbols();
 
-  Map<Type, List<MethodDefinition>> _createMethodsPerOwnerType() {
-    var methodsPerOwnerType = <Type, List<MethodDefinition>>{};
-    for (var method in methods) {
-      var ownerType = method.ownerType;
-      if (!methodsPerOwnerType.containsKey(ownerType)) {
-        methodsPerOwnerType[ownerType] = <MethodDefinition>[];
-      }
-      methodsPerOwnerType[ownerType]!.add(method);
-    }
-    return methodsPerOwnerType;
-  }
+  Map<Type, List<MethodDefinition>> _createMethodsPerOwnerType()=> <Type, List<MethodDefinition>>{
+      for (var dataType in dataTypes) dataType.ownerType: dataType.methods,
+    };
+   
+  
 
   late final Map<Type, List<MethodDefinition>> methodsPerOwnerType =
       _createMethodsPerOwnerType();
 
   Map<String, List<MethodDefinition>> _createMethodsPerMethodName() {
     var methodsPerMethodName = <String, List<MethodDefinition>>{};
-    for (var method in methods) {
-      var lowerCaseMethodName = method.name.toLowerCase();
-      if (!methodsPerMethodName.containsKey(lowerCaseMethodName)) {
-        methodsPerMethodName[lowerCaseMethodName] = <MethodDefinition>[];
+    for (var dataType in dataTypes) {
+      for (var method in dataType.methods) {
+        var lowerCaseMethodName = method.name.toLowerCase();
+        if (!methodsPerMethodName.containsKey(lowerCaseMethodName)) {
+          methodsPerMethodName[lowerCaseMethodName] = <MethodDefinition>[];
+        }
+        methodsPerMethodName[lowerCaseMethodName]!.add(method);
       }
-      methodsPerMethodName[lowerCaseMethodName]!.add(method);
     }
     return methodsPerMethodName;
   }

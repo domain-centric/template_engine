@@ -7,15 +7,23 @@ The [template_engine](https://pub.dev/packages/template_engine) supports several
 <tr><td>description:</td><td>A form of data with only two possible values: true or false</td></tr>
 <tr><td>syntax:</td><td>{{true}}  {{false}}</td></tr>
 <tr><td>syntax explanation:</td><td>A boolean is declared with the word true or false (case un-sensitive).</td></tr>
-<tr><td>test example:</td><td><a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/bool_test.dart">bool_test.dart</a></td></tr>
+<tr><td>test example:</td><td><a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/boolean/boolean_test.dart">boolean_test.dart</a></td></tr>
 </table>
 
-### Number
+### Integer
 <table>
-<tr><td>description:</td><td>A form of data to express the size of something.</td></tr>
-<tr><td>syntax:</td><td>{{-12.34}}</td></tr>
-<tr><td>syntax explanation:</td><td>Numbers are declared in many ways:<br>* integer (e.g. 2021)<br>* fragments (e.g. 3.14)<br>* positive (e.g. 10 or +10 or 10.2)<br>* negative (e.g. -11 or -1.2)<br>* scientific (e.g. 1e3 = 1000.0 or -123e-2 = -1.23)<br>* hexadecimal (e.g. 0x1f = 31 or -0xFF = -255)</td></tr>
-<tr><td>test example:</td><td><a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/num_test.dart">num_test.dart</a></td></tr>
+<tr><td>description:</td><td>A whole number without a fractional part.</td></tr>
+<tr><td>syntax:</td><td>{{42}}</td></tr>
+<tr><td>syntax explanation:</td><td>Integers can be positive, negative, or hexadecimal.</td></tr>
+<tr><td>test example:</td><td><a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/int/int_test.dart">int_test.dart</a></td></tr>
+</table>
+
+### Double
+<table>
+<tr><td>description:</td><td>A number with a fractional or exponent part.</td></tr>
+<tr><td>syntax:</td><td>{{3.14}}</td></tr>
+<tr><td>syntax explanation:</td><td>Doubles can be written with a decimal point or in scientific notation.</td></tr>
+<tr><td>test example:</td><td><a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/double/double_test.dart">double_test.dart</a></td></tr>
 </table>
 
 ### String
@@ -23,7 +31,7 @@ The [template_engine](https://pub.dev/packages/template_engine) supports several
 <tr><td>description:</td><td>A form of data containing a sequence of characters</td></tr>
 <tr><td>syntax:</td><td></td></tr>
 <tr><td>syntax explanation:</td><td>A string is declared with a chain of characters, surrounded by two single (') or double (") quotes to indicate the start and end of a string. In example: 'Hello' or "Hello"</td></tr>
-<tr><td>test example:</td><td><a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/string_test.dart">string_test.dart</a></td></tr>
+<tr><td>test example:</td><td><a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/string/string_test.dart">string_test.dart</a></td></tr>
 </table>
 
 ### List
@@ -31,7 +39,7 @@ The [template_engine](https://pub.dev/packages/template_engine) supports several
 <tr><td>description:</td><td>An indexable ordered collection of objects.</td></tr>
 <tr><td>syntax:</td><td>{{List(1, 2, 3)}}</td></tr>
 <tr><td>syntax explanation:</td><td>List() creates an empty list. Values can be supplied as constructor arguments.</td></tr>
-<tr><td>test example:</td><td><a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/list_test.dart">list_test.dart</a></td></tr>
+<tr><td>test example:</td><td><a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/list/list_test.dart">list_test.dart</a></td></tr>
 </table>
 
 ### Set
@@ -39,7 +47,7 @@ The [template_engine](https://pub.dev/packages/template_engine) supports several
 <tr><td>description:</td><td>An unordered collection of unique objects.</td></tr>
 <tr><td>syntax:</td><td>{{Set(1, 2, 3)}}</td></tr>
 <tr><td>syntax explanation:</td><td>Set() creates an empty set. Values can be supplied as constructor arguments.</td></tr>
-<tr><td>test example:</td><td><a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/set_test.dart">set_test.dart</a></td></tr>
+<tr><td>test example:</td><td><a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/set/set_test.dart">set_test.dart</a></td></tr>
 </table>
 
 ### Map
@@ -47,7 +55,7 @@ The [template_engine](https://pub.dev/packages/template_engine) supports several
 <tr><td>description:</td><td>A collection of key-value pairs.</td></tr>
 <tr><td>syntax:</td><td>{{Map("name": "Nils", "age": 12)}}</td></tr>
 <tr><td>syntax explanation:</td><td>Map() creates an empty map. Key-value pairs can be supplied using the syntax key: value.</td></tr>
-<tr><td>test example:</td><td><a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/map_test.dart">map_test.dart</a></td></tr>
+<tr><td>test example:</td><td><a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/map/map_test.dart">map_test.dart</a></td></tr>
 </table>
 
 ### Custom data types

@@ -16,7 +16,7 @@ final toStringMethod = MethodDefinition<dynamic, String>(
       shouldRender: '12.5',
     ),
     TestFileExample.fromProjectFilePath(
-      'test/src/parser/expression/method/dynamic/to_string_test.dart',
+      'test/src/parser/expression/data_type/dynamic/methods/to_string_test.dart',
     ),
   ],
 );
@@ -43,7 +43,7 @@ final typeMethod = MethodDefinition<dynamic, String>(
     ),
 
     TestFileExample.fromProjectFilePath(
-      'test/src/parser/expression/method/dynamic/type_test.dart',
+      'test/src/parser/expression/data_type/dynamic/methods/type_test.dart',
     ),
   ],
 );

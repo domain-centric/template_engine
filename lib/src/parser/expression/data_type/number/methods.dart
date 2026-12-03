@@ -19,7 +19,7 @@ final _toIntMethod = MethodDefinition<num, int>(
       shouldRender: "4",
     ),
     TestFileExample.fromProjectFilePath(
-      'test/src/parser/expression/method/num/to_int_test.dart',
+      'test/src/parser/expression/data_type/number/methods/to_int_test.dart',
     ),
   ],
 );
@@ -43,7 +43,7 @@ final _toDoubleMethod = MethodDefinition<num, double>(
       shouldRender: "4.0",
     ),
     TestFileExample.fromProjectFilePath(
-      'test/src/parser/expression/method/num/to_double_test.dart',
+      'test/src/parser/expression/data_type/number/methods/to_double_test.dart',
     ),
   ],
 );
@@ -78,7 +78,7 @@ final _toStringAsFixedMethod = MethodDefinition<num, String>(
       shouldRender: "4321.123",
     ),
     TestFileExample.fromProjectFilePath(
-      'test/src/parser/expression/method/num/to_string_as_fixed_test.dart',
+      'test/src/parser/expression/data_type/number/methods/to_string_as_fixed_test.dart',
     ),
   ],
 );
@@ -107,7 +107,7 @@ final _toStringAsExponentialMethod = MethodDefinition<num, String>(
       shouldRender: '4.321e+3',
     ),
     TestFileExample.fromProjectFilePath(
-      'test/src/parser/expression/method/num/to_string_as_exponential_test.dart',
+      'test/src/parser/expression/data_type/number/methods/to_string_as_exponential_test.dart',
     ),
   ],
 );

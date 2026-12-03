@@ -31,7 +31,7 @@ final _lengthMethod = MethodDefinition<Set, num>(
       shouldRender: "3",
     ),
     TestFileExample.fromProjectFilePath(
-      'test/src/parser/expression/method/set/length_test.dart',
+      'test/src/parser/expression/data_type/set/methods/length_test.dart',
     ),
   ],
 );
@@ -60,7 +60,7 @@ final _firstMethod = MethodDefinition<Set, dynamic>(
       shouldRender: "4",
     ),
     TestFileExample.fromProjectFilePath(
-      'test/src/parser/expression/method/set/first_test.dart',
+      'test/src/parser/expression/data_type/set/methods/first_test.dart',
     ),
   ],
 );
@@ -89,7 +89,7 @@ final _lastMethod = MethodDefinition<Set, dynamic>(
       shouldRender: "7",
     ),
     TestFileExample.fromProjectFilePath(
-      'test/src/parser/expression/method/set/last_test.dart',
+      'test/src/parser/expression/data_type/set/methods/last_test.dart',
     ),
   ],
 );
@@ -107,7 +107,7 @@ final _isEmptyMethod = MethodDefinition<Set, bool>(
       shouldRender: "true",
     ),
     TestFileExample.fromProjectFilePath(
-      'test/src/parser/expression/method/set/is_empty_test.dart',
+      'test/src/parser/expression/data_type/set/methods/is_empty_test.dart',
     ),
   ],
 );
@@ -127,7 +127,7 @@ final _isNotEmptyMethod = MethodDefinition<Set, bool>(
       shouldRender: "true",
     ),
     TestFileExample.fromProjectFilePath(
-      'test/src/parser/expression/method/set/is_not_empty_test.dart',
+      'test/src/parser/expression/data_type/set/methods/is_not_empty_test.dart',
     ),
   ],
 );
@@ -147,7 +147,7 @@ final _toListMethod = MethodDefinition<Set, List<dynamic>>(
       shouldRender: "[1, 2, 3]",
     ),
     TestFileExample.fromProjectFilePath(
-      'test/src/parser/expression/method/set/to_list_test.dart',
+      'test/src/parser/expression/data_type/set/methods/to_list_test.dart',
     ),
   ],
 );
@@ -179,7 +179,7 @@ final _addMethod = MethodDefinition<Set, void>(
       shouldRender: "{1, 2, 3, 7}",
     ),
     TestFileExample.fromProjectFilePath(
-      'test/src/parser/expression/method/set/add_test.dart',
+      'test/src/parser/expression/data_type/set/methods/add_test.dart',
     ),
   ],
 );
@@ -212,7 +212,7 @@ final _addAllMethod = MethodDefinition<Set, void>(
       shouldRender: '{1, 2, 3, 4}',
     ),
     TestFileExample.fromProjectFilePath(
-      'test/src/parser/expression/method/set/add_all_test.dart',
+      'test/src/parser/expression/data_type/set/methods/add_all_test.dart',
     ),
   ],
 );
@@ -253,7 +253,7 @@ final _removeMethod = MethodDefinition<Set, void>(
       shouldRender: "{1, 3}",
     ),
     TestFileExample.fromProjectFilePath(
-      'test/src/parser/expression/method/set/remove_test.dart',
+      'test/src/parser/expression/data_type/set/methods/remove_test.dart',
     ),
   ],
 );
@@ -286,7 +286,7 @@ final _removeAllMethod = MethodDefinition<Set, void>(
       shouldRender: '{1, 4}',
     ),
     TestFileExample.fromProjectFilePath(
-      'test/src/parser/expression/method/set/remove_all_test.dart',
+      'test/src/parser/expression/data_type/set/methods/remove_all_test.dart',
     ),
   ],
 );
@@ -311,7 +311,7 @@ final _clearMethod = MethodDefinition<Set, void>(
       shouldRender: "{}",
     ),
     TestFileExample.fromProjectFilePath(
-      'test/src/parser/expression/method/set/clear_test.dart',
+      'test/src/parser/expression/data_type/set/methods/clear_test.dart',
     ),
   ],
 );
@@ -341,7 +341,7 @@ final _containsMethod = MethodDefinition<Set, bool>(
       shouldRender: "true",
     ),
     TestFileExample.fromProjectFilePath(
-      'test/src/parser/expression/method/set/contains_test.dart',
+      'test/src/parser/expression/data_type/set/methods/contains_test.dart',
     ),
   ],
 );
@@ -376,7 +376,7 @@ final _joinMethod = MethodDefinition<Set, String>(
       shouldRender: 'apple, berry, cherry',
     ),
     TestFileExample.fromProjectFilePath(
-      'test/src/parser/expression/method/set/join_test.dart',
+      'test/src/parser/expression/data_type/set/methods/join_test.dart',
     ),
   ],
 );

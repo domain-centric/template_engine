@@ -19,7 +19,7 @@ final _roundMethod = MethodDefinition<double, int>(
       shouldRender: "4",
     ),
     TestFileExample.fromProjectFilePath(
-      'test/src/parser/expression/method/double/round_test.dart',
+      'test/src/parser/expression/data_type/double/methods/round_test.dart',
     ),
   ],
 );
@@ -38,7 +38,7 @@ final _truncateMethod = MethodDefinition<double, int>(
       shouldRender: "2",
     ),
     TestFileExample.fromProjectFilePath(
-      'test/src/parser/expression/method/double/truncate_test.dart',
+      'test/src/parser/expression/data_type/double/methods/truncate_test.dart',
     ),
   ],
 );
@@ -55,7 +55,7 @@ final _floorMethod = MethodDefinition<double, int>(
       shouldRender: "1",
     ),
     TestFileExample.fromProjectFilePath(
-      'test/src/parser/expression/method/double/floor_test.dart',
+      'test/src/parser/expression/data_type/double/methods/floor_test.dart',
     ),
   ],
 );
@@ -73,7 +73,7 @@ final _ceilMethod = MethodDefinition<double, int>(
       shouldRender: "2",
     ),
     TestFileExample.fromProjectFilePath(
-      'test/src/parser/expression/method/double/ceil_test.dart',
+      'test/src/parser/expression/data_type/double/methods/ceil_test.dart',
     ),
   ],
 );

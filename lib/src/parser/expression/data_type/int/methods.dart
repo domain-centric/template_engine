@@ -46,7 +46,7 @@ final _toRadixStringMethod = MethodDefinition<int, String>(
       shouldRender: "1100",
     ),
     TestFileExample.fromProjectFilePath(
-      'test/src/parser/expression/method/int/to_radix_string_test.dart',
+      'test/src/parser/expression/data_type/int/methods/to_radix_string_test.dart',
     ),
   ],
 );

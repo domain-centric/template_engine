@@ -21,4 +21,9 @@ final standardDoubleDataType = DataTypeDefinition<double>(
   ),
   matches: matchesDoubleLiteral,
   parse: parseDoubleLiteral,
+  methods: [
+    ...standardDynamicMethods,
+    ...standardNumberMethods,
+    ...standardDoubleMethods,
+  ],
 );

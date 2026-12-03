@@ -86,4 +86,5 @@ final standardListDataType = DataTypeDefinition<List<dynamic>>(
       tokenStream.peek().location,
     );
   },
+  methods: [...standardDynamicMethods, ...standardListMethods],
 );

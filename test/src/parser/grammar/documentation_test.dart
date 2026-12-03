@@ -155,11 +155,15 @@ void main() {
 
   group('TemplateEngineConfiguration.expressionGrammar.methods', () {
     test("TestFileExample's should all exist", () async {
-      var exampleProviders = Grammar.standard().methods;
+      var exampleProviders = Grammar.standard().dataTypes.expand(
+        (dataType) => dataType.methods,
+      );
       await testIfAllTextFileExamplesExist(exampleProviders);
     });
     test("ExpressionBlockExample's should all be correct", () async {
-      var exampleProviders = Grammar.standard().methods;
+      var exampleProviders = Grammar.standard().dataTypes.expand(
+        (dataType) => dataType.methods,
+      );
       await testIfAllExpressionBlockExamplesAreCorrect(
         TemplateEngine(Grammar.standard()),
         exampleProviders,

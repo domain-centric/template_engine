@@ -125,4 +125,4 @@ You can define your own expression grammar or modify or add tot the standard [te
 * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/constant/custom_constant_test.dart">custom_constant_test.dart</a>
 * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/operator/custom_operator_test.dart">custom_operator_test.dart</a>
 * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/function/custom_function_test.dart">custom_function_test.dart</a>
-* <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/method/custom_method_test.dart">custom_method_test.dart</a>
+* <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/custom_method_test.dart">custom_method_test.dart</a>

@@ -81,4 +81,5 @@ final standardSetDataType = DataTypeDefinition<Set<dynamic>>(
       tokenStream.peek().location,
     );
   },
+  methods: [...standardDynamicMethods, ...standardSetMethods],
 );

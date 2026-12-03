@@ -58,7 +58,7 @@ final toNumberMethod = MethodDefinition<String, num>(
       shouldRender: '12.3',
     ),
     TestFileExample.fromProjectFilePath(
-      'test/src/parser/expression/method/string/to_number_test.dart',
+      'test/src/parser/expression/data_type/string/methods/to_number_test.dart',
     ),
   ],
 );
@@ -74,7 +74,7 @@ final toUpperCaseMethod = MethodDefinition<String, String>(
       shouldRender: "HELlo".toUpperCase(),
     ),
     TestFileExample.fromProjectFilePath(
-      'test/src/parser/expression/method/string/to_lower_case_test.dart',
+      'test/src/parser/expression/data_type/string/methods/to_lower_case_test.dart',
     ),
   ],
 );
@@ -91,7 +91,7 @@ final toLowerCaseMethod = MethodDefinition<String, String>(
       shouldRender: "HEllo".toLowerCase(),
     ),
     TestFileExample.fromProjectFilePath(
-      'test/src/parser/expression/method/string/to_lower_case_test.dart',
+      'test/src/parser/expression/data_type/string/methods/to_lower_case_test.dart',
     ),
   ],
 );
@@ -108,7 +108,7 @@ final toCamelCaseMethod = MethodDefinition<String, String>(
       shouldRender: 'helloWorld',
     ),
     TestFileExample.fromProjectFilePath(
-      'test/src/parser/expression/method/string/to_camel_case_test.dart',
+      'test/src/parser/expression/data_type/string/methods/to_camel_case_test.dart',
     ),
   ],
 );
@@ -125,7 +125,7 @@ final toConstantCaseMethod = MethodDefinition<String, String>(
       shouldRender: 'HELLO_WORLD',
     ),
     TestFileExample.fromProjectFilePath(
-      'test/src/parser/expression/method/string/to_constant_case_test.dart',
+      'test/src/parser/expression/data_type/string/methods/to_constant_case_test.dart',
     ),
   ],
 );
@@ -142,7 +142,7 @@ final toSentenceCaseMethod = MethodDefinition<String, String>(
       shouldRender: 'Hello world',
     ),
     TestFileExample.fromProjectFilePath(
-      'test/src/parser/expression/method/string/to_sentence_case_test.dart',
+      'test/src/parser/expression/data_type/string/methods/to_sentence_case_test.dart',
     ),
   ],
 );
@@ -159,7 +159,7 @@ final toSnakeCaseMethod = MethodDefinition<String, String>(
       shouldRender: 'hello_world',
     ),
     TestFileExample.fromProjectFilePath(
-      'test/src/parser/expression/method/string/to_snake_case_test.dart',
+      'test/src/parser/expression/data_type/string/methods/to_snake_case_test.dart',
     ),
   ],
 );
@@ -176,7 +176,7 @@ final toDotCaseMethod = MethodDefinition<String, String>(
       shouldRender: 'hello.world',
     ),
     TestFileExample.fromProjectFilePath(
-      'test/src/parser/expression/method/string/to_dot_case_test.dart',
+      'test/src/parser/expression/data_type/string/methods/to_dot_case_test.dart',
     ),
   ],
 );
@@ -193,7 +193,7 @@ final toParamCaseMethod = MethodDefinition<String, String>(
       shouldRender: 'hello-world',
     ),
     TestFileExample.fromProjectFilePath(
-      'test/src/parser/expression/method/string/to_param_case_test.dart',
+      'test/src/parser/expression/data_type/string/methods/to_param_case_test.dart',
     ),
   ],
 );
@@ -210,7 +210,7 @@ final toPathCaseMethod = MethodDefinition<String, String>(
       shouldRender: 'hello/world',
     ),
     TestFileExample.fromProjectFilePath(
-      'test/src/parser/expression/method/string/to_path_case_test.dart',
+      'test/src/parser/expression/data_type/string/methods/to_path_case_test.dart',
     ),
   ],
 );
@@ -227,7 +227,7 @@ final toPascalCaseMethod = MethodDefinition<String, String>(
       shouldRender: 'HelloWorld',
     ),
     TestFileExample.fromProjectFilePath(
-      'test/src/parser/expression/method/string/to_pascal_case_test.dart',
+      'test/src/parser/expression/data_type/string/methods/to_pascal_case_test.dart',
     ),
   ],
 );
@@ -244,7 +244,7 @@ final toHeaderCaseMethod = MethodDefinition<String, String>(
       shouldRender: 'Hello-World',
     ),
     TestFileExample.fromProjectFilePath(
-      'test/src/parser/expression/method/string/to_header_case_test.dart',
+      'test/src/parser/expression/data_type/string/methods/to_header_case_test.dart',
     ),
   ],
 );
@@ -261,7 +261,7 @@ final toTitleCaseMethod = MethodDefinition<String, String>(
       shouldRender: 'Hello World',
     ),
     TestFileExample.fromProjectFilePath(
-      'test/src/parser/expression/method/string/to_title_case_test.dart',
+      'test/src/parser/expression/data_type/string/methods/to_title_case_test.dart',
     ),
   ],
 );
@@ -279,7 +279,7 @@ final escapeXmlTextMethod = MethodDefinition<String, String>(
       shouldRender: 'Tom &amp; &lt;Jerry&gt;',
     ),
     TestFileExample.fromProjectFilePath(
-      'test/src/parser/expression/method/string/escape_xml_text_test.dart',
+      'test/src/parser/expression/data_type/string/methods/escape_xml_text_test.dart',
     ),
   ],
 );
@@ -300,7 +300,7 @@ final escapeXmlAttributeMethod = MethodDefinition<String, String>(
       shouldRender: 'Tom &amp; &lt;Jerry&gt;',
     ),
     TestFileExample.fromProjectFilePath(
-      'test/src/parser/expression/method/string/escape_xml_attribute_test.dart',
+      'test/src/parser/expression/data_type/string/methods/escape_xml_attribute_test.dart',
     ),
   ],
 );
@@ -321,7 +321,7 @@ final trimMethod = MethodDefinition<String, String>(
       shouldRender: "  Hello  ".trim(),
     ),
     TestFileExample.fromProjectFilePath(
-      'test/src/parser/expression/method/string/trim_test.dart',
+      'test/src/parser/expression/data_type/string/methods/trim_test.dart',
     ),
   ],
 );
@@ -337,7 +337,7 @@ final trimLeftMethod = MethodDefinition<String, String>(
       shouldRender: "  Hello  ".trimLeft(),
     ),
     TestFileExample.fromProjectFilePath(
-      'test/src/parser/expression/method/string/trim_left_test.dart',
+      'test/src/parser/expression/data_type/string/methods/trim_left_test.dart',
     ),
   ],
 );
@@ -354,7 +354,7 @@ final trimRightMethod = MethodDefinition<String, String>(
       shouldRender: "  Hello  ".trimRight(),
     ),
     TestFileExample.fromProjectFilePath(
-      'test/src/parser/expression/method/string/trim_right_test.dart',
+      'test/src/parser/expression/data_type/string/methods/trim_right_test.dart',
     ),
   ],
 );
@@ -386,7 +386,7 @@ final padLeftMethod = MethodDefinition<String, String>(
       shouldRender: "  Hello",
     ),
     TestFileExample.fromProjectFilePath(
-      'test/src/parser/expression/method/string/pad_left_test.dart',
+      'test/src/parser/expression/data_type/string/methods/pad_left_test.dart',
     ),
   ],
 );
@@ -418,7 +418,7 @@ final padRightMethod = MethodDefinition<String, String>(
       shouldRender: "Hello  ",
     ),
     TestFileExample.fromProjectFilePath(
-      'test/src/parser/expression/method/string/pad_right_test.dart',
+      'test/src/parser/expression/data_type/string/methods/pad_right_test.dart',
     ),
   ],
 );
@@ -460,7 +460,7 @@ final subStringMethod = MethodDefinition<String, String>(
       shouldRender: "45",
     ),
     TestFileExample.fromProjectFilePath(
-      'test/src/parser/expression/method/string/sub_string_test.dart',
+      'test/src/parser/expression/data_type/string/methods/sub_string_test.dart',
     ),
   ],
 );
@@ -492,7 +492,7 @@ final splitMethod = MethodDefinition<String, List<String>>(
       shouldRender: "Hello world".split("").toString(),
     ),
     TestFileExample.fromProjectFilePath(
-      'test/src/parser/expression/method/string/split_test.dart',
+      'test/src/parser/expression/data_type/string/methods/split_test.dart',
     ),
   ],
 );
@@ -526,7 +526,7 @@ final replaceFirstMethod = MethodDefinition<String, String>(
       shouldRender: "Hello world !",
     ),
     TestFileExample.fromProjectFilePath(
-      'test/src/parser/expression/method/string/replace_first_test.dart',
+      'test/src/parser/expression/data_type/string/methods/replace_first_test.dart',
     ),
   ],
 );
@@ -559,7 +559,7 @@ final replaceAllMethod = MethodDefinition<String, String>(
       shouldRender: "Hello !!",
     ),
     TestFileExample.fromProjectFilePath(
-      'test/src/parser/expression/method/string/replace_all_test.dart',
+      'test/src/parser/expression/data_type/string/methods/replace_all_test.dart',
     ),
   ],
 );
@@ -592,7 +592,7 @@ final startsWithMethod = MethodDefinition<String, bool>(
       shouldRender: "true",
     ),
     TestFileExample.fromProjectFilePath(
-      'test/src/parser/expression/method/string/starts_with_test.dart',
+      'test/src/parser/expression/data_type/string/methods/starts_with_test.dart',
     ),
   ],
 );
@@ -619,7 +619,7 @@ final endsWithMethod = MethodDefinition<String, bool>(
       shouldRender: "true",
     ),
     TestFileExample.fromProjectFilePath(
-      'test/src/parser/expression/method/string/ends_with_test.dart',
+      'test/src/parser/expression/data_type/string/methods/ends_with_test.dart',
     ),
   ],
 );
@@ -654,7 +654,7 @@ final indexOfMethod = MethodDefinition<String, int>(
       shouldRender: "3",
     ),
     TestFileExample.fromProjectFilePath(
-      'test/src/parser/expression/method/string/index_of_test.dart',
+      'test/src/parser/expression/data_type/string/methods/index_of_test.dart',
     ),
   ],
 );
@@ -670,7 +670,7 @@ final lengthMethod = MethodDefinition<String, num>(
       shouldRender: "Hello".length.toString(),
     ),
     TestFileExample.fromProjectFilePath(
-      'test/src/parser/expression/method/string/length_test.dart',
+      'test/src/parser/expression/data_type/string/methods/length_test.dart',
     ),
   ],
 );

@@ -16,6 +16,8 @@ final standardDataTypes = <DataTypeDefinition<dynamic>>[
 ///
 /// The [TemplateEngine] supports several default [DataTypeDefinition]s.
 class DataTypeDefinition<T> {
+  final Type ownerType = T;
+
   /// Documentation that describes the data type.
   final DefinitionDocumentation documentation;
 
@@ -30,12 +32,25 @@ class DataTypeDefinition<T> {
   /// and converts them to an [Expression].
   final Expression Function(CodeTokenStream tokenStream) parse;
 
+  /// Optional: a list of methods that can be called on this data type.
+  final List<MethodDefinition> methods;
+
   DataTypeDefinition({
     required this.documentation,
     this.reservedKeywords = const {},
     required this.matches,
     required this.parse,
+    this.methods = const [],
   });
+
+  DataTypeDefinition<T> copyWith({List<MethodDefinition>? methods}) =>
+      DataTypeDefinition<T>(
+        documentation: documentation,
+        reservedKeywords: reservedKeywords,
+        matches: matches,
+        parse: parse,
+        methods: methods ?? this.methods,
+      );
 }
 
 String aggregatedDataTypeDocumentation(Grammar grammar, int titleLevel) {
@@ -44,11 +59,13 @@ String aggregatedDataTypeDocumentation(Grammar grammar, int titleLevel) {
   markDown.writeln(
     'A [data type](https://en.wikipedia.org/wiki/Data_type) defines what the '
     'possible values an expression, such as a variable, operator '
-    'or a function call, might use.\n\n'
+    'or a function call, might use.');
+      markDown.writeln(
     'The [template_engine](https://pub.dev/packages/template_engine) '
-    'supports several default DataTypes.',
+    'supports several default DataTypes.'
   );
-
+  markDown.writeln(methodDocumentation(grammar, titleLevel + 1));
+  
   for (var dataType in grammar.dataTypes) {
     markDown.writeln(
       dataType.documentation.createMarkdownDocumentation(
