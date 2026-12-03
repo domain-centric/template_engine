@@ -6,7 +6,7 @@ final standardDynamicProperties = <PropertyDefinition<dynamic, String>>[
 
 final typeProperty = PropertyDefinition<dynamic, String>(
   name: 'type',
-  property: (context) =>
+  getPropertyValue: (context) =>
       context.owner.runtimeType.toString().replaceFirst(RegExp('^_'), ''),
   description: 'Returns the type of the object.',
   examples: [

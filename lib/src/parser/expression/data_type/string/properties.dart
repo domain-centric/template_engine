@@ -6,7 +6,7 @@ final standardStringProperties = <PropertyDefinition<String, int>>[
 
 final lengthProperty = PropertyDefinition<String, int>(
   name: 'length',
-  property: (context) => context.owner.length,
+  getPropertyValue: (context) => context.owner.length,
   description: 'Returns the length of a string in number of characters.',
   examples: [
     ExpressionBlockExample(

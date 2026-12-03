@@ -72,11 +72,11 @@ class PropertyDefinition<OWNER_TYPE, VALUE_TYPE>
   final List<Example> examples;
 
   final FutureOr<VALUE_TYPE> Function(PropertyAccessContext<OWNER_TYPE> context)
-  property;
+  getPropertyValue;
 
   PropertyDefinition({
     required this.name,
-    required this.property,
+    required this.getPropertyValue,
     required this.description,
     required this.examples,
   }) {
@@ -93,7 +93,7 @@ class PropertyDefinition<OWNER_TYPE, VALUE_TYPE>
       propertyLocation,
       owner as OWNER_TYPE,
     );
-    return await property(context);
+    return await getPropertyValue(context);
   }
 
   bool isOwnerType(dynamic propertyOwner) => propertyOwner is OWNER_TYPE;

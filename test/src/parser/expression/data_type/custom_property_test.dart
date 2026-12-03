@@ -7,7 +7,7 @@ void main() {
     PropertyDefinition<int, bool>(
       name: 'isEven',
       description: 'Returns whether the number is even.',
-      property: (context) => context.owner % 2 == 0,
+      getPropertyValue: (context) => context.owner % 2 == 0,
       examples: [
         ExpressionBlockExample(
           (delimiter) => '${delimiter.start}4.isEven${delimiter.end}',

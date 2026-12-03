@@ -10,7 +10,7 @@ final standardSetProperties = <PropertyDefinition<Set, dynamic>>[
 
 final _lengthProperty = PropertyDefinition<Set, int>(
   name: 'length',
-  property: (context) => context.owner.length,
+  getPropertyValue: (context) => context.owner.length,
   description: 'Returns the number of items (length) of a Set.',
   examples: [
     ExpressionBlockExample(
@@ -28,7 +28,7 @@ final _lengthProperty = PropertyDefinition<Set, int>(
 
 final _firstProperty = PropertyDefinition<Set, dynamic>(
   name: 'first',
-  property: (context) {
+  getPropertyValue: (context) {
     if (context.owner.isEmpty) {
       throw RenderError(
         'Cannot access first on an empty set',
@@ -54,7 +54,7 @@ final _firstProperty = PropertyDefinition<Set, dynamic>(
 
 final _lastProperty = PropertyDefinition<Set, dynamic>(
   name: 'last',
-  property: (context) {
+  getPropertyValue: (context) {
     if (context.owner.isEmpty) {
       throw RenderError(
         'Cannot access last on an empty set',
@@ -80,7 +80,7 @@ final _lastProperty = PropertyDefinition<Set, dynamic>(
 
 final _isEmptyProperty = PropertyDefinition<Set, bool>(
   name: 'isEmpty',
-  property: (context) => context.owner.isEmpty,
+  getPropertyValue: (context) => context.owner.isEmpty,
   description: 'Returns true if the Set is empty, false otherwise.',
   examples: [
     ExpressionBlockExample(
@@ -96,7 +96,7 @@ final _isEmptyProperty = PropertyDefinition<Set, bool>(
 
 final _isNotEmptyProperty = PropertyDefinition<Set, bool>(
   name: 'isNotEmpty',
-  property: (context) => context.owner.isNotEmpty,
+  getPropertyValue: (context) => context.owner.isNotEmpty,
   description: 'Returns true if the Set is not empty, false otherwise.',
   examples: [
     ExpressionBlockExample(

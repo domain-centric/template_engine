@@ -10,7 +10,7 @@ final standardMapProperties = <PropertyDefinition<Map, dynamic>>[
 
 final _lengthProperty = PropertyDefinition<Map, int>(
   name: 'length',
-  property: (context) => context.owner.length,
+  getPropertyValue: (context) => context.owner.length,
   description: 'Returns the number of key-value pairs in a Map.',
   examples: [
     ExpressionBlockExample(
@@ -31,7 +31,7 @@ final _lengthProperty = PropertyDefinition<Map, int>(
 
 final _isEmptyProperty = PropertyDefinition<Map, bool>(
   name: 'isEmpty',
-  property: (context) => context.owner.isEmpty,
+  getPropertyValue: (context) => context.owner.isEmpty,
   description: 'Returns true if the Map is empty, false otherwise.',
   examples: [
     ExpressionBlockExample(
@@ -47,7 +47,7 @@ final _isEmptyProperty = PropertyDefinition<Map, bool>(
 
 final _isNotEmptyProperty = PropertyDefinition<Map, bool>(
   name: 'isNotEmpty',
-  property: (context) => context.owner.isNotEmpty,
+  getPropertyValue: (context) => context.owner.isNotEmpty,
   description: 'Returns true if the Map is not empty, false otherwise.',
   examples: [
     ExpressionBlockExample(
@@ -65,7 +65,7 @@ final _isNotEmptyProperty = PropertyDefinition<Map, bool>(
 
 final _keysProperty = PropertyDefinition<Map, Set>(
   name: 'keys',
-  property: (context) => context.owner.keys.toSet(),
+  getPropertyValue: (context) => context.owner.keys.toSet(),
   description: 'Returns the keys of a Map as a Set.',
   examples: [
     ExpressionBlockExample(
@@ -83,7 +83,7 @@ final _keysProperty = PropertyDefinition<Map, Set>(
 
 final _valuesProperty = PropertyDefinition<Map, List>(
   name: 'values',
-  property: (context) => context.owner.values.toList(),
+  getPropertyValue: (context) => context.owner.values.toList(),
   description: 'Returns the values of a Map as a List.',
   examples: [
     ExpressionBlockExample(

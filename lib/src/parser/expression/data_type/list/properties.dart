@@ -10,7 +10,7 @@ final standardListProperties = <PropertyDefinition<List, dynamic>>[
 
 final _lengthProperty = PropertyDefinition<List, int>(
   name: 'length',
-  property: (context) => context.owner.length,
+  getPropertyValue: (context) => context.owner.length,
   description: 'Returns the number of items (length) of a List.',
   examples: [
     ExpressionBlockExample(
@@ -28,7 +28,7 @@ final _lengthProperty = PropertyDefinition<List, int>(
 
 final _firstProperty = PropertyDefinition<List, dynamic>(
   name: 'first',
-  property: (context) {
+  getPropertyValue: (context) {
     if (context.owner.isEmpty) {
       throw RenderError(
         'Cannot access first on an empty list',
@@ -54,7 +54,7 @@ final _firstProperty = PropertyDefinition<List, dynamic>(
 
 final _lastProperty = PropertyDefinition<List, dynamic>(
   name: 'last',
-  property: (context) {
+  getPropertyValue: (context) {
     if (context.owner.isEmpty) {
       throw RenderError(
         'Cannot access last on an empty list',
@@ -80,7 +80,7 @@ final _lastProperty = PropertyDefinition<List, dynamic>(
 
 final _isEmptyProperty = PropertyDefinition<List, bool>(
   name: 'isEmpty',
-  property: (context) => context.owner.isEmpty,
+  getPropertyValue: (context) => context.owner.isEmpty,
   description: 'Returns true if the List is empty, false otherwise.',
   examples: [
     ExpressionBlockExample(
@@ -96,7 +96,7 @@ final _isEmptyProperty = PropertyDefinition<List, bool>(
 
 final _isNotEmptyProperty = PropertyDefinition<List, bool>(
   name: 'isNotEmpty',
-  property: (context) => context.owner.isNotEmpty,
+  getPropertyValue: (context) => context.owner.isNotEmpty,
   description: 'Returns true if the List is not empty, false otherwise.',
   examples: [
     ExpressionBlockExample(
