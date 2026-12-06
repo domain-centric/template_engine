@@ -108,17 +108,16 @@ class ConstantDocumentation<T>
 
   @override
   String createMarkdownDocumentation(Grammar grammar, int titleLevel) {
-    var writer = HtmlTableWriter();
-    writer.setTitle(titleLevel + 1, '$name Constant');
-    writer.addRow(['description:', description]);
-    writer.addRow(['value:', '$value (${typeDescription(T)})']);
+    var markdown = StringBuffer();
+    markdown.writeln(markdownTitle(titleLevel, name));
+    markdown.writeln( description);
+    markdown.writeln(['value:', '$value (${typeToMarkdown(grammar, T)})']);
     for (var example in examples) {
-      writer.addRow([
-        '${example.typeString}:',
-        example.toMarkdown(grammar.codeBlockDelimiter),
-      ]);
+      markdown.writeln(
+        '${example.typeString}: ');
+        markdown.writeln(example.toMarkdown(grammar.codeBlockDelimiter));
     }
-    return writer.toHtml();
+    return markdown.toString();
   }
 }
 

@@ -9,7 +9,7 @@ abstract class Example {
 
 class TestFileExample implements Example {
   @override
-  final String typeString = 'test example';
+  final String typeString = 'Test example';
   final Uri uri;
   final String title;
 
@@ -53,7 +53,7 @@ class TestFileExample implements Example {
 
 class ExpressionBlockExample implements Example {
   @override
-  final String typeString = 'code block example';
+  final String typeString = 'Example';
   final String Function(CodeBlockDelimiter delimiter) expressionBlockFunction;
   final Map<String, dynamic> variables;
   final String? explanation;

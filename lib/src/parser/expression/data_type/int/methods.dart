@@ -1,9 +1,29 @@
 import 'package:template_engine/template_engine.dart';
 
 final standardIntMethods = <MethodDefinition<int, dynamic>>[
+  _toDoubleMethod,
   _toRadixStringMethod,
 ];
 
+final _toDoubleMethod = MethodDefinition<int, double>(
+  name: 'toDouble',
+  parameters: [],
+  methodCall: (context) {
+    var number = context.owner;
+    return number.toDouble();
+  },
+
+  description: 'Returns this number into a double.',
+  examples: [
+    ExpressionBlockExample(
+      (delimiter) => '${delimiter.start}4.toDouble()${delimiter.end}',
+      shouldRender: "4.0",
+    ),
+    TestFileExample.fromProjectFilePath(
+      'test/src/parser/expression/data_type/number/methods/to_double_test.dart',
+    ),
+  ],
+);
 final _toRadixStringMethod = MethodDefinition<int, String>(
   name: 'toRadixString',
   parameters: [

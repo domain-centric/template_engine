@@ -29,16 +29,32 @@ class Parameter<T> {
     validateIdentifier(nameType: 'parameter name', nameToValidate: name);
   }
 
-  String createHtmlTableRow() => HtmlTableRow(
-    ['parameter:', name, typeDescription(T), presence.toString(), ?description],
-    [1, 1, 1, description == null ? 2 : 1, 1],
-  ).toHtml();
+  String createSignatureMarkdown(Grammar grammar) {
+    var markdown = StringBuffer();
+    markdown.write('<br>&nbsp;&nbsp;&nbsp;&nbsp;');
+    markdown.write(presence);
+    markdown.write(' ');
+    markdown.write(typeToMarkdown(grammar, valueType));
+    markdown.write(' ');
+    markdown.write(name);
+    return markdown.toString();
+  }
+
+  String? createDescriptionMarkdown(Grammar grammar) {
+    if (description == null) return null;
+    var markdown = StringBuffer();
+    markdown.write('Parameter ');
+    markdown.write(name);
+    markdown.write(': ');
+    markdown.write(description);
+    return markdown.toString();
+  }
 
   /// Throws ArgumentTypeError when needed
   void validateType(TemplateLocation location, dynamic value) {
     if (value is! T) {
       throw ArgumentTypeError(
-        'Argument for parameter `$name` must be type ${typeDescription(T)} '
+        'Argument for parameter `$name` must be type $T} '
         'but was ${value.runtimeType}',
         location,
       );
@@ -74,7 +90,8 @@ class PresenceOptionalWithDefaultValue implements Presence {
   PresenceOptionalWithDefaultValue(this.defaultValue);
 
   @override
-  String toString() => 'optional (default value: $defaultValue)';
+  String toString() =>
+      "optional default: ${defaultValue is String ? "'$defaultValue'" : defaultValue}";
 }
 
 /// [Arguments] is a [Map] of parameter names and values

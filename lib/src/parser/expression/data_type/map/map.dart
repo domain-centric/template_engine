@@ -2,7 +2,7 @@ import 'package:template_engine/template_engine.dart';
 
 final standardMapDataType = DataTypeDefinition<Map<dynamic, dynamic>>(
   documentation: DefinitionDocumentation(
-    title: 'Map',
+    title: typeToStringWithoutGenerics(Map),
     description: 'A collection of key-value pairs.',
     syntax: SyntaxDocumentation(
       codeBlockFunction: (delimiter) =>

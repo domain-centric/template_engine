@@ -49,7 +49,7 @@ void main() {
       () => renderResult.errors.should.haveCount(1),
       () => renderResult.errors.first.message.should.be(
         "right of the & operator must be a int, "
-        "or left and right of the & operator must be a boolean, "
+        "or left and right of the & operator must be a bool, "
         "or left of the & operator must be a String",
       ),
       () =>

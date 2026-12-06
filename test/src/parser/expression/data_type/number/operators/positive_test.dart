@@ -18,7 +18,7 @@ void main() {
       () => renderResult.text.should.be('{{ERROR}}'),
       () => renderResult.errors.should.haveCount(1),
       () => renderResult.errors.first.message.should.be(
-        "number expected after the + operator",
+        "num expected after the + operator",
       ),
       () =>
           renderResult.errors.first.location.should.be(TemplateLocation(1, 3)),

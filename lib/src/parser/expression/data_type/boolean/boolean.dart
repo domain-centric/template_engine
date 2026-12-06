@@ -4,7 +4,7 @@ const _booleanKeywords = {'true', 'false'};
 
 final standardBooleanDataType = DataTypeDefinition<bool>(
   documentation: DefinitionDocumentation(
-    title: 'Boolean',
+    title: '$bool',
     description: 'A form of data with only two possible values: true or false',
     syntax: SyntaxDocumentation(
       codeBlockFunction: (delimiter) =>

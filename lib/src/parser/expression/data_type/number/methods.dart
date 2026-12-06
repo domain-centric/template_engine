@@ -1,52 +1,9 @@
 import 'package:template_engine/template_engine.dart';
 
 final standardNumberMethods = <MethodDefinition<num, dynamic>>[
-  _toIntMethod,
-  _toDoubleMethod,
   _toStringAsFixedMethod,
   _toStringAsExponentialMethod,
 ];
-
-final _toIntMethod = MethodDefinition<num, int>(
-  name: 'toInt',
-  parameters: [],
-  methodCall: (context) => context.owner.toInt(),
-
-  description: 'Returns this number truncated to an integer.',
-  examples: [
-    ExpressionBlockExample(
-      (delimiter) => '${delimiter.start}4.5.toInt()${delimiter.end}',
-      shouldRender: "4",
-    ),
-    TestFileExample.fromProjectFilePath(
-      'test/src/parser/expression/data_type/number/methods/to_int_test.dart',
-    ),
-  ],
-);
-
-final _toDoubleMethod = MethodDefinition<num, double>(
-  name: 'toDouble',
-  parameters: [],
-  methodCall: (context) {
-    var number = context.owner;
-    if (number is double) {
-      return number;
-    } else {
-      return number.toDouble();
-    }
-  },
-
-  description: 'Returns this number into a double.',
-  examples: [
-    ExpressionBlockExample(
-      (delimiter) => '${delimiter.start}4.toDouble()${delimiter.end}',
-      shouldRender: "4.0",
-    ),
-    TestFileExample.fromProjectFilePath(
-      'test/src/parser/expression/data_type/number/methods/to_double_test.dart',
-    ),
-  ],
-);
 
 final _toStringAsFixedMethod = MethodDefinition<num, String>(
   name: 'toStringAsFixed',

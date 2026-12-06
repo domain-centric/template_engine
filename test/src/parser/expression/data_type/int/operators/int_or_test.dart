@@ -24,7 +24,7 @@ void main() {
       () => renderResult.errors.should.haveCount(1),
       () => renderResult.errors.first.message.should.be(
         "left and right of the | operator must be a int, "
-        "or left and right of the | operator must be a boolean",
+        "or left and right of the | operator must be a bool",
       ),
       () =>
           renderResult.errors.first.location.should.be(TemplateLocation(1, 11)),

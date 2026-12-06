@@ -1,11 +1,28 @@
 import 'package:template_engine/template_engine.dart';
 
 final standardDoubleMethods = <MethodDefinition<double, dynamic>>[
+  _toIntMethod,
   _roundMethod,
   _truncateMethod,
   _floorMethod,
   _ceilMethod,
 ];
+
+final _toIntMethod = MethodDefinition<double, int>(
+  name: 'toInt',
+  parameters: [],
+  methodCall: (context) => context.owner.toInt(),
+  description: 'Returns this integer unchanged.',
+  examples: [
+    ExpressionBlockExample(
+      (delimiter) => '${delimiter.start}4.1.toInt()${delimiter.end}',
+      shouldRender: "4",
+    ),
+    TestFileExample.fromProjectFilePath(
+      'test/src/parser/expression/data_type/int/methods/to_int_test.dart',
+    ),
+  ],
+);
 
 final _roundMethod = MethodDefinition<double, int>(
   name: 'round',

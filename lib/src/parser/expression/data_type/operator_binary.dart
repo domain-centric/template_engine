@@ -157,20 +157,20 @@ class BinaryOperatorDefinition<
     if (leftOperandType == rightOperandType && !leftTypeOk && !rightTypeOk) {
       return [
         'left and right of the $symbol operator '
-            'must be a ${typeDescription(leftOperandType)}',
+            'must be a ${leftOperandType.toString()}',
       ];
     }
     var errors = <String>[];
     if (!leftTypeOk) {
       errors.add(
         'left of the $symbol operator '
-        'must be a ${typeDescription(leftOperandType)}',
+        'must be a $leftOperandType',
       );
     }
     if (!rightTypeOk) {
       errors.add(
         'right of the $symbol operator '
-        'must be a ${typeDescription(rightOperandType)}',
+        'must be a $rightOperandType',
       );
     }
     return errors;
@@ -181,11 +181,11 @@ class BinaryOperatorDefinition<
     rightOperand as RIGHT_OPERAND_TYPE,
   );
 
-  String syntaxMarkdown() =>
-      'syntax: &lt;${typeDescription(leftOperandType)}&gt; '
+  String syntaxMarkdown(Grammar grammar) =>
+      'syntax: &lt;${typeToMarkdown(grammar, leftOperandType)}&gt; '
       '$symbol '
-      '&lt;${typeDescription(rightOperandType)}&gt;<br>'
-      'returns: &lt;${typeDescription(resultType)}&gt;';
+      '&lt;${typeToMarkdown(grammar, rightOperandType)}&gt;<br>'
+      'returns: &lt;${typeToMarkdown(grammar, resultType)}&gt;';
 }
 
 /// Provides Markdown documentation for a binary operator.
@@ -197,20 +197,19 @@ class BinaryOperatorDocumentation
 
   @override
   String createMarkdownDocumentation(Grammar grammar, int titleLevel) {
-    var writer = HtmlTableWriter();
-    writer.setTitle(titleLevel, '${definition.symbol} operator');
-    writer.addRow(
-      ['<p align="center">${definition.syntaxMarkdown()}</p>'],
-      [2],
-    );
-    writer.addRow(['description:', definition.description]);
+    var markdown = StringBuffer();
+    markdown.write('**Operator ${definition.symbol} ');
+    markdown.write(typeToMarkdown(grammar,definition.rightOperandType));
+    markdown.write(' ➔ ');
+    markdown.write('${typeToMarkdown(grammar, definition.resultType)}**<br>');
+    markdown.write(definition.description);
     for (final example in definition.examples) {
-      writer.addRow([
-        '${example.typeString}:',
-        example.toMarkdown(grammar.codeBlockDelimiter),
-      ]);
+      markdown.write(
+        '${example.typeString}:${example.toMarkdown(grammar.codeBlockDelimiter)}<br>',
+      );
     }
-    return writer.toHtml();
+    markdown.write('<br>');
+    return markdown.toString();
   }
 
   @override

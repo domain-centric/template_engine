@@ -4,7 +4,7 @@ import '../number/number_parser.dart';
 
 final standardIntDataType = DataTypeDefinition<int>(
   documentation: DefinitionDocumentation(
-    title: 'Integer',
+    title: '$int',
     description: 'A whole number without a fractional part.',
     syntax: SyntaxDocumentation(
       codeBlockFunction: (delimiter) => '${delimiter.start}42${delimiter.end}',

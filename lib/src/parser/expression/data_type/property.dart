@@ -118,23 +118,17 @@ class PropertyDocumentation implements MarkdownDocumentation {
 
   @override
   String createMarkdownDocumentation(Grammar grammar, int titleLevel) {
-    final writer = HtmlTableWriter();
-    writer.setTitle(titleLevel, '${propertyDefinition.name} Property');
-    writer.addRow(['description:', propertyDefinition.description], [1, 4]);
-    writer.addRow(
-      ['value type:', typeDescription(propertyDefinition.valueType)],
-      [1, 4],
+    final markdown = StringBuffer();
+    markdown.write(
+      '**${propertyDefinition.name} ➔ ${typeToMarkdown(grammar, propertyDefinition.valueType)}**<br>',
     );
+    markdown.write('${propertyDefinition.description}<br>');
     for (final example in propertyDefinition.examples) {
-      writer.addRow(
-        [
-          '${example.typeString}:',
-          example.toMarkdown(grammar.codeBlockDelimiter),
-        ],
-        [1, 4],
+      markdown.writeln(
+        '${example.typeString}: ${example.toMarkdown(grammar.codeBlockDelimiter)}<br>',
       );
     }
-    return writer.toHtml();
+    return markdown.toString();
   }
 }
 

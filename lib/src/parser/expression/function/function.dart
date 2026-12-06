@@ -133,24 +133,26 @@ class FunctionDefinitionDocumentation2<RETURN_TYPE>
 
   @override
   String createMarkdownDocumentation(Grammar grammar, int titleLevel) {
-    var writer = HtmlTableWriter();
-    writer.setTitle(titleLevel, '$name Function');
-    writer.addRow(['description:', description], [1, 4]);
-    writer.addRow(['return type:', typeDescription(RETURN_TYPE)], [1, 4]);
-    var parameterRows = parameters.map(
-      (parameter) => parameter.createHtmlTableRow(),
+    var markdown = StringBuffer();
+    markdown.write('**$name(');
+    markdown.write(
+      parameters.map((p) => p.createSignatureMarkdown(grammar)).join(', '),
     );
-    writer.rows.addAll(parameterRows);
+    markdown.write(') ➔ ${typeToMarkdown(grammar, RETURN_TYPE)}**<br>');
+    markdown.write('$description<br>');
+    markdown.write(
+      parameters.map((p) => p.createDescriptionMarkdown(grammar)).join('<br>'),
+    );
+    if (parameters.isNotEmpty) {
+      markdown.write('<br>');
+    }
     for (final example in examples) {
-      writer.addRow(
-        [
-          '${example.typeString}:',
-          example.toMarkdown(grammar.codeBlockDelimiter),
-        ],
-        [1, 4],
+      markdown.write(
+        '${example.typeString}:${example.toMarkdown(grammar.codeBlockDelimiter)}<br>',
       );
     }
-    return writer.toHtml();
+    markdown.write('<br>');
+    return markdown.toString();
   }
 }
 

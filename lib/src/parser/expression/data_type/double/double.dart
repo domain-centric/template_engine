@@ -4,7 +4,7 @@ import '../number/number_parser.dart';
 
 final standardDoubleDataType = DataTypeDefinition<double>(
   documentation: DefinitionDocumentation(
-    title: 'Double',
+    title: '$double',
     description: 'A number with a fractional or exponent part.',
     syntax: SyntaxDocumentation(
       codeBlockFunction: (delimiter) =>

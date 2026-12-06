@@ -14,7 +14,7 @@ void main() {
         () => renderResult.errors.should.haveCount(1),
         () => renderResult.errors.first.message.should.be(
           'left of the & operator must be a int, '
-          'or right of the & operator must be a boolean, '
+          'or right of the & operator must be a bool, '
           'or left and right of the & operator must be a String',
         ),
         () => renderResult.errors.first.location.should.be(
@@ -31,7 +31,7 @@ void main() {
         () => renderResult.errors.should.haveCount(1),
         () => renderResult.errors.first.message.should.be(
           'right of the & operator must be a int, '
-          'or left of the & operator must be a boolean, '
+          'or left of the & operator must be a bool, '
           'or left and right of the & operator must be a String',
         ),
         () => renderResult.errors.first.location.should.be(
@@ -47,7 +47,7 @@ void main() {
         () => renderResult.text.should.be('{{ERROR}}'),
         () => renderResult.errors.should.haveCount(1),
         () => renderResult.errors.first.message.should.be(
-          'right of the + operator must be a number, '
+          'right of the + operator must be a num, '
           'or left and right of the + operator must be a String',
         ),
         () => renderResult.errors.first.location.should.be(
@@ -63,7 +63,7 @@ void main() {
         () => renderResult.text.should.be('{{ERROR}}'),
         () => renderResult.errors.should.haveCount(1),
         () => renderResult.errors.first.message.should.be(
-          'left of the - operator must be a number',
+          'left of the - operator must be a num',
         ),
         () => renderResult.errors.first.location.should.be(
           TemplateLocation(1, 9),
@@ -78,7 +78,7 @@ void main() {
         () => renderResult.text.should.be('{{ERROR}}'),
         () => renderResult.errors.should.haveCount(1),
         () => renderResult.errors.first.message.should.be(
-          'left and right of the - operator must be a number',
+          'left and right of the - operator must be a num',
         ),
         () => renderResult.errors.first.location.should.be(
           TemplateLocation(1, 8),

@@ -166,27 +166,32 @@ class MethodDocumentation implements MarkdownDocumentation {
 
   @override
   String createMarkdownDocumentation(Grammar grammar, int titleLevel) {
-    var writer = HtmlTableWriter();
-    writer.setTitle(titleLevel, '${methodDef.name} Method');
-    writer.addRow(['description:', methodDef.description], [1, 4]);
-    writer.addRow(
-      ['return type:', typeDescription(methodDef.returnType)],
-      [1, 4],
+    var markdown = StringBuffer();
+    markdown.write('**${methodDef.name}(');
+    markdown.write(
+      methodDef.parameters
+          .map((p) => p.createSignatureMarkdown(grammar))
+          .join(', '),
     );
-    var parameterRows = methodDef.parameters.map(
-      (parameter) => parameter.createHtmlTableRow(),
+    markdown.write(
+      ') ➔ ${typeToMarkdown(grammar, methodDef.returnType)}**<br>',
     );
-    writer.rows.addAll(parameterRows);
+    markdown.write('${methodDef.description}<br>');
+    markdown.write(
+      methodDef.parameters
+          .map((p) => p.createDescriptionMarkdown(grammar))
+          .join('<br>'),
+    );
+    if (methodDef.parameters.isNotEmpty) {
+      markdown.write('<br>');
+    }
     for (final example in methodDef.examples) {
-      writer.addRow(
-        [
-          '${example.typeString}:',
-          example.toMarkdown(grammar.codeBlockDelimiter),
-        ],
-        [1, 4],
+      markdown.write(
+        '${example.typeString}:${example.toMarkdown(grammar.codeBlockDelimiter)}<br>',
       );
     }
-    return writer.toHtml();
+    markdown.write('<br>');
+    return markdown.toString();
   }
 }
 

@@ -1,3 +1,4 @@
+import 'package:collection/collection.dart';
 import 'package:template_engine/template_engine.dart';
 
 abstract class DocumentationProvider {
@@ -33,28 +34,25 @@ class DefinitionDocumentation
   });
 
   @override
-  String createMarkdownDocumentation(Grammar grammar, int titleLevel) {
-    var writer = HtmlTableWriter();
-    writer.setTitle(titleLevel, title);
-    writer.addRow(['description:', description]);
-    if (syntax != null) {
-      writer.addRow([
-        'syntax:',
-        syntax!.codeBlockFunction(grammar.codeBlockDelimiter),
-      ]);
-      var explanation = syntax!.explanationFunction(grammar.codeBlockDelimiter);
-      if (explanation.isNotEmpty) {
-        writer.addRow(['syntax explanation:', explanation]);
-      }
-    }
-    for (final example in examples) {
-      writer.addRow([
-        '${example.typeString}:',
-        example.toMarkdown(grammar.codeBlockDelimiter),
-      ]);
-    }
-    return writer.toHtml();
-  }
+  String createMarkdownDocumentation(
+    Grammar grammar,
+    int titleLevel,
+  ) => <String>[
+    markdownTitle(titleLevel, title),
+    description,
+    if (syntax != null) ...[
+      '```',
+      syntax!.codeBlockFunction(grammar.codeBlockDelimiter),
+      '```',
+      if (syntax!.explanationFunction(grammar.codeBlockDelimiter).isNotEmpty)
+        syntax!.explanationFunction(grammar.codeBlockDelimiter),
+    ],
+    ...examples.map(
+      (example) =>
+          '${example.typeString}: ${example.toMarkdown(grammar.codeBlockDelimiter)}',
+    ),
+  ].join('\n');
+
 }
 
 class SyntaxDocumentation {
@@ -67,79 +65,62 @@ class SyntaxDocumentation {
   });
 }
 
-class HtmlTableWriter {
-  String? titleLine;
-  List<String> rows = [];
-
-  HtmlTableWriter();
-
-  /// Adds a title above the Table for navigation
-  /// * From the wiki navigation pane
-  /// * Deep linking using [Uri.fragment]
-  void setTitle(int titleLevel, String title) {
-    titleLine = "${'#' * (titleLevel)} $title";
+String typeToMarkdown(Grammar grammar, Type type) {
+  var typeString = StringBuffer();
+  var tokens = _tokenizeType(type.toString());
+  for (var token in tokens) {
+    var dataType = grammar.dataTypes.firstWhereOrNull(
+      (dataType) => typeToStringWithoutGenerics(dataType.datatypeType) == token,
+    );
+    var newToken = dataType == null
+        ? token
+        : '[$token](#${token.toLowerCase()})';
+    typeString.write(newToken);
   }
-
-  void addHeaderRow(List<String> values, [List<int>? columnSpans]) {
-    var row = HtmlTableRow(values, columnSpans, CellType.tableHeader);
-    rows.add(row.toHtml());
-  }
-
-  void addRow(List<String> values, [List<int>? columnSpans]) {
-    var row = HtmlTableRow(values, columnSpans, CellType.tableData);
-    rows.add(row.toHtml());
-  }
-
-  String toHtml() =>
-      [?titleLine, '<table>', ...rows, '</table>', ''].join('\n');
+  return typeString.toString();
 }
 
-class HtmlTableRow {
-  late StringBuffer row;
+List<String> _tokenizeType(String type) {
+  final tokens = <String>[];
+  final buffer = StringBuffer();
 
-  HtmlTableRow(
-    List<String> values, [
-    List<int>? columnSpans,
-    CellType cellType = CellType.tableData,
-  ]) {
-    row = StringBuffer();
-    row.write('<tr>');
-    for (int i = 0; i < values.length; i++) {
-      var span = _columnSpan(columnSpans, i);
-      if (span <= 1) {
-        row.write('<${cellType.elementName}>');
-      } else {
-        row.write('<${cellType.elementName} colspan="$span">');
-      }
-      row.write(values[i]);
-      row.write('</${cellType.elementName}>');
+  void flush() {
+    if (buffer.isNotEmpty) {
+      tokens.add(buffer.toString());
+      buffer.clear();
     }
-    row.write('</tr>');
   }
 
-  int _columnSpan(List<int>? columnSpans, int i) {
-    if (columnSpans == null || i >= columnSpans.length) {
-      return 1;
+  for (final ch in type.split('')) {
+    switch (ch) {
+      case '<':
+      case '>':
+      case ',':
+        flush();
+        tokens.add(ch);
+        break;
+
+      case ' ':
+      case '\t':
+      case '\n':
+      case '\r':
+        flush();
+        break;
+
+      default:
+        buffer.write(ch);
     }
-    return columnSpans[i];
   }
 
-  String toHtml() => row.toString();
+  flush();
+  return tokens;
 }
 
-enum CellType {
-  tableHeader('th'),
-
-  /// normal cell
-  tableData('td');
-
-  final String elementName;
-  const CellType(this.elementName);
-}
-
-String typeDescription(Type type) {
-  var description = type.toString();
-  if (description == 'num') return 'number';
-  if (description == 'bool') return 'boolean';
-  return description;
+String typeToStringWithoutGenerics(Type type) {
+  var typeString = type.toString();
+  var indexOfGenerics = typeString.indexOf('<');
+  if (indexOfGenerics != -1) {
+    return typeString.substring(0, indexOfGenerics);
+  }
+  return typeString;
 }

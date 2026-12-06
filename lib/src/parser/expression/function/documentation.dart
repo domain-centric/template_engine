@@ -291,7 +291,7 @@ List<String> _createMarkDownExamplesForDataTypes({
   for (var dataType in grammar.dataTypes) {
     markdown.add(
       _createMarkDownExamplesFor(
-        title: typeDescription(dataType.ownerType),
+        title: typeToMarkdown(grammar, dataType.datatypeType),
         titleLevel: titleLevel + 1,
         testFileExamples: dataType.documentation.examples
             .whereType<TestFileExample>(),

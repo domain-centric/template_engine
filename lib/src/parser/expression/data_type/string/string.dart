@@ -5,7 +5,9 @@ final standardStringDataType = DataTypeDefinition<String>(
     title: 'String',
     description: 'A form of data containing a sequence of characters',
     syntax: SyntaxDocumentation(
-      codeBlockFunction: (delimiter) => '',
+      codeBlockFunction: (delimiter) =>
+          '${delimiter.start}\'Hello\'${delimiter.end}'
+          ' or ${delimiter.start}"Hello"${delimiter.end}',
       explanationFunction: (delimiter) =>
           'A string is declared with a chain of characters, surrounded by '
           'two single (\') or double (") quotes to indicate the '

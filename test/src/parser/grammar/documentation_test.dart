@@ -5,17 +5,7 @@ import 'package:test/test.dart';
 import 'package:template_engine/template_engine.dart';
 
 void main() {
-  group('HtmlTableWriter', () {
-    test('HtmlTableWriter formats a simple table', () {
-      final writer = HtmlTableWriter();
-      writer.setTitle(2, 'Title');
-      writer.addRow(['a', 'b']);
-
-      writer.toHtml().should.contain('## Title');
-      writer.toHtml().should.contain('<td>a</td>');
-    });
-  });
-
+ 
   group('DefinitionDocumentation', () {
     test('DefinitionDocumentation produces HTML from examples', () {
       final doc = DefinitionDocumentation(
@@ -37,10 +27,14 @@ void main() {
 
   group('typeDescription function', () {
     test('typeDescription returns human-friendly names', () {
-      typeDescription(num).should.be('number');
-      typeDescription(bool).should.be('boolean');
-      typeDescription(String).should.be('String');
-    });
+      final grammar = Grammar.standard();
+      Should.satisfyAllConditions([
+        () => typeToMarkdown(grammar, int).should.be('[int](#int)'),
+        () => typeToMarkdown(grammar, num).should.be('[num](#num)'),
+        () => typeToMarkdown(grammar, bool).should.be('[bool](#bool)'),
+        () => typeToMarkdown(grammar, String).should.be('[String](#string)'),
+      ]); 
+     });
   });
 
   group('TemplateEngineConfiguration.statementDefinitions', () {

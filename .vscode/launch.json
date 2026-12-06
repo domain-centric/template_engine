@@ -5,16 +5,16 @@
     "version": "0.2.0",
     "configurations": [
         {
-            "name": "Dart (tool\\generate_documentation.dart)",
-            "type": "dart",
-            "request": "launch",
-            "program": "tool\\generate_documentation.dart"
-        },
-        {
             "name": "All Tests",
             "type": "dart",
             "request": "launch",
-            "program": "test/", // or tests/foo for a subset of tests
+            "program": "test/"
+        },
+        {
+            "name": "Dart (lib\\src\\parser\\expression\\data_type\\data_type.dart)",
+            "type": "dart",
+            "request": "launch",
+            "program": "lib\\src\\parser\\expression\\data_type\\data_type.dart"
         }
     ]
 }

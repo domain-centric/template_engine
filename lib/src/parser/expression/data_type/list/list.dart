@@ -2,7 +2,7 @@ import 'package:template_engine/template_engine.dart';
 
 final standardListDataType = DataTypeDefinition<List<dynamic>>(
   documentation: DefinitionDocumentation(
-    title: 'List',
+    title: '$List',
     description: 'An indexable ordered collection of objects.',
     syntax: SyntaxDocumentation(
       codeBlockFunction: (delimiter) =>

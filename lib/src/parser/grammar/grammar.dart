@@ -47,9 +47,10 @@ class Grammar {
       updated = updated.map((dataType) {
         final matching = unaryOperators.where(
           (operator) =>
-              operator.operandType == dataType.ownerType ||
+              operator.operandType == dataType.datatypeType ||
               operator.operandType == num &&
-                  (dataType.ownerType == int || dataType.ownerType == double) ||
+                  (dataType.datatypeType == int ||
+                      dataType.datatypeType == double) ||
               operator.operandType == Object,
         );
         return dataType.copyWith(
@@ -70,15 +71,15 @@ class Grammar {
       updated = updated.map((dataType) {
         final matching = binaryOperators.where(
           (operator) =>
-              (operator.leftOperandType == dataType.ownerType ||
+              (operator.leftOperandType == dataType.datatypeType ||
                   operator.leftOperandType == num &&
-                      (dataType.ownerType == int ||
-                          dataType.ownerType == double) ||
+                      (dataType.datatypeType == int ||
+                          dataType.datatypeType == double) ||
                   operator.leftOperandType == Object) &&
-              (operator.rightOperandType == dataType.ownerType ||
+              (operator.rightOperandType == dataType.datatypeType ||
                   operator.rightOperandType == num &&
-                      (dataType.ownerType == int ||
-                          dataType.ownerType == double) ||
+                      (dataType.datatypeType == int ||
+                          dataType.datatypeType == double) ||
                   operator.rightOperandType == Object),
         );
         return dataType.copyWith(
@@ -117,16 +118,16 @@ class Grammar {
        };
   List<UnaryOperatorDefinition> _createUnaryOperators() {
     final orderedDataTypes = [
-      ...dataTypes.where((dataType) => dataType.ownerType == int),
-      ...dataTypes.where((dataType) => dataType.ownerType == double),
-      ...dataTypes.where((dataType) => dataType.ownerType == bool),
-      ...dataTypes.where((dataType) => dataType.ownerType == String),
+      ...dataTypes.where((dataType) => dataType.datatypeType == int),
+      ...dataTypes.where((dataType) => dataType.datatypeType == double),
+      ...dataTypes.where((dataType) => dataType.datatypeType == bool),
+      ...dataTypes.where((dataType) => dataType.datatypeType == String),
       ...dataTypes.where(
         (dataType) =>
-            dataType.ownerType != int &&
-            dataType.ownerType != double &&
-            dataType.ownerType != bool &&
-            dataType.ownerType != String,
+            dataType.datatypeType != int &&
+            dataType.datatypeType != double &&
+            dataType.datatypeType != bool &&
+            dataType.datatypeType != String,
       ),
     ];
     return orderedDataTypes
@@ -137,16 +138,16 @@ class Grammar {
 
   List<BinaryOperatorDefinition> _createBinaryOperators() {
     final orderedDataTypes = [
-      ...dataTypes.where((dataType) => dataType.ownerType == int),
-      ...dataTypes.where((dataType) => dataType.ownerType == bool),
-      ...dataTypes.where((dataType) => dataType.ownerType == String),
-      ...dataTypes.where((dataType) => dataType.ownerType == double),
+      ...dataTypes.where((dataType) => dataType.datatypeType == int),
+      ...dataTypes.where((dataType) => dataType.datatypeType == bool),
+      ...dataTypes.where((dataType) => dataType.datatypeType == String),
+      ...dataTypes.where((dataType) => dataType.datatypeType == double),
       ...dataTypes.where(
         (dataType) =>
-            dataType.ownerType != int &&
-            dataType.ownerType != bool &&
-            dataType.ownerType != String &&
-            dataType.ownerType != double,
+            dataType.datatypeType != int &&
+            dataType.datatypeType != bool &&
+            dataType.datatypeType != String &&
+            dataType.datatypeType != double,
       ),
     ];
     return orderedDataTypes
@@ -223,11 +224,11 @@ class Grammar {
   Grammar withAdditionalMethods(List<MethodDefinition> additional) {
     final updatedDataTypes = dataTypes.map((dataType) {
       final matchingMethods = additional.where((method) {
-        if (method.ownerType == dataType.ownerType) {
+        if (method.ownerType == dataType.datatypeType) {
           return true;
         }
         if (method.ownerType == num &&
-            (dataType.ownerType == int || dataType.ownerType == double)) {
+            (dataType.datatypeType == int || dataType.datatypeType == double)) {
           return true;
         }
         if (method.ownerType == dynamic) {
@@ -255,11 +256,11 @@ class Grammar {
   Grammar withAdditionalProperties(List<PropertyDefinition> additional) {
     final updatedDataTypes = dataTypes.map((dataType) {
       final matchingProperties = additional.where((property) {
-        if (property.ownerType == dataType.ownerType) {
+        if (property.ownerType == dataType.datatypeType) {
           return true;
         }
         if (property.ownerType == num &&
-            (dataType.ownerType == int || dataType.ownerType == double)) {
+            (dataType.datatypeType == int || dataType.datatypeType == double)) {
           return true;
         }
         return property.ownerType == dynamic;
@@ -320,7 +321,7 @@ class Grammar {
 
   Map<Type, List<MethodDefinition>> _createMethodsPerOwnerType() =>
       <Type, List<MethodDefinition>>{
-        for (var dataType in dataTypes) dataType.ownerType: dataType.methods,
+        for (var dataType in dataTypes) dataType.datatypeType: dataType.methods,
       };
 
   late final Map<Type, List<MethodDefinition>> methodsPerOwnerType =
