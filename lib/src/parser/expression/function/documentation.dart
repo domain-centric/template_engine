@@ -1,6 +1,5 @@
 import 'dart:io';
 
-import 'package:recase/recase.dart';
 import 'package:template_engine/template_engine.dart';
 
 /// Functions that create documentation of the [TemplateEngine] configuration
@@ -288,16 +287,6 @@ String _createMarkDownExamplesForDataTypes({
     );
   }
   return markdown.toString();
-}
-
-List<BinaryOperatorPrecedence> _orderedPrecedences(Grammar grammar) {
-  var binaryOperators = grammar.binaryOperators;
-  var precedences = binaryOperators
-      .map((operator) => operator.precedence)
-      .toSet()
-      .toList();
-  precedences.sort((a, b) => b.level.compareTo(a.level));
-  return precedences;
 }
 
 String _createMarkDownExamplesFor({
