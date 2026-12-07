@@ -1,7 +1,7 @@
 [//]: # (This file was generated from: doc/template/doc/wiki/01-Template-Engine.md.template using the documentation_builder package)
 ![](https://github.com/domain-centric/template_engine/wiki/template_engine.png)
 
-The [TemplateEngine](https://github.com/domain-centric/template_engine/blob/39eab7c395d20ab1c6090cacdafb17cc06a5de3d/lib/src/template_engine.dart#L40) can:
+The [TemplateEngine](https://github.com/domain-centric/template_engine/blob/e76e370c916eb2ef1ef818d872ff449a81bf8981/lib/src/template_engine.dart#L40) can:
 * Parse the [Template](https://pub.dev/packages/Template) text into a
   [parser tree](https://en.wikipedia.org/wiki/Parse_tree)
 * Render the [parser tree](https://en.wikipedia.org/wiki/Parse_tree)

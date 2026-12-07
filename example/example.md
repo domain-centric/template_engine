@@ -21,24 +21,214 @@
 * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/statement/while_statement_test.dart">while_statement_test.dart</a>
 ### Custom statements
 * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/statement/custom_statement_test.dart">custom_statement_test.dart</a>
-## Expression code blocks
-* <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/boolean/boolean_test.dart">boolean_test.dart</a>
-* <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/constant/e_test.dart">e_test.dart</a>
-* <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/variable/variable_test.dart">variable_test.dart</a>
-* <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/operator/prefix/positive_test.dart">positive_test.dart</a>
-* <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/operator/or/int_or_test.dart">int_or_test.dart</a>
-* <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/function/math/exp_test.dart">exp_test.dart</a>
-* <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/dynamic/methods/to_string_test.dart">to_string_test.dart</a>
 # Expressions
-## Data Types
+## Data types
+* <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/custom_data_type_test.dart">custom_data_type_test.dart</a>
+* <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/custom_property_test.dart">custom_property_test.dart</a>
+* <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/custom_method_test.dart">custom_method_test.dart</a>
+* <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/custom_operator_test.dart">custom_operator_test.dart</a>
+### [bool](#bool)
 * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/boolean/boolean_test.dart">boolean_test.dart</a>
+* Properties
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/dynamic/properties/type_test.dart">type_test.dart</a>
+* Methods
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/dynamic/methods/to_string_test.dart">to_string_test.dart</a>
+* Operators
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/boolean/operators/not_test.dart">not_test.dart</a>
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/boolean/operators/bool_and_test.dart">bool_and_test.dart</a>
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/boolean/operators/bool_or_test.dart">bool_or_test.dart</a>
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/boolean/operators/bool_xor_test.dart">bool_xor_test.dart</a>
+### [int](#int)
+* <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/int/int_test.dart">int_test.dart</a>
+* Properties
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/dynamic/properties/type_test.dart">type_test.dart</a>
+* Methods
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/dynamic/methods/to_string_test.dart">to_string_test.dart</a>
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/number/methods/to_string_as_fixed_test.dart">to_string_as_fixed_test.dart</a>
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/number/methods/to_string_as_exponential_test.dart">to_string_as_exponential_test.dart</a>
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/int/methods/to_double_test.dart">to_double_test.dart</a>
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/int/methods/to_radix_string_test.dart">to_radix_string_test.dart</a>
+* Operators
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/number/operators/positive_test.dart">positive_test.dart</a>
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/number/operators/negative_test.dart">negative_test.dart</a>
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/dynamic/operators/equals_test.dart">equals_test.dart</a>
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/dynamic/operators/not_equals_test.dart">not_equals_test.dart</a>
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/number/operators/num_addition_test.dart">num_addition_test.dart</a>
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/number/operators/num_subtract_test.dart">num_subtract_test.dart</a>
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/number/operators/num_multiply_test.dart">num_multiply_test.dart</a>
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/number/operators/num_divide_test.dart">num_divide_test.dart</a>
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/number/operators/num_modulo_test.dart">num_modulo_test.dart</a>
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/number/operators/num_power_test.dart">num_power_test.dart</a>
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/number/operators/greater_than_test.dart">greater_than_test.dart</a>
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/number/operators/greater_than_or_equal_test.dart">greater_than_or_equal_test.dart</a>
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/number/operators/less_than_test.dart">less_than_test.dart</a>
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/number/operators/less_than_or_equal_test.dart">less_than_or_equal_test.dart</a>
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/dynamic/operators/equals_test.dart">equals_test.dart</a>
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/dynamic/operators/not_equals_test.dart">not_equals_test.dart</a>
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/int/operators/int_and_test.dart">int_and_test.dart</a>
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/int/operators/int_or_test.dart">int_or_test.dart</a>
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/int/operators/int_xor_test.dart">int_xor_test.dart</a>
+### [double](#double)
+* <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/double/double_test.dart">double_test.dart</a>
+* Properties
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/dynamic/properties/type_test.dart">type_test.dart</a>
+* Methods
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/dynamic/methods/to_string_test.dart">to_string_test.dart</a>
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/number/methods/to_string_as_fixed_test.dart">to_string_as_fixed_test.dart</a>
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/number/methods/to_string_as_exponential_test.dart">to_string_as_exponential_test.dart</a>
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/double/methods/to_int_test.dart">to_int_test.dart</a>
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/double/methods/round_test.dart">round_test.dart</a>
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/double/methods/truncate_test.dart">truncate_test.dart</a>
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/double/methods/floor_test.dart">floor_test.dart</a>
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/double/methods/ceil_test.dart">ceil_test.dart</a>
+* Operators
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/number/operators/positive_test.dart">positive_test.dart</a>
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/number/operators/negative_test.dart">negative_test.dart</a>
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/dynamic/operators/equals_test.dart">equals_test.dart</a>
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/dynamic/operators/not_equals_test.dart">not_equals_test.dart</a>
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/number/operators/num_addition_test.dart">num_addition_test.dart</a>
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/number/operators/num_subtract_test.dart">num_subtract_test.dart</a>
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/number/operators/num_multiply_test.dart">num_multiply_test.dart</a>
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/number/operators/num_divide_test.dart">num_divide_test.dart</a>
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/number/operators/num_modulo_test.dart">num_modulo_test.dart</a>
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/number/operators/num_power_test.dart">num_power_test.dart</a>
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/number/operators/greater_than_test.dart">greater_than_test.dart</a>
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/number/operators/greater_than_or_equal_test.dart">greater_than_or_equal_test.dart</a>
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/number/operators/less_than_test.dart">less_than_test.dart</a>
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/number/operators/less_than_or_equal_test.dart">less_than_or_equal_test.dart</a>
+### [num](#num)
 * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/int/int_test.dart">int_test.dart</a>
 * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/double/double_test.dart">double_test.dart</a>
+* Properties
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/dynamic/properties/type_test.dart">type_test.dart</a>
+* Methods
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/dynamic/methods/to_string_test.dart">to_string_test.dart</a>
+* Operators
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/number/operators/positive_test.dart">positive_test.dart</a>
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/number/operators/negative_test.dart">negative_test.dart</a>
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/dynamic/operators/equals_test.dart">equals_test.dart</a>
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/dynamic/operators/not_equals_test.dart">not_equals_test.dart</a>
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/number/operators/num_addition_test.dart">num_addition_test.dart</a>
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/number/operators/num_subtract_test.dart">num_subtract_test.dart</a>
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/number/operators/num_multiply_test.dart">num_multiply_test.dart</a>
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/number/operators/num_divide_test.dart">num_divide_test.dart</a>
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/number/operators/num_modulo_test.dart">num_modulo_test.dart</a>
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/number/operators/num_power_test.dart">num_power_test.dart</a>
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/number/operators/greater_than_test.dart">greater_than_test.dart</a>
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/number/operators/greater_than_or_equal_test.dart">greater_than_or_equal_test.dart</a>
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/number/operators/less_than_test.dart">less_than_test.dart</a>
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/number/operators/less_than_or_equal_test.dart">less_than_or_equal_test.dart</a>
+### [String](#string)
 * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/string/string_test.dart">string_test.dart</a>
+* Properties
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/dynamic/properties/type_test.dart">type_test.dart</a>
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/string/properties/length_test.dart">length_test.dart</a>
+* Methods
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/dynamic/methods/to_string_test.dart">to_string_test.dart</a>
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/string/methods/to_number_test.dart">to_number_test.dart</a>
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/string/methods/to_lower_case_test.dart">to_lower_case_test.dart</a>
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/string/methods/to_lower_case_test.dart">to_lower_case_test.dart</a>
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/string/methods/to_camel_case_test.dart">to_camel_case_test.dart</a>
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/string/methods/to_constant_case_test.dart">to_constant_case_test.dart</a>
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/string/methods/to_sentence_case_test.dart">to_sentence_case_test.dart</a>
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/string/methods/to_snake_case_test.dart">to_snake_case_test.dart</a>
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/string/methods/to_dot_case_test.dart">to_dot_case_test.dart</a>
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/string/methods/to_param_case_test.dart">to_param_case_test.dart</a>
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/string/methods/to_path_case_test.dart">to_path_case_test.dart</a>
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/string/methods/to_pascal_case_test.dart">to_pascal_case_test.dart</a>
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/string/methods/to_header_case_test.dart">to_header_case_test.dart</a>
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/string/methods/to_title_case_test.dart">to_title_case_test.dart</a>
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/string/methods/escape_xml_text_test.dart">escape_xml_text_test.dart</a>
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/string/methods/escape_xml_attribute_test.dart">escape_xml_attribute_test.dart</a>
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/string/methods/trim_test.dart">trim_test.dart</a>
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/string/methods/trim_left_test.dart">trim_left_test.dart</a>
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/string/methods/trim_right_test.dart">trim_right_test.dart</a>
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/string/methods/pad_left_test.dart">pad_left_test.dart</a>
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/string/methods/pad_right_test.dart">pad_right_test.dart</a>
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/string/methods/sub_string_test.dart">sub_string_test.dart</a>
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/string/methods/split_test.dart">split_test.dart</a>
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/string/methods/replace_first_test.dart">replace_first_test.dart</a>
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/string/methods/replace_all_test.dart">replace_all_test.dart</a>
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/string/methods/starts_with_test.dart">starts_with_test.dart</a>
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/string/methods/ends_with_test.dart">ends_with_test.dart</a>
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/string/methods/index_of_test.dart">index_of_test.dart</a>
+* Operators
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/dynamic/operators/equals_test.dart">equals_test.dart</a>
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/dynamic/operators/not_equals_test.dart">not_equals_test.dart</a>
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/string/operators/string_multiply_test.dart">string_multiply_test.dart</a>
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/string/operators/string_concatenate_test.dart">string_concatenate_test.dart</a>
+### [List](#list)<dynamic>
 * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/list/list_test.dart">list_test.dart</a>
+* Properties
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/dynamic/properties/type_test.dart">type_test.dart</a>
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/list/properties/length_test.dart">length_test.dart</a>
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/list/properties/first_test.dart">first_test.dart</a>
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/list/properties/last_test.dart">last_test.dart</a>
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/list/properties/is_empty_test.dart">is_empty_test.dart</a>
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/list/properties/is_not_empty_test.dart">is_not_empty_test.dart</a>
+* Methods
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/dynamic/methods/to_string_test.dart">to_string_test.dart</a>
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/list/methods/sort_test.dart">sort_test.dart</a>
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/list/methods/reverse_test.dart">reverse_test.dart</a>
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/list/methods/to_set_test.dart">to_set_test.dart</a>
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/list/methods/index_of_test.dart">index_of_test.dart</a>
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/list/methods/get_test.dart">get_test.dart</a>
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/list/methods/add_test.dart">add_test.dart</a>
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/list/methods/add_all_test.dart">add_all_test.dart</a>
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/list/methods/insert_test.dart">insert_test.dart</a>
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/list/methods/remove_test.dart">remove_test.dart</a>
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/list/methods/remove_all_test.dart">remove_all_test.dart</a>
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/list/methods/remove_at_test.dart">remove_at_test.dart</a>
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/list/methods/contains_test.dart">contains_test.dart</a>
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/list/methods/clear_test.dart">clear_test.dart</a>
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/list/methods/join_test.dart">join_test.dart</a>
+* Operators
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/dynamic/operators/equals_test.dart">equals_test.dart</a>
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/dynamic/operators/not_equals_test.dart">not_equals_test.dart</a>
+### [Set](#set)<dynamic>
 * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/set/set_test.dart">set_test.dart</a>
+* Properties
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/dynamic/properties/type_test.dart">type_test.dart</a>
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/set/properties/length_test.dart">length_test.dart</a>
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/set/properties/first_test.dart">first_test.dart</a>
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/set/properties/last_test.dart">last_test.dart</a>
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/set/properties/is_empty_test.dart">is_empty_test.dart</a>
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/set/properties/is_not_empty_test.dart">is_not_empty_test.dart</a>
+* Methods
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/dynamic/methods/to_string_test.dart">to_string_test.dart</a>
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/set/methods/to_list_test.dart">to_list_test.dart</a>
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/set/methods/contains_test.dart">contains_test.dart</a>
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/set/methods/add_test.dart">add_test.dart</a>
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/set/methods/add_all_test.dart">add_all_test.dart</a>
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/set/methods/remove_test.dart">remove_test.dart</a>
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/set/methods/remove_all_test.dart">remove_all_test.dart</a>
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/set/methods/clear_test.dart">clear_test.dart</a>
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/set/methods/join_test.dart">join_test.dart</a>
+* Operators
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/dynamic/operators/equals_test.dart">equals_test.dart</a>
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/dynamic/operators/not_equals_test.dart">not_equals_test.dart</a>
+### [Map](#map)<dynamic,dynamic>
 * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/map/map_test.dart">map_test.dart</a>
-* <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/custom_data_type_test.dart">custom_data_type_test.dart</a>
+* Properties
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/dynamic/properties/type_test.dart">type_test.dart</a>
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/map/properties/length_test.dart">length_test.dart</a>
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/map/properties/is_empty_test.dart">is_empty_test.dart</a>
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/map/properties/is_not_empty_test.dart">is_not_empty_test.dart</a>
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/map/properties/keys_test.dart">keys_test.dart</a>
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/map/properties/values_test.dart">values_test.dart</a>
+* Methods
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/dynamic/methods/to_string_test.dart">to_string_test.dart</a>
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/map/methods/get_test.dart">get_test.dart</a>
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/map/methods/clear_test.dart">clear_test.dart</a>
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/map/methods/put_test.dart">put_test.dart</a>
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/map/methods/remove_test.dart">remove_test.dart</a>
+* Operators
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/dynamic/operators/equals_test.dart">equals_test.dart</a>
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/dynamic/operators/not_equals_test.dart">not_equals_test.dart</a>
+
+## Variables
+* <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/variable/variable_test.dart">variable_test.dart</a>
+* <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/variable/nested_variable_test.dart">nested_variable_test.dart</a>
 ## Constants
 * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/constant/e_test.dart">e_test.dart</a>
 * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/constant/ln10_test.dart">ln10_test.dart</a>
@@ -47,45 +237,6 @@
 * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/constant/log2e_test.dart">log2e_test.dart</a>
 * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/constant/pi_test.dart">pi_test.dart</a>
 * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/constant/custom_constant_test.dart">custom_constant_test.dart</a>
-## Variables
-* <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/variable/variable_test.dart">variable_test.dart</a>
-* <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/variable/nested_variable_test.dart">nested_variable_test.dart</a>
-## Operators
-### Unary operators
-* <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/operator/prefix/positive_test.dart">positive_test.dart</a>
-* <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/operator/prefix/negative_test.dart">negative_test.dart</a>
-* <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/operator/prefix/not_test.dart">not_test.dart</a>
-### Exponentiation operator
-* <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/operator/exponentiation/num_power_test.dart">num_power_test.dart</a>
-### Multiplicative operator
-* <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/operator/multiplication/num_multiply_test.dart">num_multiply_test.dart</a>
-* <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/operator/multiplication/string_multiply_test.dart">string_multiply_test.dart</a>
-* <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/operator/multiplication/num_divide_test.dart">num_divide_test.dart</a>
-* <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/operator/multiplication/num_modulo_test.dart">num_modulo_test.dart</a>
-### Additive operator
-* <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/operator/additive/num_addition_test.dart">num_addition_test.dart</a>
-* <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/operator/additive/string_concatenate_test.dart">string_concatenate_test.dart</a>
-* <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/operator/additive/num_subtract_test.dart">num_subtract_test.dart</a>
-### Relational operator
-* <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/operator/comparison/greater_than_test.dart">greater_than_test.dart</a>
-* <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/operator/comparison/greater_than_or_equal_test.dart">greater_than_or_equal_test.dart</a>
-* <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/operator/comparison/less_than_test.dart">less_than_test.dart</a>
-* <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/operator/comparison/less_than_or_equal_test.dart">less_than_or_equal_test.dart</a>
-### Equality operator
-* <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/operator/comparison/equals_test.dart">equals_test.dart</a>
-* <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/operator/comparison/not_equals_test.dart">not_equals_test.dart</a>
-### And operator
-* <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/operator/and/int_and_test.dart">int_and_test.dart</a>
-* <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/operator/and/bool_and_test.dart">bool_and_test.dart</a>
-* <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/operator/and/string_concatenate_test.dart">string_concatenate_test.dart</a>
-### Xor operator
-* <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/operator/xor/int_xor_test.dart">int_xor_test.dart</a>
-* <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/operator/xor/bool_xor_test.dart">bool_xor_test.dart</a>
-### Or operator
-* <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/operator/or/int_or_test.dart">int_or_test.dart</a>
-* <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/operator/or/bool_or_test.dart">bool_or_test.dart</a>
-### Custom operators
-* <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/operator/custom_operator_test.dart">custom_operator_test.dart</a>
 ## Functions
 ### Math Functions
 * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/function/math/exp_test.dart">exp_test.dart</a>
@@ -109,97 +260,6 @@
 * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/function/import/import_yaml_test.dart">import_yaml_test.dart</a>
 ### Custom functions
 * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/function/custom_function_test.dart">custom_function_test.dart</a>
-## Methods
-### dynamic
-* <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/dynamic/methods/to_string_test.dart">to_string_test.dart</a>
-* <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/dynamic/methods/type_test.dart">type_test.dart</a>
-### number
-* <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/number/methods/to_int_test.dart">to_int_test.dart</a>
-* <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/number/methods/to_double_test.dart">to_double_test.dart</a>
-* <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/number/methods/to_string_as_fixed_test.dart">to_string_as_fixed_test.dart</a>
-* <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/number/methods/to_string_as_exponential_test.dart">to_string_as_exponential_test.dart</a>
-### int
-* <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/int/methods/to_radix_string_test.dart">to_radix_string_test.dart</a>
-### double
-* <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/double/methods/round_test.dart">round_test.dart</a>
-* <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/double/methods/truncate_test.dart">truncate_test.dart</a>
-* <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/double/methods/floor_test.dart">floor_test.dart</a>
-* <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/double/methods/ceil_test.dart">ceil_test.dart</a>
-### String
-* <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/string/methods/to_number_test.dart">to_number_test.dart</a>
-* <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/string/methods/to_lower_case_test.dart">to_lower_case_test.dart</a>
-* <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/string/methods/to_lower_case_test.dart">to_lower_case_test.dart</a>
-* <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/string/methods/to_camel_case_test.dart">to_camel_case_test.dart</a>
-* <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/string/methods/to_constant_case_test.dart">to_constant_case_test.dart</a>
-* <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/string/methods/to_sentence_case_test.dart">to_sentence_case_test.dart</a>
-* <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/string/methods/to_snake_case_test.dart">to_snake_case_test.dart</a>
-* <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/string/methods/to_dot_case_test.dart">to_dot_case_test.dart</a>
-* <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/string/methods/to_param_case_test.dart">to_param_case_test.dart</a>
-* <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/string/methods/to_path_case_test.dart">to_path_case_test.dart</a>
-* <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/string/methods/to_pascal_case_test.dart">to_pascal_case_test.dart</a>
-* <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/string/methods/to_header_case_test.dart">to_header_case_test.dart</a>
-* <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/string/methods/to_title_case_test.dart">to_title_case_test.dart</a>
-* <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/string/methods/escape_xml_text_test.dart">escape_xml_text_test.dart</a>
-* <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/string/methods/escape_xml_attribute_test.dart">escape_xml_attribute_test.dart</a>
-* <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/string/methods/trim_test.dart">trim_test.dart</a>
-* <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/string/methods/trim_left_test.dart">trim_left_test.dart</a>
-* <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/string/methods/trim_right_test.dart">trim_right_test.dart</a>
-* <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/string/methods/pad_left_test.dart">pad_left_test.dart</a>
-* <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/string/methods/pad_right_test.dart">pad_right_test.dart</a>
-* <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/string/methods/sub_string_test.dart">sub_string_test.dart</a>
-* <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/string/methods/split_test.dart">split_test.dart</a>
-* <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/string/methods/replace_first_test.dart">replace_first_test.dart</a>
-* <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/string/methods/replace_all_test.dart">replace_all_test.dart</a>
-* <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/string/methods/starts_with_test.dart">starts_with_test.dart</a>
-* <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/string/methods/ends_with_test.dart">ends_with_test.dart</a>
-* <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/string/methods/index_of_test.dart">index_of_test.dart</a>
-* <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/string/methods/length_test.dart">length_test.dart</a>
-### List<dynamic>
-* <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/list/methods/length_test.dart">length_test.dart</a>
-* <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/list/methods/first_test.dart">first_test.dart</a>
-* <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/list/methods/last_test.dart">last_test.dart</a>
-* <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/list/methods/is_empty_test.dart">is_empty_test.dart</a>
-* <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/list/methods/is_not_empty_test.dart">is_not_empty_test.dart</a>
-* <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/list/methods/sort_test.dart">sort_test.dart</a>
-* <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/list/methods/reverse_test.dart">reverse_test.dart</a>
-* <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/list/methods/to_set_test.dart">to_set_test.dart</a>
-* <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/list/methods/index_of_test.dart">index_of_test.dart</a>
-* <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/list/methods/get_test.dart">get_test.dart</a>
-* <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/list/methods/add_test.dart">add_test.dart</a>
-* <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/list/methods/add_all_test.dart">add_all_test.dart</a>
-* <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/list/methods/insert_test.dart">insert_test.dart</a>
-* <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/list/methods/remove_test.dart">remove_test.dart</a>
-* <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/list/methods/remove_all_test.dart">remove_all_test.dart</a>
-* <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/list/methods/remove_at_test.dart">remove_at_test.dart</a>
-* <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/list/methods/contains_test.dart">contains_test.dart</a>
-* <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/list/methods/clear_test.dart">clear_test.dart</a>
-* <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/list/methods/join_test.dart">join_test.dart</a>
-### Set<dynamic>
-* <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/set/methods/length_test.dart">length_test.dart</a>
-* <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/set/methods/first_test.dart">first_test.dart</a>
-* <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/set/methods/last_test.dart">last_test.dart</a>
-* <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/set/methods/is_empty_test.dart">is_empty_test.dart</a>
-* <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/set/methods/is_not_empty_test.dart">is_not_empty_test.dart</a>
-* <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/set/methods/to_list_test.dart">to_list_test.dart</a>
-* <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/set/methods/contains_test.dart">contains_test.dart</a>
-* <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/set/methods/add_test.dart">add_test.dart</a>
-* <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/set/methods/add_all_test.dart">add_all_test.dart</a>
-* <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/set/methods/remove_test.dart">remove_test.dart</a>
-* <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/set/methods/remove_all_test.dart">remove_all_test.dart</a>
-* <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/set/methods/clear_test.dart">clear_test.dart</a>
-* <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/set/methods/join_test.dart">join_test.dart</a>
-### Map<dynamic, dynamic>
-* <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/map/methods/length_test.dart">length_test.dart</a>
-* <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/map/methods/is_empty_test.dart">is_empty_test.dart</a>
-* <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/map/methods/is_not_empty_test.dart">is_not_empty_test.dart</a>
-* <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/map/methods/keys_test.dart">keys_test.dart</a>
-* <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/map/methods/values_test.dart">values_test.dart</a>
-* <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/map/methods/get_test.dart">get_test.dart</a>
-* <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/map/methods/clear_test.dart">clear_test.dart</a>
-* <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/map/methods/put_test.dart">put_test.dart</a>
-* <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/map/methods/remove_test.dart">remove_test.dart</a>
-### Custom methods
-* <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/custom_method_test.dart">custom_method_test.dart</a>
 
 # Documentation generation
 The documentation of the [template_engine](https://pub.dev/packages/template_engine) package was generated by the [documentation_builder](https://pub.dev/packages/documentation_builder) package.

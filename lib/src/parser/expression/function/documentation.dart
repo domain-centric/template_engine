@@ -194,32 +194,18 @@ String _createMarkdownExamples(Grammar grammar, int titleLevel) => [
     titleLevel: titleLevel + 2,
     testFileExamples: [customStatementExample],
   ),
-  _createMarkDownExamplesFor(
-    title: 'Expression code blocks',
-    titleLevel: titleLevel + 1,
-    testFileExamples: [
-      grammar.dataTypes.first.documentation.examples
-          .whereType<TestFileExample>()
-          .first,
-      grammar.constants.first.documentation.examples
-          .whereType<TestFileExample>()
-          .first,
-      variableExamples.first,
-      grammar.unaryOperators.first.documentation.examples
-          .whereType<TestFileExample>()
-          .first,
-      grammar.binaryOperators.first.documentation.examples
-          .whereType<TestFileExample>()
-          .first,
-      grammar.functionGroups.first.examples.whereType<TestFileExample>().first,
-    ],
-  ),
 
   markdownTitle(titleLevel, 'Expressions'),
 
   _createMarkDownExamplesForDataTypes(
     titleLevel: titleLevel + 1,
     grammar: grammar,
+  ),
+
+  _createMarkDownExamplesFor(
+    title: 'Variables',
+    titleLevel: titleLevel + 1,
+    testFileExamples: variableExamples,
   ),
 
   _createMarkDownExamplesFor(
@@ -233,34 +219,7 @@ String _createMarkdownExamples(Grammar grammar, int titleLevel) => [
       customConstantExample,
     ],
   ),
-  _createMarkDownExamplesFor(
-    title: 'Variables',
-    titleLevel: titleLevel + 1,
-    testFileExamples: variableExamples,
-  ),
 
-  markdownTitle(titleLevel + 1, 'Operators'),
-  _createMarkDownExamplesFor(
-    title: 'Unary operators',
-    titleLevel: titleLevel + 2,
-    testFileExamples: grammar.unaryOperators
-        .expand((operator) => operator.documentation.examples)
-        .whereType<TestFileExample>(),
-  ),
-  for (var precedence in _orderedPrecedences(grammar))
-    _createMarkDownExamplesFor(
-      title: '${precedence.name.titleCase} operator',
-      titleLevel: titleLevel + 2,
-      testFileExamples: grammar.binaryOperators
-          .where((operatorDef) => operatorDef.precedence == precedence)
-          .expand((operator) => operator.documentation.examples)
-          .whereType<TestFileExample>(),
-    ),
-  _createMarkDownExamplesFor(
-    title: 'Custom operators',
-    titleLevel: titleLevel + 2,
-    testFileExamples: [customOperatorExample],
-  ),
   markdownTitle(titleLevel + 1, 'Functions'),
   for (var functionGroup in grammar.functionGroups)
     _createMarkDownExamplesFor(
@@ -275,21 +234,19 @@ String _createMarkdownExamples(Grammar grammar, int titleLevel) => [
   ),
 ].join('\n');
 
-List<String> _createMarkDownExamplesForDataTypes({
+String _createMarkDownExamplesForDataTypes({
   required int titleLevel,
   required Grammar grammar,
 }) {
-  var markdown = <String>[];
-  markdown.add(markdownTitle(titleLevel, 'Data types'));
-  markdown.add(
-    _createMarkDownExamplesFor(
-      title: 'Custom methods',
-      titleLevel: titleLevel + 1,
-      testFileExamples: [customMethodExample],
-    ),
-  );
+  var markdown = StringBuffer();
+  markdown.writeln(markdownTitle(titleLevel, 'Data types'));
+  markdown.writeln('* ${customDataTypeExample.toMarkdownLink()}');
+  markdown.writeln('* ${customPropertyExample.toMarkdownLink()}');
+  markdown.writeln('* ${customMethodExample.toMarkdownLink()}');
+  markdown.writeln('* ${customOperatorExample.toMarkdownLink()}');
+
   for (var dataType in grammar.dataTypes) {
-    markdown.add(
+    markdown.writeln(
       _createMarkDownExamplesFor(
         title: typeToMarkdown(grammar, dataType.datatypeType),
         titleLevel: titleLevel + 1,
@@ -297,8 +254,17 @@ List<String> _createMarkDownExamplesForDataTypes({
             .whereType<TestFileExample>(),
       ),
     );
-    markdown.add(
-      _createMarkDownExamplesFor(
+    markdown.writeln(
+      _createMarkDownSubBulletsFor(
+        title: 'Properties',
+        titleLevel: titleLevel + 2,
+        testFileExamples: dataType.properties
+            .expand((p) => p.examples)
+            .whereType<TestFileExample>(),
+      ),
+    );
+    markdown.writeln(
+      _createMarkDownSubBulletsFor(
         title: 'Methods',
         titleLevel: titleLevel + 2,
         testFileExamples: dataType.methods
@@ -306,8 +272,22 @@ List<String> _createMarkDownExamplesForDataTypes({
             .whereType<TestFileExample>(),
       ),
     );
+    markdown.writeln(
+      _createMarkDownSubBulletsFor(
+        title: 'Operators',
+        titleLevel: titleLevel + 2,
+        testFileExamples: [
+          ...dataType.unaryOperators
+              .expand((o) => o.examples)
+              .whereType<TestFileExample>(),
+          ...dataType.binaryOperators
+              .expand((o) => o.examples)
+              .whereType<TestFileExample>(),
+        ],
+      ),
+    );
   }
-  return markdown;
+  return markdown.toString();
 }
 
 List<BinaryOperatorPrecedence> _orderedPrecedences(Grammar grammar) {
@@ -330,6 +310,20 @@ String _createMarkDownExamplesFor({
     '${'#' * (titleLevel)} $title',
     ...testFileExamples.map(
       (testFileExample) => '* ${testFileExample.toMarkdownLink()}',
+    ),
+  ].join('\n');
+}
+
+String _createMarkDownSubBulletsFor({
+  required String title,
+  required int titleLevel,
+  required Iterable<TestFileExample> testFileExamples,
+}) {
+  if (testFileExamples.isEmpty) return '';
+  return [
+    '* $title',
+    ...testFileExamples.map(
+      (testFileExample) => '  * ${testFileExample.toMarkdownLink()}',
     ),
   ].join('\n');
 }
