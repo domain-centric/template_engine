@@ -19,7 +19,7 @@ final _toIntMethod = MethodDefinition<double, int>(
       shouldRender: "4",
     ),
     TestFileExample.fromProjectFilePath(
-      'test/src/parser/expression/data_type/int/methods/to_int_test.dart',
+      'test/src/parser/expression/data_type/double/methods/to_int_test.dart',
     ),
   ],
 );

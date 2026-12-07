@@ -5,7 +5,6 @@ import 'package:test/test.dart';
 import 'package:template_engine/template_engine.dart';
 
 void main() {
- 
   group('DefinitionDocumentation', () {
     test('DefinitionDocumentation produces HTML from examples', () {
       final doc = DefinitionDocumentation(
@@ -33,8 +32,8 @@ void main() {
         () => typeToMarkdown(grammar, num).should.be('[num](#num)'),
         () => typeToMarkdown(grammar, bool).should.be('[bool](#bool)'),
         () => typeToMarkdown(grammar, String).should.be('[String](#string)'),
-      ]); 
-     });
+      ]);
+    });
   });
 
   group('TemplateEngineConfiguration.statementDefinitions', () {

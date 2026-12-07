@@ -54,7 +54,7 @@ class Parameter<T> {
   void validateType(TemplateLocation location, dynamic value) {
     if (value is! T) {
       throw ArgumentTypeError(
-        'Argument for parameter `$name` must be type $T} '
+        'Argument for parameter `$name` must be type $T '
         'but was ${value.runtimeType}',
         location,
       );

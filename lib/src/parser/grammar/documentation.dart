@@ -52,7 +52,6 @@ class DefinitionDocumentation
           '${example.typeString}: ${example.toMarkdown(grammar.codeBlockDelimiter)}',
     ),
   ].join('\n');
-
 }
 
 class SyntaxDocumentation {

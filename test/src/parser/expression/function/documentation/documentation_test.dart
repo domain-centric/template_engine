@@ -18,7 +18,6 @@ void main() {
         () => renderResult.text.should.contain('# Statements'),
         () => renderResult.text.should.contain('## Comment statement'),
         () => renderResult.text.should.contain('# Expressions'),
-        () => renderResult.text.should.contain('<table>'),
       ]);
     });
 
@@ -35,11 +34,13 @@ void main() {
         () => renderResult.text.should.contain(
           '[data type](https://en.wikipedia.org/wiki/Data_type)',
         ),
-        () => renderResult.text.should.contain('## Boolean\n'),
+        () => renderResult.text.should.contain('## bool\n'),
         () => renderResult.text.should.contain('## String\n'),
-        () => renderResult.text.should.contain('## Integer\n'),
-        () => renderResult.text.should.contain('## Double\n'),
+        () => renderResult.text.should.contain('## int\n'),
+        () => renderResult.text.should.contain('## double\n'),
+        () => renderResult.text.should.contain('## num\n'),
         () => renderResult.text.should.contain('## List\n'),
+        () => renderResult.text.should.contain('## Map\n'),
         () => renderResult.text.should.contain('## Set\n'),
       ]);
     });
@@ -57,8 +58,7 @@ void main() {
         ),
         () => renderResult.text.should.contain('# Parameters and Arguments'),
         () => renderResult.text.should.contain('# Math Functions'),
-        () => renderResult.text.should.contain('## exp Function'),
-        () => renderResult.text.should.contain('<table>'),
+        () => renderResult.text.should.contain('## exp'),
         () => renderResult.text.should.contain('# Custom Functions'),
       ]);
     });
@@ -100,35 +100,3 @@ void main() {
 }
 
 Pattern urlParser() => RegExp(r'https?://[^\s)]+', caseSensitive: false);
-
-// Parser<String> urlParser() =>
-//     ((string('https://', ignoreCase: true) |
-//                 string('http://', ignoreCase: true)) &
-//             (letter() | digit() | char('-') | pattern('\$_.+! *\'(),/&?=: %'))
-//                 .plus())
-//         .flatten();
-
-// class DummyFunctionGroup extends FunctionGroup {
-//   DummyFunctionGroup() : super('Test Functions', [DummyFunction()]);
-// }
-
-// class DummyFunction extends ExpressionFunction {
-//   DummyFunction()
-//     : super(
-//         name: 'testFunction',
-//         description: 'TestDescription',
-//         exampleCode: ProjectFilePath(
-//           'test/src/parser/expression/function/math/exp_test.dart',
-//         ),
-//         parameters: [
-//           Parameter<String>(
-//             name: 'parameter1',
-//             presence: PresenceOptionalWithDefaultValue('Hello'),
-//           ),
-//           Parameter<double>(name: 'parameter2'),
-//           Parameter<bool>(name: 'parameter3'),
-//         ],
-//         function: (position, renderContext, parameters) =>
-//             Future.value('Dummy'),
-//       );
-// }

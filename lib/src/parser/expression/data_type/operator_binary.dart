@@ -199,7 +199,7 @@ class BinaryOperatorDocumentation
   String createMarkdownDocumentation(Grammar grammar, int titleLevel) {
     var markdown = StringBuffer();
     markdown.write('**Operator ${definition.symbol} ');
-    markdown.write(typeToMarkdown(grammar,definition.rightOperandType));
+    markdown.write(typeToMarkdown(grammar, definition.rightOperandType));
     markdown.write(' ➔ ');
     markdown.write('${typeToMarkdown(grammar, definition.resultType)}**<br>');
     markdown.write(definition.description);

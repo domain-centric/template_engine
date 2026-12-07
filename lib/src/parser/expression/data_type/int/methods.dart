@@ -20,7 +20,7 @@ final _toDoubleMethod = MethodDefinition<int, double>(
       shouldRender: "4.0",
     ),
     TestFileExample.fromProjectFilePath(
-      'test/src/parser/expression/data_type/number/methods/to_double_test.dart',
+      'test/src/parser/expression/data_type/int/methods/to_double_test.dart',
     ),
   ],
 );

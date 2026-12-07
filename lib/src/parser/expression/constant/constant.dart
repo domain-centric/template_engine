@@ -110,12 +110,11 @@ class ConstantDocumentation<T>
   String createMarkdownDocumentation(Grammar grammar, int titleLevel) {
     var markdown = StringBuffer();
     markdown.writeln(markdownTitle(titleLevel, name));
-    markdown.writeln( description);
+    markdown.writeln(description);
     markdown.writeln(['value:', '$value (${typeToMarkdown(grammar, T)})']);
     for (var example in examples) {
-      markdown.writeln(
-        '${example.typeString}: ');
-        markdown.writeln(example.toMarkdown(grammar.codeBlockDelimiter));
+      markdown.writeln('${example.typeString}: ');
+      markdown.writeln(example.toMarkdown(grammar.codeBlockDelimiter));
     }
     return markdown.toString();
   }
