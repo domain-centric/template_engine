@@ -202,13 +202,12 @@ class BinaryOperatorDocumentation
     markdown.write(typeToMarkdown(grammar, definition.rightOperandType));
     markdown.write(' ➔ ');
     markdown.write('${typeToMarkdown(grammar, definition.resultType)}**<br>');
-    markdown.write(definition.description);
+    markdown.writeln('${definition.description}<br>');
     for (final example in definition.examples) {
-      markdown.write(
-        '${example.typeString}:${example.toMarkdown(grammar.codeBlockDelimiter)}<br>',
+      markdown.writeln(
+        '${example.typeString}: ${example.toMarkdown(grammar.codeBlockDelimiter)}<br>',
       );
     }
-    markdown.write('<br>');
     return markdown.toString();
   }
 

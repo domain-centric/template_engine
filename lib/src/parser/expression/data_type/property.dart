@@ -133,13 +133,14 @@ class PropertyDocumentation implements MarkdownDocumentation {
 }
 
 String propertyDocumentation(Grammar grammar, int titleLevel) => [
+  markdownTitle(titleLevel, 'Properties'),
   'A property exposes a value belonging to a DataType. Unlike a method, '
       'a property is accessed without parentheses.',
   '',
   'For example: '
       '${grammar.codeBlockDelimiter.start}person.name${grammar.codeBlockDelimiter.end}',
   '',
-  markdownTitle(titleLevel, 'Custom Properties'),
+  markdownTitle(titleLevel + 1, 'Custom Properties'),
   'Custom properties can be added to a grammar with '
       '`withAdditionalProperties()`.',
   'See ${customPropertyExample.toMarkdownLink()}',

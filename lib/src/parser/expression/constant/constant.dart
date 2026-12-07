@@ -110,11 +110,12 @@ class ConstantDocumentation<T>
   String createMarkdownDocumentation(Grammar grammar, int titleLevel) {
     var markdown = StringBuffer();
     markdown.writeln(markdownTitle(titleLevel, name));
-    markdown.writeln(description);
-    markdown.writeln(['value:', '$value (${typeToMarkdown(grammar, T)})']);
+    markdown.writeln('$description<br>');
+    markdown.writeln('value: $value (${typeToMarkdown(grammar, T)})<br>');
     for (var example in examples) {
-      markdown.writeln('${example.typeString}: ');
-      markdown.writeln(example.toMarkdown(grammar.codeBlockDelimiter));
+      markdown.write('${example.typeString}: ');
+      markdown.write(example.toMarkdown(grammar.codeBlockDelimiter));
+      markdown.writeln('<br>');
     }
     return markdown.toString();
   }
@@ -145,9 +146,9 @@ String aggregatedConstantDocumentation(Grammar grammar, int titleLevel) {
     'but you can also add or replace these with '
     'your own custom made constants. '
     'This is done by creating your own TemplateEngineConfiguration or '
-    'adding to it using the withAdditionalConstants() method\n',
+    'adding to it using the withAdditionalConstants() method<br>',
   );
-  markDown.write('Example: ');
+  markDown.write('Test example: ');
   markDown.writeln(customConstantExample.toMarkdownLink());
   return markDown.toString();
 }

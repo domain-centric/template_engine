@@ -15,40 +15,32 @@ import 'package:template_engine/template_engine.dart';
 ///
 /// The generated documentation is intended for end users of the template
 /// engine, helping them understand operator behavior, syntax, and usage.
-String operatorDocumentation(Grammar grammar, int titleLevel) {
-  var markDown = StringBuffer();
+String operatorDocumentation(Grammar grammar, int titleLevel) => [
+  markdownTitle(titleLevel, 'Operators'),
+  'An [operator](https://en.wikipedia.org/wiki/Operator_(computer_programming)) '
+      'is a symbol or keyword that performs an operation on one or more values '
+      '(operands).',
+  '',
+  'Operators can be combined, e.g.: 3 + 4 - 2, which results in 5.',
+  '',
+  'Operators are processed in a specific order, '
+      'e.g.: 3 + 2 * 5, which results in 2 * 5 = 10 + 3 = 13',
+  '',
+  'You can change the order that operators are processed '
+      'with parentheses, e.g.: (3 + 2) * 5, which results in 3 + 2 = 5 * 5 =25',
+  '',
+  'This order that operators are processed '
+      'is the order of the following paragraphs.',
+  '',
+  'You can change the order that operators are processed '
+      'with parentheses, e.g.: (3 + 2) * 5, which results in 3 + 2 = 5 * 5 =25',
 
-  markDown.writeln(
-    'An expression can contain one or more operators. '
-    'An [operator](https://en.wikipedia.org/wiki/Operator_(computer_programming)) '
-    'is a symbol or keyword that performs '
-    'an operation on one or more values (operands).\n\n'
-    'Common simple examples include arithmetic '
-    '(e.g. addition with +) and logical operations (e.g. &).\n\n'
-    'Operators can be combined, e.g.: 3 + 4 - 2, which results in 5.\n\n'
-    'Operators are processed in a specific order, '
-    'e.g.: 3 + 2 * 5, which results in 2 * 5 = 10 + 3 = 13\n\n'
-    'This order that operators are processed '
-    'is the order of the following paragraphs.\n\n'
-    'You can change the order that operators are processed '
-    'with parentheses, e.g.: (3 + 2) * 5, which results in 3 + 2 = 5 * 5 =25',
-  );
-
-  markDown.writeln(markdownTitle(titleLevel + 1, 'Custom operators'));
-  markDown.writeln(
-    'You can use the operators that are packaged with Template Engine, '
-    'but you can also add or replace these with '
-    'your own custom made operators. '
-    'This is done by creating your own TemplateEngineConfiguration or '
-    'adding to it with the following TemplateEngineConfiguration methods:\n'
-    '* withAdditionalUnaryOperators()\n'
-    '* withAdditionalBinaryOperators()\n',
-  );
-  markDown.write('Example: ');
-  markDown.writeln(customOperatorExample.toMarkdownLink());
-
-  return markDown.toString();
-}
+  markdownTitle(titleLevel + 1, 'Custom operators'),
+  'Custom operators can be added to a grammar with:',
+  '* withAdditionalUnaryOperators()',
+  '* withAdditionalBinaryOperators()',
+  'Example: ${customOperatorExample.toMarkdownLink()}',
+].join('\n');
 
 final customOperatorExample = TestFileExample.fromProjectFilePath(
   'test/src/parser/expression/data_type/custom_operator_test.dart',

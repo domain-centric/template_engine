@@ -186,20 +186,18 @@ class MethodDocumentation implements MarkdownDocumentation {
       markdown.write('<br>');
     }
     for (final example in methodDef.examples) {
-      markdown.write(
-        '${example.typeString}:${example.toMarkdown(grammar.codeBlockDelimiter)}<br>',
+      markdown.writeln(
+        '${example.typeString}: ${example.toMarkdown(grammar.codeBlockDelimiter)}<br>',
       );
     }
-    markdown.write('<br>');
     return markdown.toString();
   }
 }
 
 String methodDocumentation(Grammar grammar, int titleLevel) => [
-  'A [method](https://en.wikipedia.org/wiki/Method_(computer_programming)) is just a '
-      '[function](https://en.wikipedia.org/wiki/Function_(computer_programming)) '
-      'that lives inside an object. ',
-  'A DataType can have methods. A method is a function or procedure '
+  markdownTitle(titleLevel, 'Methods'),
+  'A [method](https://en.wikipedia.org/wiki/Method_(computer_programming)) '
+      'is a function or procedure '
       'tied to a DataType that defines what that DataType can do. '
       'While an DataType\'s properties or attributes hold its data (state), '
       'its methods define its behavior.'
@@ -209,9 +207,9 @@ String methodDocumentation(Grammar grammar, int titleLevel) => [
   "In example: ${grammar.codeBlockDelimiter.start}'hello'.toUpperCase()${grammar.codeBlockDelimiter.end}",
   "Should render: 'HELLO'",
   '',
-  parameterAndArgumentDocumentation(titleLevel, ParameterOwner.method),
+  parameterAndArgumentDocumentation(titleLevel + 1, ParameterOwner.method),
   '',
-  markdownTitle(titleLevel, 'Custom Methods'),
+  markdownTitle(titleLevel + 1, 'Custom Methods'),
   'Custom methods can be added to a grammar with '
       '`withAdditionalMethods()`.',
   'See ${customMethodExample.toMarkdownLink()}',

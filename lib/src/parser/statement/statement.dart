@@ -86,15 +86,16 @@ String aggregatedCodeBlockDocumentation(Grammar grammar, int titleLevel) => [
   'See ${customStatementExample.toMarkdownLink()}',
   '',
   markdownTitle(titleLevel, 'Expressions'),
-  'An expression is a piece of code that produces a value. ',
+  'An expression is something that produces a value. ',
   'Examples are: ',
   '* variables',
   '* constants',
-  '* operators',
   '* function calls',
-  '* method calls',
+  '* data type literals (e.g. numbers, strings, lists, maps)',
+  '  * property access',
+  '  * method calls',
+  '  * operators',
   '* or a combination of all of the above',
-  '* etc... ',
   '',
   'Expressions can be used:',
   '* inside statements (e.g. the condition of an if statement or '
@@ -105,10 +106,12 @@ String aggregatedCodeBlockDocumentation(Grammar grammar, int titleLevel) => [
   'You can define your own expression grammar or '
       'modify or add tot the standard $templateEngineHyperLink grammar.',
   '* ${customDataTypeExample.toMarkdownLink()}',
+  '  * ${customPropertyExample.toMarkdownLink()}',
+  '  * ${customMethodExample.toMarkdownLink()}',
+  '  * ${customOperatorExample.toMarkdownLink()}',
   '* ${customConstantExample.toMarkdownLink()}',
-  '* ${customOperatorExample.toMarkdownLink()}',
   '* ${customFunctionExample.toMarkdownLink()}',
-  '* ${customMethodExample.toMarkdownLink()}',
+
   '',
 ].join('\n');
 

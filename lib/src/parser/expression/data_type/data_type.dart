@@ -80,18 +80,18 @@ String aggregatedDataTypeDocumentation(Grammar grammar, int titleLevel) {
   markDown.writeln(
     'A [data type](https://en.wikipedia.org/wiki/Data_type) defines what the '
     'possible values an expression, such as a variable, operator '
-    'or a function call, might use.',
+    'or a function call, might use.\n',
   );
   markDown.writeln(
     'The [template_engine](https://pub.dev/packages/template_engine) '
-    'supports several default DataTypes.',
+    'supports several default DataTypes.\n',
   );
+  markDown.writeln('DataTypes can have properties, methods, and operators.');
+  markDown.writeln(propertyDocumentation(grammar, titleLevel + 1));
 
-  // markDown.writeln(propertyDocumentation(grammar, titleLevel + 1));
+  markDown.writeln(methodDocumentation(grammar, titleLevel + 1));
 
-  // markDown.writeln(methodDocumentation(grammar, titleLevel + 1));
-
-  // markDown.writeln(operatorDocumentation(grammar, titleLevel + 1));
+  markDown.writeln(operatorDocumentation(grammar, titleLevel + 1));
 
   for (var dataType in grammar.dataTypes) {
     markDown.writeln(

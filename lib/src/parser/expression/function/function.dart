@@ -134,7 +134,7 @@ class FunctionDefinitionDocumentation2<RETURN_TYPE>
   @override
   String createMarkdownDocumentation(Grammar grammar, int titleLevel) {
     var markdown = StringBuffer();
-    markdown.write(markdownTitle(titleLevel, name));
+    markdown.writeln(markdownTitle(titleLevel, name));
     markdown.write('**$name(');
     markdown.write(
       parameters.map((p) => p.createSignatureMarkdown(grammar)).join(', '),
@@ -149,7 +149,7 @@ class FunctionDefinitionDocumentation2<RETURN_TYPE>
     }
     for (final example in examples) {
       markdown.write(
-        '${example.typeString}:${example.toMarkdown(grammar.codeBlockDelimiter)}<br>',
+        '${example.typeString}: ${example.toMarkdown(grammar.codeBlockDelimiter)}<br>',
       );
     }
     markdown.write('<br>');
