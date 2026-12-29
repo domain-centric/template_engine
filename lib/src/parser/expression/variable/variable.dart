@@ -149,11 +149,11 @@ class MapPropertyExpression implements Expression {
 }
 
 class VariableException extends RenderError {
-  VariableException(super.message, super.position);
+  VariableException(super.message, super.location);
 }
 
 class PropertyException extends RenderError {
-  PropertyException(super.message, super.position);
+  PropertyException(super.message, super.location);
 }
 
 /// [VariableValue]s must be one of the following types:

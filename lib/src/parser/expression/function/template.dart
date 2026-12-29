@@ -7,7 +7,7 @@ final standardTemplateFunctions = FunctionGroup('Template Functions', [
 final templateSourceFunction = FunctionDefinition(
   name: "templateSource",
   function: (context) =>
-      Future.value(context.renderContext.parseResult.document.template.source),
+      context.renderContext.parseResult.document.template.source,
   documentation: FunctionDefinitionDocumentation(
     description: 'Gives the relative path of the current template',
     examples: [

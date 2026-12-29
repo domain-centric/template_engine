@@ -111,7 +111,9 @@ class ConstantDocumentation<T>
     var markdown = StringBuffer();
     markdown.writeln(markdownTitle(titleLevel, name));
     markdown.writeln('$description<br>');
-    markdown.writeln('value: $value (${typeToMarkdown(grammar, T)})<br>');
+    markdown.writeln(
+      'value: $value (${typeToMarkdown(T, includeGenerics: true)})<br>',
+    );
     for (var example in examples) {
       markdown.write('${example.typeString}: ');
       markdown.write(example.toMarkdown(grammar.codeBlockDelimiter));

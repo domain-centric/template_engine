@@ -2,10 +2,10 @@ import 'package:template_engine/template_engine.dart';
 
 final commentStatement = StatementDefinition(
   documentation: DefinitionDocumentation(
-    title: 'Comment statement',
+    title: 'Comment',
     description:
         'A comment statement is a placeholder for comments for developers. '
-        'A comment statement is ignored during rendering.',
+        'A comment statement is ignored during rendering and does not effect the output.',
     syntax: SyntaxDocumentation(
       codeBlockFunction: (delimiter) =>
           '${delimiter.start} // This is a comment ${delimiter.end}',

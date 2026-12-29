@@ -174,7 +174,7 @@ class MethodDocumentation implements MarkdownDocumentation {
           .join(', '),
     );
     markdown.write(
-      ') ➔ ${typeToMarkdown(grammar, methodDef.returnType)}**<br>',
+      ') ➔ ${typeToMarkdown(methodDef.returnType, includeGenerics: true)}**<br>',
     );
     markdown.write('${methodDef.description}<br>');
     markdown.write(

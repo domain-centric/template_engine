@@ -16,7 +16,7 @@ void main() {
       Should.satisfyAllConditions([
         () => parseResult.errors.should.beEmpty(),
         () => renderResult.text.should.contain('# Statements'),
-        () => renderResult.text.should.contain('## Comment statement'),
+        () => renderResult.text.should.contain('## Comment'),
         () => renderResult.text.should.contain('# Expressions'),
       ]);
     });
@@ -25,23 +25,17 @@ void main() {
       final template = TextTemplate('{{dataTypeDocumentation()}}');
       final parseResult = await engine.parseTemplate(template);
 
-      Should.satisfyAllConditions([() => parseResult.errors.should.beEmpty()]);
-
       final renderResult = await engine.render(parseResult);
 
       Should.satisfyAllConditions([
+        () => parseResult.errors.should.beEmpty(),
         () => renderResult.errors.should.beEmpty(),
         () => renderResult.text.should.contain(
           '[data type](https://en.wikipedia.org/wiki/Data_type)',
         ),
-        () => renderResult.text.should.contain('## bool\n'),
-        () => renderResult.text.should.contain('## String\n'),
-        () => renderResult.text.should.contain('## int\n'),
-        () => renderResult.text.should.contain('## double\n'),
-        () => renderResult.text.should.contain('## num\n'),
-        () => renderResult.text.should.contain('## List\n'),
-        () => renderResult.text.should.contain('## Map\n'),
-        () => renderResult.text.should.contain('## Set\n'),
+        () => renderResult.text.should.contain('# Properties'),
+        () => renderResult.text.should.contain('# Methods'),
+        () => renderResult.text.should.contain('# Operators'),
       ]);
     });
 

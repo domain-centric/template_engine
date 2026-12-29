@@ -21,7 +21,7 @@ final expFunction = FunctionDefinition<num>(
   parameters: [Parameter<num>(name: 'value', presence: PresenceMandatory())],
   function: (context) {
     var value = context.argumentValues['value'] as num;
-    return Future.value(exp(value));
+    return exp(value);
   },
   documentation: FunctionDefinitionDocumentation(
     description:
@@ -45,7 +45,7 @@ final logFunction = FunctionDefinition<num>(
   parameters: [Parameter<num>(name: 'value', presence: PresenceMandatory())],
   function: (context) {
     var value = context.argumentValues['value'] as num;
-    return Future.value(log(value));
+    return log(value);
   },
   documentation: FunctionDefinitionDocumentation(
     description: 'Returns the natural logarithm of the value',
@@ -66,7 +66,7 @@ final sinFunction = FunctionDefinition<num>(
   parameters: [Parameter<num>(name: 'radians', presence: PresenceMandatory())],
   function: (context) {
     var radians = context.argumentValues['radians'] as num;
-    return Future.value(sin(radians));
+    return sin(radians);
   },
   documentation: FunctionDefinitionDocumentation(
     description: 'Returns the sine of the radians',
@@ -87,7 +87,7 @@ final aSinFunction = FunctionDefinition<num>(
   parameters: [Parameter<num>(name: 'value', presence: PresenceMandatory())],
   function: (context) {
     var value = context.argumentValues['value'] as num;
-    return Future.value(asin(value));
+    return asin(value);
   },
   documentation: FunctionDefinitionDocumentation(
     description: 'Returns the values arc sine in radians',
@@ -108,7 +108,7 @@ final cosFunction = FunctionDefinition<num>(
   parameters: [Parameter<num>(name: 'radians', presence: PresenceMandatory())],
   function: (context) {
     var radians = context.argumentValues['radians'] as num;
-    return Future.value(cos(radians));
+    return cos(radians);
   },
   documentation: FunctionDefinitionDocumentation(
     description: 'Returns the cosine of the radians',
@@ -129,7 +129,7 @@ final aCosFunction = FunctionDefinition<num>(
   parameters: [Parameter<num>(name: 'value', presence: PresenceMandatory())],
   function: (context) {
     var value = context.argumentValues['value'] as num;
-    return Future.value(acos(value));
+    return acos(value);
   },
   documentation: FunctionDefinitionDocumentation(
     description: 'Returns the values arc cosine in radians',
@@ -150,7 +150,7 @@ final tanFunction = FunctionDefinition<num>(
   parameters: [Parameter<num>(name: 'radians', presence: PresenceMandatory())],
   function: (context) {
     var radians = context.argumentValues['radians'] as num;
-    return Future.value(tan(radians));
+    return tan(radians);
   },
   documentation: FunctionDefinitionDocumentation(
     description: 'Returns the the tangent of the radians',
@@ -172,7 +172,7 @@ final aTanFunction = FunctionDefinition<num>(
   parameters: [Parameter<num>(name: 'value', presence: PresenceMandatory())],
   function: (context) {
     var value = context.argumentValues['value'] as num;
-    return Future.value(atan(value));
+    return atan(value);
   },
   documentation: FunctionDefinitionDocumentation(
     description: 'Returns the values arc tangent in radians',
@@ -194,7 +194,7 @@ final sqrtFunction = FunctionDefinition<num>(
   parameters: [Parameter<num>(name: 'value', presence: PresenceMandatory())],
   function: (context) {
     var value = context.argumentValues['value'] as num;
-    return Future.value(sqrt(value));
+    return sqrt(value);
   },
   documentation: FunctionDefinitionDocumentation(
     description: 'Returns the positive square root of the value.',
@@ -216,7 +216,7 @@ final roundFunction = FunctionDefinition<num>(
   parameters: [Parameter<num>(name: 'value', presence: PresenceMandatory())],
   function: (context) {
     var value = context.argumentValues['value'];
-    return Future.value(value.round());
+    return value.round();
   },
   documentation: FunctionDefinitionDocumentation(
     description: 'Returns the a rounded number.',

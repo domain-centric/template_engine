@@ -34,7 +34,7 @@ class Parameter<T> {
     markdown.write('<br>&nbsp;&nbsp;&nbsp;&nbsp;');
     markdown.write(presence);
     markdown.write(' ');
-    markdown.write(typeToMarkdown(grammar, valueType));
+    markdown.write(typeToMarkdown(valueType, includeGenerics: true));
     markdown.write(' ');
     markdown.write(name);
     return markdown.toString();
@@ -62,14 +62,8 @@ class Parameter<T> {
   }
 }
 
-class ArgumentTypeError implements RenderError {
-  @override
-  final TemplateLocation location;
-
-  @override
-  final String message;
-
-  ArgumentTypeError(this.message, this.location);
+class ArgumentTypeError extends RenderError {
+  ArgumentTypeError(super.message, super.location);
 }
 
 abstract class Presence {}

@@ -1,4 +1,3 @@
-import 'package:collection/collection.dart';
 import 'package:template_engine/template_engine.dart';
 
 abstract class DocumentationProvider {
@@ -9,23 +8,33 @@ abstract class MarkdownDocumentation {
   String createMarkdownDocumentation(Grammar grammar, int titleLevel);
 }
 
+/// Creates a Markdown heading with [titleLevel] hash characters.
 String markdownTitle(int titleLevel, String title) =>
     '${'#' * titleLevel} $title';
 
+/// Markdown link to the package on pub.dev.
 const String templateEngineHyperLink =
     '[template_engine](https://pub.dev/packages/template_engine)';
 
 const String templateEngineGitHubBlobMainUri =
     'https://github.com/domain-centric/template_engine/blob/main';
 
+/// Documentation for a named template-engine grammar definition.
 class DefinitionDocumentation
     implements MarkdownDocumentation, ExampleProvider {
+  /// The title displayed for the definition.
   final String title;
+
+  /// A description of the definition.
   final String description;
+
+  /// Optional syntax and syntax explanation.
   final SyntaxDocumentation? syntax;
+
   @override
   final List<Example> examples;
 
+  /// Creates documentation for a named grammar definition.
   const DefinitionDocumentation({
     required this.title,
     required this.description,
@@ -47,6 +56,7 @@ class DefinitionDocumentation
       if (syntax!.explanationFunction(grammar.codeBlockDelimiter).isNotEmpty)
         syntax!.explanationFunction(grammar.codeBlockDelimiter),
     ],
+    '',
     ...examples.map(
       (example) =>
           '${example.typeString}: ${example.toMarkdown(grammar.codeBlockDelimiter)}',
@@ -54,29 +64,38 @@ class DefinitionDocumentation
   ].join('\n');
 }
 
+/// Documentation for the syntax of a grammar definition.
 class SyntaxDocumentation {
+  /// Builds the code block for this syntax using [delimiter].
   final String Function(CodeBlockDelimiter delimiter) codeBlockFunction;
+
+  /// Builds an explanation of this syntax using [delimiter].
   final String Function(CodeBlockDelimiter delimiter) explanationFunction;
 
+  /// Creates syntax documentation with code-block and explanation builders.
   SyntaxDocumentation({
     required this.codeBlockFunction,
     required this.explanationFunction,
   });
 }
 
-String typeToMarkdown(Grammar grammar, Type type) {
-  var typeString = StringBuffer();
-  var tokens = _tokenizeType(type.toString());
+/// Converts [type] to Markdown for [grammar].
+///
+/// Known template-engine data types are wrapped in an HTML anchor so packages
+/// such as `documentation_builder` can add links to detailed documentation.
+/// Set [includeGenerics] to `true` to preserve generic type arguments.
+String typeToMarkdown(Type type, {required bool includeGenerics}) {
+  var result = StringBuffer();
+  var typeString = typeToString(type, includeGenerics: includeGenerics);
+  var tokens = _tokenizeType(typeString);
   for (var token in tokens) {
-    var dataType = grammar.dataTypes.firstWhereOrNull(
-      (dataType) => typeToStringWithoutGenerics(dataType.datatypeType) == token,
-    );
-    var newToken = dataType == null
-        ? token
-        : '[$token](#${token.toLowerCase()})';
-    typeString.write(newToken);
+    if (token == '<' || token == '>' || token == ',') {
+      result.write(token);
+    } else {
+      result.write('<a id="data-type">$token</a>');
+    }
   }
-  return typeString.toString();
+  return result.toString();
 }
 
 List<String> _tokenizeType(String type) {
@@ -115,8 +134,11 @@ List<String> _tokenizeType(String type) {
   return tokens;
 }
 
-String typeToStringWithoutGenerics(Type type) {
+String typeToString(Type type, {required bool includeGenerics}) {
   var typeString = type.toString();
+  if (includeGenerics) {
+    return typeString;
+  }
   var indexOfGenerics = typeString.indexOf('<');
   if (indexOfGenerics != -1) {
     return typeString.substring(0, indexOfGenerics);

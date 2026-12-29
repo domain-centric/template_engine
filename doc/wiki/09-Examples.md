@@ -38,6 +38,8 @@
   * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/boolean/operators/bool_and_test.dart">bool_and_test.dart</a>
   * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/boolean/operators/bool_or_test.dart">bool_or_test.dart</a>
   * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/boolean/operators/bool_xor_test.dart">bool_xor_test.dart</a>
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/dynamic/operators/equals_test.dart">equals_test.dart</a>
+  * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/dynamic/operators/not_equals_test.dart">not_equals_test.dart</a>
 ### [int](#int)
 * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/data_type/int/int_test.dart">int_test.dart</a>
 * Properties
@@ -238,6 +240,16 @@
 * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/constant/pi_test.dart">pi_test.dart</a>
 * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/constant/custom_constant_test.dart">custom_constant_test.dart</a>
 ## Functions
+### Import Functions
+* <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/function/import/import_template_test.dart">import_template_test.dart</a>
+* <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/function/import/import_pure_test.dart">import_pure_test.dart</a>
+* <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/function/import/import_json_test.dart">import_json_test.dart</a>
+* <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/function/import/import_xml_test.dart">import_xml_test.dart</a>
+* <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/function/import/import_yaml_test.dart">import_yaml_test.dart</a>
+
+
+
+
 ### Math Functions
 * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/function/math/exp_test.dart">exp_test.dart</a>
 * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/function/math/log_test.dart">log_test.dart</a>
@@ -252,12 +264,6 @@
 ### Template Functions
 * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/function/template/template_test.dart">template_test.dart</a>
 
-### Import Functions
-* <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/function/import/import_template_test.dart">import_template_test.dart</a>
-* <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/function/import/import_pure_test.dart">import_pure_test.dart</a>
-* <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/function/import/import_json_test.dart">import_json_test.dart</a>
-* <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/function/import/import_xml_test.dart">import_xml_test.dart</a>
-* <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/function/import/import_yaml_test.dart">import_yaml_test.dart</a>
 ### Custom functions
 * <a href="https://github.com/domain-centric/template_engine/blob/main/test/src/parser/expression/function/custom_function_test.dart">custom_function_test.dart</a>
 

@@ -26,12 +26,23 @@ void main() {
 
   group('typeDescription function', () {
     test('typeDescription returns human-friendly names', () {
-      final grammar = Grammar.standard();
       Should.satisfyAllConditions([
-        () => typeToMarkdown(grammar, int).should.be('[int](#int)'),
-        () => typeToMarkdown(grammar, num).should.be('[num](#num)'),
-        () => typeToMarkdown(grammar, bool).should.be('[bool](#bool)'),
-        () => typeToMarkdown(grammar, String).should.be('[String](#string)'),
+        () => typeToMarkdown(
+          int,
+          includeGenerics: false,
+        ).should.be('<a id="data-type">int</a>'),
+        () => typeToMarkdown(
+          num,
+          includeGenerics: false,
+        ).should.be('<a id="data-type">num</a>'),
+        () => typeToMarkdown(
+          bool,
+          includeGenerics: false,
+        ).should.be('<a id="data-type">bool</a>'),
+        () => typeToMarkdown(
+          String,
+          includeGenerics: false,
+        ).should.be('<a id="data-type">String</a>'),
       ]);
     });
   });

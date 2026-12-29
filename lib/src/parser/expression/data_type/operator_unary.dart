@@ -61,8 +61,8 @@ class UnaryOperatorDefinition<OPERAND_TYPE, RESULT_TYPE>
   RESULT_TYPE evaluate(dynamic operand) => function(operand as OPERAND_TYPE);
 
   String syntaxMarkdown(Grammar grammar) =>
-      'syntax: $symbol&lt;${typeToMarkdown(grammar, OPERAND_TYPE)}&gt;<br>'
-      'returns: &lt;${typeToMarkdown(grammar, RESULT_TYPE)}&gt;';
+      'syntax: $symbol&lt;${typeToMarkdown(OPERAND_TYPE, includeGenerics: false)}&gt;<br>'
+      'returns: &lt;${typeToMarkdown(RESULT_TYPE, includeGenerics: false)}&gt;';
 }
 
 /// Provides Markdown documentation for a unary operator.
@@ -75,7 +75,9 @@ class UnaryOperatorDocumentation implements MarkdownDocumentation {
   String createMarkdownDocumentation(Grammar grammar, int titleLevel) {
     var markdown = StringBuffer();
     markdown.write('**Operator ${definition.symbol} ➔ ');
-    markdown.write('${typeToMarkdown(grammar, definition.resultType)}**<br>');
+    markdown.write(
+      '${typeToMarkdown(definition.resultType, includeGenerics: false)}**<br>',
+    );
     markdown.write(definition.description);
     for (final example in definition.examples) {
       markdown.writeln(

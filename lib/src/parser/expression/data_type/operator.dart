@@ -30,7 +30,7 @@ String operatorDocumentation(Grammar grammar, int titleLevel) => [
       'with parentheses, e.g.: (3 + 2) * 5, which results in 3 + 2 = 5 * 5 =25',
   '',
   'This order that operators are processed '
-      'is the order of the following paragraphs.',
+      'is the order of the documentation (first documented has highest priority).',
   '',
   'You can change the order that operators are processed '
       'with parentheses, e.g.: (3 + 2) * 5, which results in 3 + 2 = 5 * 5 =25',
@@ -39,7 +39,7 @@ String operatorDocumentation(Grammar grammar, int titleLevel) => [
   'Custom operators can be added to a grammar with:',
   '* withAdditionalUnaryOperators()',
   '* withAdditionalBinaryOperators()',
-  'Example: ${customOperatorExample.toMarkdownLink()}',
+  '\nExample: ${customOperatorExample.toMarkdownLink()}',
 ].join('\n');
 
 final customOperatorExample = TestFileExample.fromProjectFilePath(

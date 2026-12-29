@@ -2,7 +2,7 @@ import 'package:template_engine/template_engine.dart';
 
 final standardSetDataType = DataTypeDefinition<Set<dynamic>>(
   documentation: DefinitionDocumentation(
-    title: typeToStringWithoutGenerics(Set),
+    title: typeToString(Set, includeGenerics: false),
     description: 'An unordered collection of unique objects.',
     syntax: SyntaxDocumentation(
       codeBlockFunction: (delimiter) =>

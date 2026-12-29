@@ -1,20 +1,4 @@
-// void validateIdentifier(String name) {
-//   if (name.isEmpty) {
-//     throw InvalidIdentifierName('Identifier cannot be empty.');
-//   }
-
-//   // Case-insensitive regex
-//   final identifierRegex = RegExp(r'^[a-z_][a-z0-9_]*$', caseSensitive: false);
-
-//   if (!identifierRegex.hasMatch(name)) {
-//     throw InvalidIdentifierName('Invalid identifier name: "$name".');
-//   }
-// }
-
-// class InvalidIdentifierName extends ArgumentError {
-//   InvalidIdentifierName(String super.message);
-// }
-
+/// Throws a [InvalidIdentifierName] if it is not a valid identifier.
 void validateIdentifier({
   /// e.g. constant name, function name, or parameter name,etc
   required String nameType,

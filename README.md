@@ -10,7 +10,7 @@
  
 ![](https://github.com/domain-centric/template_engine/wiki/template_engine.png)
 
-The [TemplateEngine](https://github.com/domain-centric/template_engine/blob/515e60fe6986666e038c328d7ba1437b83402f4f/lib/src/template_engine.dart#L40) can:
+The [TemplateEngine](https://github.com/domain-centric/template_engine/blob/e1cc275165aacb00662644d2e3e76c5da8985051/lib/src/template_engine.dart#L40) can:
 * Parse the [Template](https://pub.dev/packages/Template) text into a
   [parser tree](https://en.wikipedia.org/wiki/Parse_tree)
 * Render the [parser tree](https://en.wikipedia.org/wiki/Parse_tree)

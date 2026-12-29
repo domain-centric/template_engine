@@ -2,7 +2,7 @@ import 'package:template_engine/template_engine.dart';
 
 final assignStatement = StatementDefinition(
   documentation: DefinitionDocumentation(
-    title: 'Variable assignment statement',
+    title: 'Variable assignment',
     description: 'Assign a value to a variable.',
     syntax: SyntaxDocumentation(
       codeBlockFunction: (delimiter) =>

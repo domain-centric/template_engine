@@ -120,7 +120,7 @@ class PropertyDocumentation implements MarkdownDocumentation {
   String createMarkdownDocumentation(Grammar grammar, int titleLevel) {
     final markdown = StringBuffer();
     markdown.write(
-      '**${propertyDefinition.name} ➔ ${typeToMarkdown(grammar, propertyDefinition.valueType)}**<br>',
+      '**${propertyDefinition.name} ➔ ${typeToMarkdown(propertyDefinition.valueType, includeGenerics: true)}**<br>',
     );
     markdown.write('${propertyDefinition.description}<br>');
     for (final example in propertyDefinition.examples) {

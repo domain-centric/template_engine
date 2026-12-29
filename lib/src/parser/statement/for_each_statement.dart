@@ -2,7 +2,7 @@ import 'package:template_engine/template_engine.dart';
 
 final forEachStatement = StatementDefinition(
   documentation: DefinitionDocumentation(
-    title: 'For each loop statement',
+    title: 'For each loop',
     description: 'Iterate over an iterable or collection using `for each` and `next <variable>`.',
     syntax: SyntaxDocumentation(
       codeBlockFunction: (delimiter) =>

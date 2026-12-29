@@ -2,7 +2,7 @@ import 'package:template_engine/template_engine.dart';
 
 final forStatement = StatementDefinition(
   documentation: DefinitionDocumentation(
-    title: 'For loop statement',
+    title: 'For loop',
     description: 'A numeric for loop using `for` and `next`.',
     syntax: SyntaxDocumentation(
       codeBlockFunction: (delimiter) =>

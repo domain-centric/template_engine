@@ -116,6 +116,8 @@ class Grammar {
          for (var function in functionGroups.expand((fg) => fg))
            function.name.toLowerCase(): function,
        };
+
+  //TODO can we remove this?
   List<UnaryOperatorDefinition> _createUnaryOperators() {
     final orderedDataTypes = [
       ...dataTypes.where((dataType) => dataType.datatypeType == int),
@@ -136,6 +138,7 @@ class Grammar {
         .toList();
   }
 
+  //TODO can we remove this?
   List<BinaryOperatorDefinition> _createBinaryOperators() {
     final orderedDataTypes = [
       ...dataTypes.where((dataType) => dataType.datatypeType == int),

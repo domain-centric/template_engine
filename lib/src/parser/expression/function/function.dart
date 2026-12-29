@@ -65,15 +65,13 @@ class FunctionDefinition<RETURN_TYPE> extends DocumentationProvider {
 
   /// A function that executes the function as defined in [FunctionDefinition]
   ///
-  /// returns a [Future] of the return type of the function
-  /// If the method returns a void the method should return a Future.value()
+  /// Returns the return type of the function directly or as a [Future].
   ///
   /// Throws a [Error] (preferably a RenderError) if the method fails to execute
   ///
   /// Adds an error to the [RenderContext.errors] if there was a problem
   /// but the method was able to return a value
-  final Future<RETURN_TYPE> Function(FunctionCallContext context) function;
-
+  final FutureOr<RETURN_TYPE> Function(FunctionCallContext context) function;
   FunctionDefinition({
     required this.name,
     this.parameters = const [],
@@ -139,7 +137,9 @@ class FunctionDefinitionDocumentation2<RETURN_TYPE>
     markdown.write(
       parameters.map((p) => p.createSignatureMarkdown(grammar)).join(', '),
     );
-    markdown.write(') ➔ ${typeToMarkdown(grammar, RETURN_TYPE)}**<br>');
+    markdown.write(
+      ') ➔ ${typeToMarkdown(RETURN_TYPE, includeGenerics: true)}**<br>',
+    );
     markdown.write('$description<br>');
     markdown.write(
       parameters.map((p) => p.createDescriptionMarkdown(grammar)).join('<br>'),

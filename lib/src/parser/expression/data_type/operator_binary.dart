@@ -182,10 +182,10 @@ class BinaryOperatorDefinition<
   );
 
   String syntaxMarkdown(Grammar grammar) =>
-      'syntax: &lt;${typeToMarkdown(grammar, leftOperandType)}&gt; '
+      'syntax: &lt;${typeToMarkdown(leftOperandType, includeGenerics: false)}&gt; '
       '$symbol '
-      '&lt;${typeToMarkdown(grammar, rightOperandType)}&gt;<br>'
-      'returns: &lt;${typeToMarkdown(grammar, resultType)}&gt;';
+      '&lt;${typeToMarkdown(rightOperandType, includeGenerics: false)}&gt;<br>'
+      'returns: &lt;${typeToMarkdown(resultType, includeGenerics: false)}&gt;';
 }
 
 /// Provides Markdown documentation for a binary operator.
@@ -199,9 +199,13 @@ class BinaryOperatorDocumentation
   String createMarkdownDocumentation(Grammar grammar, int titleLevel) {
     var markdown = StringBuffer();
     markdown.write('**Operator ${definition.symbol} ');
-    markdown.write(typeToMarkdown(grammar, definition.rightOperandType));
+    markdown.write(
+      typeToMarkdown(definition.rightOperandType, includeGenerics: false),
+    );
     markdown.write(' ➔ ');
-    markdown.write('${typeToMarkdown(grammar, definition.resultType)}**<br>');
+    markdown.write(
+      '${typeToMarkdown(definition.resultType, includeGenerics: false)}**<br>',
+    );
     markdown.writeln('${definition.description}<br>');
     for (final example in definition.examples) {
       markdown.writeln(

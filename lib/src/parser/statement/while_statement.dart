@@ -2,7 +2,7 @@ import 'package:template_engine/template_engine.dart';
 
 final whileStatement = StatementDefinition(
   documentation: DefinitionDocumentation(
-    title: 'While loop statement',
+    title: 'While loop',
     description:
         'Loop while a condition is true using `while ... do` and `endwhile`.',
     syntax: SyntaxDocumentation(

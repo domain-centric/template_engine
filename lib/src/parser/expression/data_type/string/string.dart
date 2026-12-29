@@ -2,7 +2,7 @@ import 'package:template_engine/template_engine.dart';
 
 final standardStringDataType = DataTypeDefinition<String>(
   documentation: DefinitionDocumentation(
-    title: 'String',
+    title: '$String',
     description: 'A form of data containing a sequence of characters',
     syntax: SyntaxDocumentation(
       codeBlockFunction: (delimiter) =>

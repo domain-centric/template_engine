@@ -74,7 +74,80 @@ class DataTypeDefinition<T> {
   );
 }
 
-String aggregatedDataTypeDocumentation(Grammar grammar, int titleLevel) {
+Map<String, String> createDataTypeDocumentationMap(
+  Grammar grammarToDocument,
+  int titleLevel,
+  String? outputDirectory,
+) => {
+  for (var dataTypeDefinition in grammarToDocument.dataTypes)
+    typeToMarkdown(dataTypeDefinition.datatypeType, includeGenerics: false):
+        _documentation(dataTypeDefinition, grammarToDocument, titleLevel),
+};
+
+String _documentation(
+  DataTypeDefinition<dynamic> dataTypeDefinition,
+  Grammar grammarToDocument,
+  int titleLevel,
+) {
+  var markDown = StringBuffer();
+  markDown.writeln(
+    dataTypeDefinition.documentation.createMarkdownDocumentation(
+      grammarToDocument,
+      titleLevel,
+    ),
+  );
+  if (dataTypeDefinition.properties.isNotEmpty) {
+    markDown.writeln(markdownTitle(titleLevel + 1, 'Properties'));
+    for (var property in dataTypeDefinition.properties) {
+      markDown.writeln(
+        property.documentation
+            .createMarkdownDocumentation(grammarToDocument, titleLevel + 1)
+            .replaceAll(
+              '<<OWNER>>',
+              dataTypeDefinition.datatypeType.toString(),
+            ),
+      );
+    }
+  }
+  if (dataTypeDefinition.methods.isNotEmpty) {
+    markDown.writeln(markdownTitle(titleLevel + 1, 'Methods'));
+    for (var method in dataTypeDefinition.methods) {
+      markDown.writeln(
+        method.documentation.createMarkdownDocumentation(
+          grammarToDocument,
+          titleLevel + 1,
+        ),
+      );
+    }
+  }
+  if (dataTypeDefinition.unaryOperators.isNotEmpty ||
+      dataTypeDefinition.binaryOperators.isNotEmpty) {
+    markDown.writeln(markdownTitle(titleLevel + 1, 'Operators'));
+    for (var unaryOperator in dataTypeDefinition.unaryOperators) {
+      markDown.writeln(
+        unaryOperator.documentation.createMarkdownDocumentation(
+          grammarToDocument,
+          titleLevel + 1,
+        ),
+      );
+    }
+    for (var binaryOperator in dataTypeDefinition.binaryOperators) {
+      markDown.writeln(
+        binaryOperator.documentation.createMarkdownDocumentation(
+          grammarToDocument,
+          titleLevel + 1,
+        ),
+      );
+    }
+  }
+  return markDown.toString();
+}
+
+final customDataTypeExample = TestFileExample.fromProjectFilePath(
+  'test/src/parser/expression/data_type/custom_data_type_test.dart',
+);
+
+String createGenericDataTypeDocumentation(Grammar grammar, int titleLevel) {
   var markDown = StringBuffer();
 
   markDown.writeln(
@@ -82,69 +155,23 @@ String aggregatedDataTypeDocumentation(Grammar grammar, int titleLevel) {
     'possible values an expression, such as a variable, operator '
     'or a function call, might use.\n',
   );
-  markDown.writeln(
-    'The [template_engine](https://pub.dev/packages/template_engine) '
-    'supports several default DataTypes.\n',
-  );
+  markDown.writeln('The following DataTypes are supported:');
+  for (var dataType in grammar.dataTypes) {
+    markDown.write('* ');
+    markDown.write('<a id="include-in-toc">');
+    markDown.write(
+      typeToMarkdown(dataType.datatypeType, includeGenerics: false),
+    );
+    markDown.writeln('</a>');
+  }
+  markDown.writeln('\n\n');
+
   markDown.writeln('DataTypes can have properties, methods, and operators.');
   markDown.writeln(propertyDocumentation(grammar, titleLevel + 1));
 
   markDown.writeln(methodDocumentation(grammar, titleLevel + 1));
 
   markDown.writeln(operatorDocumentation(grammar, titleLevel + 1));
-
-  for (var dataType in grammar.dataTypes) {
-    markDown.writeln(
-      dataType.documentation.createMarkdownDocumentation(
-        grammar,
-        titleLevel + 1,
-      ),
-    );
-
-    if (dataType.properties.isNotEmpty) {
-      markDown.writeln(markdownTitle(titleLevel + 2, 'Properties'));
-      for (var property in dataType.properties) {
-        markDown.writeln(
-          property.documentation
-              .createMarkdownDocumentation(grammar, titleLevel + 2)
-              .replaceAll('<<OWNER>>', dataType.datatypeType.toString()),
-        );
-      }
-    }
-
-    if (dataType.methods.isNotEmpty) {
-      markDown.writeln(markdownTitle(titleLevel + 2, 'Methods'));
-      for (var method in dataType.methods) {
-        markDown.writeln(
-          method.documentation.createMarkdownDocumentation(
-            grammar,
-            titleLevel + 2,
-          ),
-        );
-      }
-    }
-
-    if (dataType.unaryOperators.isNotEmpty ||
-        dataType.binaryOperators.isNotEmpty) {
-      markDown.writeln(markdownTitle(titleLevel + 2, 'Operators'));
-      for (var unaryOperator in dataType.unaryOperators) {
-        markDown.writeln(
-          unaryOperator.documentation.createMarkdownDocumentation(
-            grammar,
-            titleLevel + 2,
-          ),
-        );
-      }
-      for (var binaryOperator in dataType.binaryOperators) {
-        markDown.writeln(
-          binaryOperator.documentation.createMarkdownDocumentation(
-            grammar,
-            titleLevel + 2,
-          ),
-        );
-      }
-    }
-  }
 
   markDown.writeln(markdownTitle(titleLevel + 1, 'Custom data types'));
   markDown.writeln(
@@ -158,12 +185,4 @@ String aggregatedDataTypeDocumentation(Grammar grammar, int titleLevel) {
   markDown.writeln(customDataTypeExample.toMarkdownLink());
 
   return markDown.toString();
-}
-
-final customDataTypeExample = TestFileExample.fromProjectFilePath(
-  'test/src/parser/expression/data_type/custom_data_type_test.dart',
-);
-
-void main() {
-  print(aggregatedDataTypeDocumentation(Grammar.standard(), 1));
 }

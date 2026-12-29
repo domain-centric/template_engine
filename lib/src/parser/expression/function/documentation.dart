@@ -22,22 +22,8 @@ class TitleLevelParameter extends Parameter<int> {
         description: 'The level of the title',
         presence: PresenceOptionalWithDefaultValue(1),
       );
-}
 
-class DocumentationFunction extends FunctionDefinition<String> {
-  DocumentationFunction({
-    required super.name,
-    required super.documentation,
-    required String Function(RenderContext renderContext, int titleLevel)
-    documentationFunction,
-  }) : super(
-         parameters: [TitleLevelParameter()],
-         function: (context) => Future.value(
-           documentationFunction(context.renderContext, _titleLevel(context)),
-         ),
-       );
-
-  static int _titleLevel(FunctionCallContext context) {
+  static int getValue(FunctionCallContext context) {
     var titleLevel = context.argumentValues['titleLevel'];
     if (titleLevel < 1) {
       context.addWarning(
@@ -57,7 +43,51 @@ class DocumentationFunction extends FunctionDefinition<String> {
   }
 }
 
-final codeBlockDocumentation = DocumentationFunction(
+class GrammarParameter extends Parameter<Grammar> {
+  GrammarParameter()
+    : super(
+        name: 'grammar',
+        description:
+            'The grammar to use for documentation. '
+            'If not provided, the standard grammar is used.',
+        presence: PresenceOptional(),
+      );
+
+  static Grammar getValue(FunctionCallContext context) {
+    var grammar = context.argumentValues['grammar'] as Grammar?;
+    if (grammar == null) {
+      return context.renderContext.grammar;
+    }
+    return grammar;
+  }
+}
+
+class DocumentationFunctionDefinition<T> extends FunctionDefinition<T> {
+  DocumentationFunctionDefinition({
+    required super.name,
+    List<Parameter<dynamic>> additionalParameters = const [],
+    required super.documentation,
+    required T Function(
+      FunctionCallContext context,
+      Grammar grammar,
+      int titleLevel,
+    )
+    documentationFunction,
+  }) : super(
+         parameters: [
+           TitleLevelParameter(),
+           GrammarParameter(),
+           ...additionalParameters,
+         ],
+         function: (context) => documentationFunction(
+           context,
+           GrammarParameter.getValue(context),
+           TitleLevelParameter.getValue(context),
+         ),
+       );
+}
+
+final codeBlockDocumentation = DocumentationFunctionDefinition(
   name: 'codeBlockDocumentation',
   documentation: FunctionDefinitionDocumentation(
     description:
@@ -65,29 +95,21 @@ final codeBlockDocumentation = DocumentationFunction(
         'within a TemplateEngine',
     examples: [],
   ),
-  documentationFunction: (renderContext, titleLevel) =>
-      aggregatedCodeBlockDocumentation(
-        _applicableConfig(renderContext),
-        titleLevel,
-      ),
+  documentationFunction: (context, grammar, titleLevel) =>
+      aggregatedCodeBlockDocumentation(grammar, titleLevel),
 );
 
-final dataTypeDocumentation = DocumentationFunction(
+final dataTypeDocumentation = DocumentationFunctionDefinition(
   name: 'dataTypeDocumentation',
   documentation: FunctionDefinitionDocumentation(
-    description:
-        'Generates markdown documentation of all the data '
-        'types that can be used within a template',
+    description: 'Generates generic data type markdown documentation.',
     examples: [],
   ),
-  documentationFunction: (renderContext, titleLevel) =>
-      aggregatedDataTypeDocumentation(
-        _applicableConfig(renderContext),
-        titleLevel,
-      ),
+  documentationFunction: (context, grammar, titleLevel) =>
+      createGenericDataTypeDocumentation(grammar, titleLevel),
 );
 
-final constantDocumentation = DocumentationFunction(
+final constantDocumentation = DocumentationFunctionDefinition(
   name: 'constantDocumentation',
   documentation: FunctionDefinitionDocumentation(
     description:
@@ -98,13 +120,11 @@ final constantDocumentation = DocumentationFunction(
 
   documentationFunction:
       // aggregateConstantMarkdownDocumentation
-      (renderContext, titleLevel) => aggregatedConstantDocumentation(
-        _applicableConfig(renderContext),
-        titleLevel,
-      ),
+      (context, grammar, titleLevel) =>
+          aggregatedConstantDocumentation(grammar, titleLevel),
 );
 
-final functionDocumentation = DocumentationFunction(
+final functionDocumentation = DocumentationFunctionDefinition(
   name: 'functionDocumentation',
   documentation: FunctionDefinitionDocumentation(
     description:
@@ -112,14 +132,11 @@ final functionDocumentation = DocumentationFunction(
         'that can be used within a template',
     examples: [],
   ),
-  documentationFunction: (renderContext, titleLevel) =>
-      aggregatedFunctionDocumentation(
-        _applicableConfig(renderContext),
-        titleLevel,
-      ),
+  documentationFunction: (context, grammar, titleLevel) =>
+      aggregatedFunctionDocumentation(grammar, titleLevel),
 );
 
-final variableDocumentation = DocumentationFunction(
+final variableDocumentation = DocumentationFunctionDefinition(
   name: 'variableDocumentation',
   documentation: FunctionDefinitionDocumentation(
     description:
@@ -128,7 +145,7 @@ final variableDocumentation = DocumentationFunction(
     examples: [],
   ),
 
-  documentationFunction: (renderContext, titleLevel) => [
+  documentationFunction: (context, grammar, titleLevel) => [
     'A [variable](https://en.wikipedia.org/wiki/Variable_(computer_science)) is',
     'a named container for some type of information',
     '(like a [number](https://en.wikipedia.org/wiki/Double-precision_floating-point_format), '
@@ -166,7 +183,7 @@ final variableDocumentation = DocumentationFunction(
   ].join('\n'),
 );
 
-final exampleDocumentation = DocumentationFunction(
+final exampleDocumentation = DocumentationFunctionDefinition(
   name: 'exampleDocumentation',
   documentation: FunctionDefinitionDocumentation(
     description:
@@ -174,8 +191,8 @@ final exampleDocumentation = DocumentationFunction(
         'This could be used to generate example.md file.',
     examples: [],
   ),
-  documentationFunction: (renderContext, titleLevel) =>
-      _createMarkdownExamples(_applicableConfig(renderContext), titleLevel),
+  documentationFunction: (context, grammar, titleLevel) =>
+      _createMarkdownExamples(grammar, titleLevel),
 );
 
 String _createMarkdownExamples(Grammar grammar, int titleLevel) => [
@@ -247,7 +264,7 @@ String _createMarkDownExamplesForDataTypes({
   for (var dataType in grammar.dataTypes) {
     markdown.writeln(
       _createMarkDownExamplesFor(
-        title: typeToMarkdown(grammar, dataType.datatypeType),
+        title: typeToString(dataType.datatypeType, includeGenerics: false),
         titleLevel: titleLevel + 1,
         testFileExamples: dataType.documentation.examples
             .whereType<TestFileExample>(),
@@ -316,14 +333,6 @@ String _createMarkDownSubBulletsFor({
     ),
   ].join('\n');
 }
-
-/// The documentation for template_engine is generated by the
-/// documentation_builder which has an extended TemplateEngineConfiguration
-/// So if this [isTemplateEngineProject]
-/// than we return the standard [Grammar]
-/// if not we return the grammar from the [renderContext]
-Grammar _applicableConfig(RenderContext renderContext) =>
-    isTemplateEngineProject ? Grammar.standard() : renderContext.grammar;
 
 // Checks if the current directory is named 'template_engine'
 // This is needed because the documentation is generated by the
