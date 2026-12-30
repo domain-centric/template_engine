@@ -22,6 +22,16 @@ final forStatement = StatementDefinition(
             '${delimiter.start} for i = 7 to 4 ${delimiter.end}${delimiter.start} i ${delimiter.end}${delimiter.start} next i ${delimiter.end}',
         shouldRender: '7654',
       ),
+      ExpressionBlockExample(
+        (delimiter) =>
+            '${delimiter.start} for i = 1 to 3 ${delimiter.end}\n'
+            'Item: ${delimiter.start} i ${delimiter.end}\n'
+            '${delimiter.start} next i ${delimiter.end}',
+        shouldRender:
+            'Item: 1\n'
+            'Item: 2\n'
+            'Item: 3\n',
+      ),
       TestFileExample.fromProjectFilePath(
         'test/src/parser/statement/for_statement_test.dart',
       ),

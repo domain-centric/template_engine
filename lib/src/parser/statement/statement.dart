@@ -82,7 +82,12 @@ class StatementDocumentation extends DefinitionDocumentation {
                     .split('\n'))
               '> $line',
             '> ```',
-            '> ${example.toShouldRenderMarkdown()}',
+            for (var line
+                in example
+                    .toShouldRenderMarkdown()
+                    .replaceAll('<br>', '\n')
+                    .split('\n'))
+              '> $line<br>',
           ],
         )
         .expand((list) => list),

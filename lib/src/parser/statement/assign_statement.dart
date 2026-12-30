@@ -20,6 +20,13 @@ final assignStatement = StatementDefinition(
         explanation: 'Assign the string "World" to the variable `name`.',
         shouldRender: '',
       ),
+      ExpressionBlockExample(
+        (delimiter) =>
+            '${delimiter.start} name = "World" ${delimiter.end}'
+            'Hello ${delimiter.start} name ${delimiter.end}.',
+        explanation: 'Assign the string "World" to the variable `name`.',
+        shouldRender: 'Hello World.',
+      ),
       TestFileExample.fromProjectFilePath(
         'test/src/parser/statement/assignment_statement_test.dart',
       ),

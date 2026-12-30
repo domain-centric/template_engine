@@ -23,6 +23,19 @@ final forEachStatement = StatementDefinition(
           'items': ['A', 'B', 'C'],
         },
       ),
+      ExpressionBlockExample(
+        (delimiter) =>
+            '${delimiter.start} for each item in items ${delimiter.end}\n'
+            'Item: ${delimiter.start} item ${delimiter.end}\n'
+            '${delimiter.start} next item ${delimiter.end}',
+        shouldRender:
+            'Item: A\n'
+            'Item: B\n'
+            'Item: C\n',
+        variables: {
+          'items': ['A', 'B', 'C'],
+        },
+      ),
       TestFileExample.fromProjectFilePath(
         'test/src/parser/statement/for_each_statement_test.dart',
       ),
