@@ -5,18 +5,26 @@ final commentStatement = StatementDefinition(
     title: 'Comment',
     description:
         'A comment statement is a placeholder for comments for developers. '
-        'A comment statement is ignored during rendering and does not effect the output.',
+        'A comment statement is ignored during rendering and does '
+        'not effect the output.',
     syntax: SyntaxDocumentation(
       codeBlockFunction: (delimiter) =>
           '${delimiter.start} // This is a comment ${delimiter.end}',
       explanationFunction: (delimiter) =>
-          'For single line comments start with `//` and the comment continues until the end of the line. '
-          'For multiline comments start with `/*` and end with `*/`.',
+          'A comment starts with `//` '
+          'and continues until the end of the code block. <br>'
+          'It is also allowed to start with `/*` and end with `*/`.',
     ),
     examples: [
       ExpressionBlockExample(
         (delimiter) =>
             '${delimiter.start} // This is a comment ${delimiter.end}',
+        shouldRender: '',
+      ),
+       ExpressionBlockExample(
+        (delimiter) =>
+            '${delimiter.start} // This is a <br>'
+            '      multiline comment ${delimiter.end}',
         shouldRender: '',
       ),
       ExpressionBlockExample(
