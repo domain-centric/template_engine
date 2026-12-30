@@ -15,9 +15,13 @@ void main() {
       final renderResult = await engine.render(parseResult);
       Should.satisfyAllConditions([
         () => parseResult.errors.should.beEmpty(),
-        () => renderResult.text.should.contain('# Statements'),
-        () => renderResult.text.should.contain('## Comment'),
-        () => renderResult.text.should.contain('# Expressions'),
+        () => renderResult.text.should.contain('* Code blocks:'),
+        () => renderResult.text.should.contain(
+          '  * statement blocks: perform an action',
+        ),
+        () => renderResult.text.should.contain(
+          '  * expression blocks: produce a value',
+        ),
       ]);
     });
 

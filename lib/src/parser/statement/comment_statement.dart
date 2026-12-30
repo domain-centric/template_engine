@@ -1,7 +1,7 @@
 import 'package:template_engine/template_engine.dart';
 
 final commentStatement = StatementDefinition(
-  documentation: DefinitionDocumentation(
+  documentation: StatementDocumentation(
     title: 'Comment',
     description:
         'A comment statement is a placeholder for comments for developers. '

@@ -147,7 +147,7 @@ final customDataTypeExample = TestFileExample.fromProjectFilePath(
   'test/src/parser/expression/data_type/custom_data_type_test.dart',
 );
 
-String createGenericDataTypeDocumentation(Grammar grammar, int titleLevel) {
+String aggregatedDataTypeDocumentation(Grammar grammar, int titleLevel) {
   var markDown = StringBuffer();
 
   markDown.writeln(
@@ -155,7 +155,10 @@ String createGenericDataTypeDocumentation(Grammar grammar, int titleLevel) {
     'possible values an expression, such as a variable, operator '
     'or a function call, might use.\n',
   );
-  markDown.writeln('The following DataTypes are supported:');
+  markDown.writeln(
+    'The following DataTypes are supported '
+    '(click on the links below for more information):',
+  );
   for (var dataType in grammar.dataTypes) {
     markDown.write('* ');
     markDown.write('<a id="include-in-toc">');

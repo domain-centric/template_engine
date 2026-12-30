@@ -34,6 +34,47 @@ void main() {
     });
   });
 
+  group('StatementDocumentation', () {
+    test('variable assignments quote strings in nested collections', () {
+      final documentation = StatementDocumentation(
+        title: 'Test',
+        description: 'Desc',
+      );
+      final assignment = documentation.createVariableAssignment(
+        CodeBlockDelimiter.standard(),
+        'value',
+        {
+          'key': [
+            'list value',
+            {'set value'},
+          ],
+          'map value': {'nested key': 'nested value'},
+        },
+      );
+
+      assignment.should.be(
+        '{{ value = Map("key": List("list value", Set("set value")), '
+        '"map value": Map("nested key": "nested value")) }}',
+      );
+    });
+
+    test('variable assignments quote top-level strings', () {
+      final documentation = StatementDocumentation(
+        title: 'Test',
+        description: 'Desc',
+      );
+
+      documentation
+          .createVariableAssignment(
+            CodeBlockDelimiter.standard(),
+            'value',
+            'a "quoted" value',
+          )
+          .should
+          .be(r'{{ value = "a \"quoted\" value" }}');
+    });
+  });
+
   group('TestFileExample', () {
     test('normalizes Windows path separators to GitHub paths', () {
       TestFileExample.normalizeRelativePath(r'src\file.dart').should

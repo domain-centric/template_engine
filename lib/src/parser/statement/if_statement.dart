@@ -1,7 +1,7 @@
 import 'package:template_engine/template_engine.dart';
 
 final ifStatement = StatementDefinition(
-  documentation: DefinitionDocumentation(
+  documentation: StatementDocumentation(
     title: 'If',
     description: 'Conditionally render content using `if`, optional `else`, and `endif`.',
     syntax: SyntaxDocumentation(

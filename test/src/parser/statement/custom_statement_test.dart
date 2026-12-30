@@ -30,7 +30,7 @@ void main() {
 class LogStatement {
   static StatementDefinition definition() {
     return StatementDefinition(
-      documentation: DefinitionDocumentation(
+      documentation: StatementDocumentation(
         title: 'Log statement',
         description: 'Evaluates an expression and appends the result to the "log" variable of the render context.',
         syntax: SyntaxDocumentation(

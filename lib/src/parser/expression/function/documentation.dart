@@ -7,6 +7,7 @@ final standardDocumentationFunctions = FunctionGroup(
   'Documentation functions',
   [
     codeBlockDocumentation,
+    statementDocumentation,
     dataTypeDocumentation,
     constantDocumentation,
     variableDocumentation,
@@ -99,22 +100,36 @@ final codeBlockDocumentation = DocumentationFunctionDefinition(
       aggregatedCodeBlockDocumentation(grammar, titleLevel),
 );
 
-final dataTypeDocumentation = DocumentationFunctionDefinition(
-  name: 'dataTypeDocumentation',
+final statementDocumentation = DocumentationFunctionDefinition(
+  name: 'statementDocumentation',
   documentation: FunctionDefinitionDocumentation(
-    description: 'Generates generic data type markdown documentation.',
+    description:
+        'Generates markdown documentation on all statements '
+        'that are defined in the $templateEngineHyperLink Grammar',
     examples: [],
   ),
   documentationFunction: (context, grammar, titleLevel) =>
-      createGenericDataTypeDocumentation(grammar, titleLevel),
+      aggregatedStatementDocumentation(grammar, titleLevel),
+);
+
+final dataTypeDocumentation = DocumentationFunctionDefinition(
+  name: 'dataTypeDocumentation',
+  documentation: FunctionDefinitionDocumentation(
+    description:
+        'Generates markdown documentation on all data types '
+        'that are defined in the $templateEngineHyperLink Grammar',
+    examples: [],
+  ),
+  documentationFunction: (context, grammar, titleLevel) =>
+      aggregatedDataTypeDocumentation(grammar, titleLevel),
 );
 
 final constantDocumentation = DocumentationFunctionDefinition(
   name: 'constantDocumentation',
   documentation: FunctionDefinitionDocumentation(
     description:
-        'Generates markdown documentation of all the constants '
-        'that can be used within a template',
+        'Generates markdown documentation on all constants '
+        'that are defined in the $templateEngineHyperLink Grammar',
     examples: [],
   ),
 
@@ -128,8 +143,8 @@ final functionDocumentation = DocumentationFunctionDefinition(
   name: 'functionDocumentation',
   documentation: FunctionDefinitionDocumentation(
     description:
-        'Generates markdown documentation of all the functions '
-        'that can be used within a template',
+        'Generates markdown documentation on all functions '
+        'that are defined in the $templateEngineHyperLink Grammar',
     examples: [],
   ),
   documentationFunction: (context, grammar, titleLevel) =>
@@ -141,7 +156,7 @@ final variableDocumentation = DocumentationFunctionDefinition(
   documentation: FunctionDefinitionDocumentation(
     description:
         'Generates markdown documentation of variables '
-        'that can be used within a template',
+        'that can be used within a $templateEngineHyperLink',
     examples: [],
   ),
 
@@ -187,7 +202,8 @@ final exampleDocumentation = DocumentationFunctionDefinition(
   name: 'exampleDocumentation',
   documentation: FunctionDefinitionDocumentation(
     description:
-        'Generates markdown documentation of all the examples. '
+        'Generates markdown documentation of all the examples of '
+        'a $templateEngineHyperLink. '
         'This could be used to generate example.md file.',
     examples: [],
   ),

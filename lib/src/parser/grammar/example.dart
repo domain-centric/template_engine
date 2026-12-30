@@ -75,6 +75,12 @@ class ExpressionBlockExample implements Example {
     } else {
       markdown.write(' ');
     }
+    markdown.write(toShouldRenderMarkdown());
+    return markdown.toString();
+  }
+
+  String toShouldRenderMarkdown() {
+    var markdown = StringBuffer();
     if (shouldRender != null) {
       markdown.write('should render: ');
       if (shouldRender is String) {

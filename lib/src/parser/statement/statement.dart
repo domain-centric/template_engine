@@ -21,7 +21,7 @@ class StatementDefinition {
   final bool Function(CodeTokenStream tokens) matches;
   final AstNode Function(TemplateParserDelegate parser, CodeTokenStream tokens)
   parse;
-  final DefinitionDocumentation documentation;
+  final StatementDocumentation documentation;
 
   const StatementDefinition({
     required this.reservedKeywords,
@@ -30,6 +30,94 @@ class StatementDefinition {
     required this.parse,
     required this.documentation,
   });
+}
+
+class StatementDocumentation extends DefinitionDocumentation {
+  /// Creates documentation for a named grammar definition.
+  const StatementDocumentation({
+    required super.title,
+    required super.description,
+    super.syntax,
+    super.examples = const [],
+  });
+
+  @override
+  String createMarkdownDocumentation(
+    Grammar grammar,
+    int titleLevel,
+  ) => <String>[
+    markdownTitle(titleLevel, title),
+    description,
+    if (syntax != null) ...[
+      '> **Syntax**',
+      '> ```',
+      '> ${syntax!.codeBlockFunction(grammar.codeBlockDelimiter)}',
+      '> ```',
+      if (syntax!.explanationFunction(grammar.codeBlockDelimiter).isNotEmpty)
+        '> ${syntax!.explanationFunction(grammar.codeBlockDelimiter)}',
+    ],
+
+    ...examples
+        .whereType<ExpressionBlockExample>()
+        .map(
+          (example) => [
+            '',
+            '> **Example**',
+            '> ```',
+            for (var variableName in example.variables.keys)
+              '> ${createVariableAssignment(grammar.codeBlockDelimiter, variableName, example.variables[variableName])}',
+            for (var line
+                in example
+                    .expressionBlockFunction(grammar.codeBlockDelimiter)
+                    .replaceAll('<br>', '\n')
+                    .split('\n'))
+              '> $line',
+            '> ```',
+            '> ${example.toShouldRenderMarkdown()}',
+          ],
+        )
+        .expand((list) => list),
+    '',
+    ...examples.whereType<TestFileExample>().map(
+      (example) =>
+          '${example.typeString}: ${example.toMarkdown(grammar.codeBlockDelimiter)}',
+    ),
+  ].join('\n');
+
+  String createVariableAssignment(
+    CodeBlockDelimiter codeBlockDelimiter,
+    String variableName,
+    dynamic variableValue,
+  ) =>
+      '${codeBlockDelimiter.start} '
+      '$variableName = ${_formatVariableValue(variableValue)} '
+      '${codeBlockDelimiter.end}';
+
+  String _formatVariableValue(dynamic value) {
+    if (value is String) {
+      final escaped = value
+          .replaceAll(r'\', r'\\')
+          .replaceAll('"', r'\"')
+          .replaceAll('\n', r'\n')
+          .replaceAll('\r', r'\r')
+          .replaceAll('\t', r'\t');
+      return '"$escaped"';
+    }
+    if (value is List) {
+      return 'List(${value.map(_formatVariableValue).join(', ')})';
+    }
+    if (value is Set) {
+      return 'Set(${value.map(_formatVariableValue).join(', ')})';
+    }
+    if (value is Map) {
+      final entries = value.entries.map(
+        (entry) =>
+            '${_formatVariableValue(entry.key)}: ${_formatVariableValue(entry.value)}',
+      );
+      return 'Map(${entries.join(', ')})';
+    }
+    return '$value';
+  }
 }
 
 String aggregatedCodeBlockDocumentation(Grammar grammar, int titleLevel) => [
@@ -58,33 +146,8 @@ String aggregatedCodeBlockDocumentation(Grammar grammar, int titleLevel) => [
   'elsewhere in your templates, e.g.: Do not use < > as code block start and end ',
   'if your template contains HTML or XML',
   '',
-  'When a statement block or an expression block that calls a '
-      'void-returning function or method is the only non-whitespace content '
-      'on its line, '
-      'its indentation and line ending are omitted from rendered output. '
-      'Inline statement blocks and expression blocks preserve surrounding whitespace.',
 
-  markdownTitle(titleLevel, 'Statements'),
-  'A statement is a code block '
-      '(or a combination of code blocks with text blocks between them) '
-      'that performs an action. ',
-  'Examples are: ',
-  '* if statements',
-  '* for statements',
-  '* variable assignments',
-  '* etc... ',
-  ...grammar.statements.map(
-    (statementDefinition) => statementDefinition.documentation
-        .createMarkdownDocumentation(grammar, titleLevel + 1),
-  ),
-  '',
-  markdownTitle(titleLevel + 1, 'Custom statements'),
-  'The $templateEngineHyperLink comes with its own statements ',
-  '(see next paragraphs). ',
-  'Statements are pluggable, which means that you can ',
-  'remove/change or add your own statement syntax. ',
-  'See ${customStatementExample.toMarkdownLink()}',
-  '',
+  //FIXME move to separate documentation function
   markdownTitle(titleLevel, 'Expressions'),
   'An expression is something that produces a value. ',
   'Examples are: ',
@@ -112,6 +175,31 @@ String aggregatedCodeBlockDocumentation(Grammar grammar, int titleLevel) => [
   '* ${customConstantExample.toMarkdownLink()}',
   '* ${customFunctionExample.toMarkdownLink()}',
 
+  '',
+].join('\n');
+
+String aggregatedStatementDocumentation(Grammar grammar, int titleLevel) => [
+  markdownTitle(titleLevel, 'Statements'),
+  'A [statement](https://en.wikipedia.org/wiki/Statement_(computer_science)) '
+      'is a code block (or a combination of code blocks with text blocks '
+      'between them) that performs an action. ',
+
+  'When a statement block or an expression block that calls a '
+      'void-returning function or method is the only non-whitespace content '
+      'on its line, '
+      'its indentation and line ending are omitted from rendered output. '
+      'Inline statement blocks and expression blocks preserve surrounding whitespace.',
+  '',
+  'The following DataTypes are supported '
+      '(click on the links below for more information):',
+  for (var statement in grammar.statements)
+    '* <a id="include-in-toc"><a id="statement">${statement.documentation.title}</a></a>'
+        '',
+  markdownTitle(titleLevel + 1, 'Custom statements'),
+  'The $templateEngineHyperLink comes with its own statements, but you can '
+      'also remove/change or add your own statement grammar. ',
+  '',
+  'See ${customStatementExample.toMarkdownLink()}',
   '',
 ].join('\n');
 
