@@ -10,8 +10,8 @@ final commentStatement = StatementDefinition(
       codeBlockFunction: (delimiter) =>
           '${delimiter.start} // This is a comment ${delimiter.end}',
       explanationFunction: (delimiter) =>
-          'Comments start with `//` and continue until the end of the line. '
-          'For multiline comments, you can use multiple lines starting with `//`.',
+          'For single line comments start with `//` and the comment continues until the end of the line. '
+          'For multiline comments start with `/*` and end with `*/`.',
     ),
     examples: [
       ExpressionBlockExample(
@@ -21,8 +21,8 @@ final commentStatement = StatementDefinition(
       ),
       ExpressionBlockExample(
         (delimiter) =>
-            '${delimiter.start}  // This is a<br>'
-            '      multiline comment ${delimiter.end}',
+            '${delimiter.start} /* This is a<br>'
+            '      multiline comment */ ${delimiter.end}',
         shouldRender: '',
       ),
       TestFileExample.fromProjectFilePath(
@@ -34,7 +34,7 @@ final commentStatement = StatementDefinition(
   matches: (tokens) {
     final first = tokens.peek(offset: 0);
     final second = tokens.peek(offset: 1);
-    return (first.value == '/') && (second.value == '/');
+    return first.value == '/' && (second.value == '/' || second.value == '*');
   },
   parse: (parser, tokens) => CommentNode(),
 );

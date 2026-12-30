@@ -29,7 +29,7 @@ void main() {
     test('ignores multiline comment content', () async {
       final engine = TemplateEngine();
       final parseResult = await engine.parseText(
-        '{{ // this is a\nmultiline comment }}',
+        '{{ /* this is a\nmultiline comment */ }}',
       );
 
       final render = await engine.render(parseResult);
