@@ -51,10 +51,19 @@ class StatementDocumentation extends DefinitionDocumentation {
     if (syntax != null) ...[
       '> **Syntax**',
       '> ```',
-      '> ${syntax!.codeBlockFunction(grammar.codeBlockDelimiter)}',
+      for (var line
+          in syntax!
+              .codeBlockFunction(grammar.codeBlockDelimiter)
+              .replaceAll('<br>', '\n')
+              .split('\n'))
+        '> $line',
       '> ```',
-      if (syntax!.explanationFunction(grammar.codeBlockDelimiter).isNotEmpty)
-        '> ${syntax!.explanationFunction(grammar.codeBlockDelimiter)}',
+      for (var line
+          in syntax!
+              .explanationFunction(grammar.codeBlockDelimiter)
+              .replaceAll('<br>', '\n')
+              .split('\n'))
+        '> $line',
     ],
 
     ...examples
