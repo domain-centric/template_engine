@@ -79,3 +79,24 @@ class MapExpression extends Expression {
     return evaluatedMap;
   }
 }
+
+String aggregatedExpressionDocumentation(Grammar grammar, int titleLevel) => [
+  markdownTitle(titleLevel, 'Expressions'),
+  'An expression is something that produces a value. ',
+  'Examples are: ',
+  '* variables',
+  '* constants',
+  '* function calls',
+  '* data type literals (e.g. numbers, strings, lists, maps)',
+  '  * property access',
+  '  * method calls',
+  '  * operators',
+  '* or a combination of all of the above',
+  '',
+  'Expressions can be used:',
+  '* inside statements (e.g. the condition of an if statement or '
+      'the value of an assignment statement)',
+  '* as an expression code block, e.g. '
+      '${grammar.codeBlockDelimiter.start} sin(pi) ${grammar.codeBlockDelimiter.end}',
+  '',
+].join('\n');

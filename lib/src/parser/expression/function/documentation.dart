@@ -8,6 +8,7 @@ final standardDocumentationFunctions = FunctionGroup(
   [
     codeBlockDocumentation,
     statementDocumentation,
+    expressionDocumentation,
     dataTypeDocumentation,
     constantDocumentation,
     variableDocumentation,
@@ -110,6 +111,18 @@ final statementDocumentation = DocumentationFunctionDefinition(
   ),
   documentationFunction: (context, grammar, titleLevel) =>
       aggregatedStatementDocumentation(grammar, titleLevel),
+);
+
+final expressionDocumentation = DocumentationFunctionDefinition(
+  name: 'expressionDocumentation',
+  documentation: FunctionDefinitionDocumentation(
+    description:
+        'Generates markdown documentation on expressions '
+        'that can be used',
+    examples: [],
+  ),
+  documentationFunction: (context, grammar, titleLevel) =>
+      aggregatedExpressionDocumentation(grammar, titleLevel),
 );
 
 final dataTypeDocumentation = DocumentationFunctionDefinition(

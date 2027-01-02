@@ -160,40 +160,9 @@ String aggregatedCodeBlockDocumentation(Grammar grammar, int titleLevel) => [
   'elsewhere in your templates, e.g.: Do not use < > as code block start and end ',
   'if your template contains HTML or XML',
   '',
-
-  //FIXME move to separate documentation function
-  markdownTitle(titleLevel, 'Expressions'),
-  'An expression is something that produces a value. ',
-  'Examples are: ',
-  '* variables',
-  '* constants',
-  '* function calls',
-  '* data type literals (e.g. numbers, strings, lists, maps)',
-  '  * property access',
-  '  * method calls',
-  '  * operators',
-  '* or a combination of all of the above',
-  '',
-  'Expressions can be used:',
-  '* inside statements (e.g. the condition of an if statement or '
-      'the value of an assignment statement)',
-  '* as an expression code block, e.g. '
-      '${grammar.codeBlockDelimiter.start} sin(pi) ${grammar.codeBlockDelimiter.end}',
-  '',
-  'You can define your own expression grammar or '
-      'modify or add tot the standard $templateEngineHyperLink grammar.',
-  '* ${customDataTypeExample.toMarkdownLink()}',
-  '  * ${customPropertyExample.toMarkdownLink()}',
-  '  * ${customMethodExample.toMarkdownLink()}',
-  '  * ${customOperatorExample.toMarkdownLink()}',
-  '* ${customConstantExample.toMarkdownLink()}',
-  '* ${customFunctionExample.toMarkdownLink()}',
-
-  '',
 ].join('\n');
 
 String aggregatedStatementDocumentation(Grammar grammar, int titleLevel) => [
-  markdownTitle(titleLevel, 'Statements'),
   'A [statement](https://en.wikipedia.org/wiki/Statement_(computer_science)) '
       'is a code block (or a combination of code blocks with text blocks '
       'between them) that performs an action. ',
