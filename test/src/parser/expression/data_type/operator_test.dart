@@ -13,8 +13,8 @@ void main() {
         () => renderResult.text.should.be('{{ERROR}}'),
         () => renderResult.errors.should.haveCount(1),
         () => renderResult.errors.first.message.should.be(
-          'left of the & operator must be a int, '
-          'or right of the & operator must be a bool, '
+          'right of the & operator must be a bool, '
+          'or left of the & operator must be a int, '
           'or left and right of the & operator must be a String',
         ),
         () => renderResult.errors.first.location.should.be(
@@ -30,8 +30,8 @@ void main() {
         () => renderResult.text.should.be('{{ERROR}}'),
         () => renderResult.errors.should.haveCount(1),
         () => renderResult.errors.first.message.should.be(
-          'right of the & operator must be a int, '
-          'or left of the & operator must be a bool, '
+          'left of the & operator must be a bool, '
+          'or right of the & operator must be a int, '
           'or left and right of the & operator must be a String',
         ),
         () => renderResult.errors.first.location.should.be(

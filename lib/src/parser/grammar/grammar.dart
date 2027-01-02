@@ -20,7 +20,8 @@ class Grammar {
   final List<StatementDefinition> statements;
   final List<DataTypeDefinition<dynamic>> dataTypes;
   final List<ConstantDefinition> constants;
-  final Map<String, ConstantDefinition> _constantLookUp;
+  late final Map<String, ConstantDefinition> _constantLookUp =
+      _createConstantLookUp();
   late final List<UnaryOperatorDefinition> unaryOperators =
       _createUnaryOperators();
   late final Map<String, List<UnaryOperatorDefinition>> _unaryOperatorLookUp =
@@ -29,135 +30,29 @@ class Grammar {
       _createBinaryOperators();
   late final Map<String, List<BinaryOperatorDefinition>> _binaryOperatorLookUp =
       _createBinaryOperatorLookUp();
+  late final Map<String, List<MethodDefinition>> _methodLookUp =
+      _createMethodsPerMethodName();
   late final Map<String, List<PropertyDefinition>> _propertyLookUp =
       _createPropertyLookUp();
   final List<FunctionGroup> functionGroups;
-  final Map<String, FunctionDefinition> _functionLookUp;
+  late final Map<String, FunctionDefinition> _functionLookUp =
+      _createFunctionLookUp();
 
   late final List<String> reservedKeywords =
       _createNormalizedReservedKeywords();
 
-  static List<DataTypeDefinition<dynamic>> _addOperators(
-    List<DataTypeDefinition<dynamic>> dataTypes,
-    List<UnaryOperatorDefinition>? unaryOperators,
-    List<BinaryOperatorDefinition>? binaryOperators,
-  ) {
-    var updated = dataTypes;
-    if (unaryOperators != null) {
-      updated = updated.map((dataType) {
-        final matching = unaryOperators.where(
-          (operator) =>
-              operator.operandType == dataType.datatypeType ||
-              operator.operandType == num &&
-                  (dataType.datatypeType == int ||
-                      dataType.datatypeType == double) ||
-              operator.operandType == Object,
-        );
-        return dataType.copyWith(
-          unaryOperators: [
-            ...dataType.unaryOperators,
-            ...matching.where(
-              (operator) => !dataType.unaryOperators.any(
-                (existing) =>
-                    existing.symbol.toLowerCase() ==
-                    operator.symbol.toLowerCase(),
-              ),
-            ),
-          ],
-        );
-      }).toList();
-    }
-    if (binaryOperators != null) {
-      updated = updated.map((dataType) {
-        final matching = binaryOperators.where(
-          (operator) =>
-              (operator.leftOperandType == dataType.datatypeType ||
-                  operator.leftOperandType == num &&
-                      (dataType.datatypeType == int ||
-                          dataType.datatypeType == double) ||
-                  operator.leftOperandType == Object) &&
-              (operator.rightOperandType == dataType.datatypeType ||
-                  operator.rightOperandType == num &&
-                      (dataType.datatypeType == int ||
-                          dataType.datatypeType == double) ||
-                  operator.rightOperandType == Object),
-        );
-        return dataType.copyWith(
-          binaryOperators: [
-            ...dataType.binaryOperators,
-            ...matching.where(
-              (operator) => !dataType.binaryOperators.any(
-                (existing) =>
-                    existing.symbol.toLowerCase() ==
-                    operator.symbol.toLowerCase(),
-              ),
-            ),
-          ],
-        );
-      }).toList();
-    }
-    return updated;
-  }
-
   Grammar({
     required this.codeBlockDelimiter,
     required this.statements,
-    required List<DataTypeDefinition<dynamic>> dataTypes,
+    required this.dataTypes,
     required this.constants,
     required this.functionGroups,
-    List<UnaryOperatorDefinition>? unaryOperators,
-    List<BinaryOperatorDefinition>? binaryOperators,
-  }) : dataTypes = _addOperators(dataTypes, unaryOperators, binaryOperators),
-       // creating look up maps using lower case keys because they are case unsensitive
-       _constantLookUp = {
-         for (var constant in constants) constant.name.toLowerCase(): constant,
-       },
-       _functionLookUp = {
-         for (var function in functionGroups.expand((fg) => fg))
-           function.name.toLowerCase(): function,
-       };
+  });
+  List<UnaryOperatorDefinition> _createUnaryOperators() =>
+      dataTypes.expand((dataType) => dataType.unaryOperators).toSet().toList();
 
-  //TODO can we remove this?
-  List<UnaryOperatorDefinition> _createUnaryOperators() {
-    final orderedDataTypes = [
-      ...dataTypes.where((dataType) => dataType.datatypeType == int),
-      ...dataTypes.where((dataType) => dataType.datatypeType == double),
-      ...dataTypes.where((dataType) => dataType.datatypeType == bool),
-      ...dataTypes.where((dataType) => dataType.datatypeType == String),
-      ...dataTypes.where(
-        (dataType) =>
-            dataType.datatypeType != int &&
-            dataType.datatypeType != double &&
-            dataType.datatypeType != bool &&
-            dataType.datatypeType != String,
-      ),
-    ];
-    return orderedDataTypes
-        .expand((dataType) => dataType.unaryOperators)
-        .toSet()
-        .toList();
-  }
-
-  //TODO can we remove this?
-  List<BinaryOperatorDefinition> _createBinaryOperators() {
-    final orderedDataTypes = [
-      ...dataTypes.where((dataType) => dataType.datatypeType == int),
-      ...dataTypes.where((dataType) => dataType.datatypeType == bool),
-      ...dataTypes.where((dataType) => dataType.datatypeType == String),
-      ...dataTypes.where((dataType) => dataType.datatypeType == double),
-      ...dataTypes.where(
-        (dataType) =>
-            dataType.datatypeType != int &&
-            dataType.datatypeType != bool &&
-            dataType.datatypeType != String &&
-            dataType.datatypeType != double,
-      ),
-    ];
-    return orderedDataTypes
-        .expand((dataType) => dataType.binaryOperators)
-        .toSet()
-        .toList();
-  }
+  List<BinaryOperatorDefinition> _createBinaryOperators() =>
+      dataTypes.expand((dataType) => dataType.binaryOperators).toSet().toList();
 
   Map<String, List<UnaryOperatorDefinition>> _createUnaryOperatorLookUp() {
     final lookUp = <String, List<UnaryOperatorDefinition>>{};
@@ -188,8 +83,6 @@ class Grammar {
     List<StatementDefinition>? statements,
     List<DataTypeDefinition<dynamic>>? dataTypes,
     List<ConstantDefinition>? constants,
-    List<UnaryOperatorDefinition>? unaryOperators,
-    List<BinaryOperatorDefinition>? binaryOperators,
     List<FunctionGroup>? functionGroups,
   }) {
     return Grammar(
@@ -197,8 +90,6 @@ class Grammar {
       statements: statements ?? this.statements,
       dataTypes: dataTypes ?? this.dataTypes,
       constants: constants ?? this.constants,
-      unaryOperators: unaryOperators ?? this.unaryOperators,
-      binaryOperators: binaryOperators ?? this.binaryOperators,
       functionGroups: functionGroups ?? this.functionGroups,
     );
   }
@@ -215,11 +106,69 @@ class Grammar {
 
   Grammar withAdditionalUnaryOperators(
     List<UnaryOperatorDefinition> additional,
-  ) => copyWith(unaryOperators: [...unaryOperators, ...additional]);
+  ) {
+    final updatedDataTypes = dataTypes.map((dataType) {
+      final matchingOperators = additional.where(
+        (operator) => _operatorTypeMatchesDataType(
+          operator.operandType,
+          dataType.datatypeType,
+        ),
+      );
+
+      final operators = <UnaryOperatorDefinition>[...dataType.unaryOperators];
+      for (final operator in matchingOperators) {
+        if (!operators.any(
+          (existing) =>
+              existing.symbol.toLowerCase() == operator.symbol.toLowerCase() &&
+              existing.operandType == operator.operandType,
+        )) {
+          operators.add(operator);
+        }
+      }
+      return dataType.copyWith(unaryOperators: operators);
+    }).toList();
+
+    return copyWith(dataTypes: updatedDataTypes);
+  }
 
   Grammar withAdditionalBinaryOperators(
     List<BinaryOperatorDefinition> additional,
-  ) => copyWith(binaryOperators: [...binaryOperators, ...additional]);
+  ) {
+    final updatedDataTypes = dataTypes.map((dataType) {
+      final matchingOperators = additional.where(
+        (operator) =>
+            _operatorTypeMatchesDataType(
+              operator.leftOperandType,
+              dataType.datatypeType,
+            ) ||
+            _operatorTypeMatchesDataType(
+              operator.rightOperandType,
+              dataType.datatypeType,
+            ),
+      );
+
+      final operators = <BinaryOperatorDefinition>[...dataType.binaryOperators];
+      for (final operator in matchingOperators) {
+        if (!operators.any(
+          (existing) =>
+              existing.symbol.toLowerCase() == operator.symbol.toLowerCase() &&
+              existing.leftOperandType == operator.leftOperandType &&
+              existing.rightOperandType == operator.rightOperandType,
+        )) {
+          operators.add(operator);
+        }
+      }
+      return dataType.copyWith(binaryOperators: operators);
+    }).toList();
+
+    return copyWith(dataTypes: updatedDataTypes);
+  }
+
+  bool _operatorTypeMatchesDataType(Type operatorType, Type dataType) =>
+      operatorType == dataType ||
+      operatorType == dynamic ||
+      operatorType == Object ||
+      (operatorType == num && (dataType == int || dataType == double));
 
   Grammar withAdditionalFunctionGroups(List<FunctionGroup> additional) =>
       copyWith(functionGroups: [...functionGroups, ...additional]);
@@ -344,9 +293,6 @@ class Grammar {
     return methodsPerMethodName;
   }
 
-  late final Map<String, List<MethodDefinition>> _methodLookUp =
-      _createMethodsPerMethodName();
-
   Map<String, List<PropertyDefinition>> _createPropertyLookUp() {
     final lookUp = <String, List<PropertyDefinition>>{};
     for (final property in dataTypes.expand(
@@ -388,4 +334,13 @@ class Grammar {
   List<UnaryOperatorDefinition>? findUnaryOperators(
     String lowerCaseOperatorSymbol,
   ) => _unaryOperatorLookUp[lowerCaseOperatorSymbol];
+
+  Map<String, FunctionDefinition<dynamic>> _createFunctionLookUp() => {
+    for (var function in functionGroups.expand((fg) => fg))
+      function.name.toLowerCase(): function,
+  };
+
+  Map<String, ConstantDefinition<dynamic>> _createConstantLookUp() => {
+    for (var constant in constants) constant.name.toLowerCase(): constant,
+  };
 }

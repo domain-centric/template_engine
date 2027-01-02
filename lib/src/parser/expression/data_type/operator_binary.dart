@@ -145,10 +145,12 @@ class BinaryOperatorDefinition<
   List<String> validate(dynamic leftValue, dynamic rightValue) {
     bool leftTypeOk =
         leftValue.runtimeType == leftOperandType ||
+        leftOperandType == dynamic ||
         leftOperandType == num && leftValue is num ||
         leftOperandType == Object;
     bool rightTypeOk =
         rightValue.runtimeType == rightOperandType ||
+        rightOperandType == dynamic ||
         rightOperandType == num && rightValue is num ||
         rightOperandType == Object;
     if (leftTypeOk && rightTypeOk) {
